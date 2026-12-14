@@ -1,6 +1,6 @@
 "use client"
 
-import { Block, Button, Lines, List, Media, PageHero, Rail, Section, SectionHeading, Shell, Steps, StickyHeading } from "@/components/landing/kit"
+import { Block, Button, Lines, Media, PageHero, Rows, Section, ShapesBand, Shell, Steps, StickyHeading } from "@/components/landing/kit"
 import { useT } from "@/components/landing/i18n"
 
 export default function CloudSolutionsPage() {
@@ -8,6 +8,7 @@ export default function CloudSolutionsPage() {
   return (
     <Shell footer={{ thanks: p.thanks }}>
       <PageHero
+        variant="stack"
         lines={p.heroLines}
         eyebrow={p.eyebrow}
         lead={p.lead}
@@ -20,21 +21,17 @@ export default function CloudSolutionsPage() {
 
       <section className="u-relative u-padding-bottom-2xl" data-theme="white">
         <div className="c-header-theme-toggler" data-scroll data-scroll-repeat data-scroll-call="changeHeaderTheme" data-scroll-offset="100%,0" data-scroll-ignore-fold />
-        <Rail text={p.rail} glyph="🔷" />
-        <div className="o-container">
-          <Block label={p.why.label} title={p.why.title} paragraphs={[p.why.paragraph]} />
+        <div className="o-container u-padding-top-xl">
+          <Block label={p.why.label} title={p.why.title} paragraphs={[p.why.paragraph]} half />
           <div className="u-margin-top-lg">
-            <List items={p.why.items} />
+            <Rows items={p.why.items} />
           </div>
         </div>
       </section>
 
-      <Section theme="black" className="u-padding-bottom-2xl">
-        <SectionHeading title={[p.public.heading[0], p.public.heading[1]]} left={p.public.left} right={p.public.right} />
-        <Block label={p.public.label} title={p.public.title} theme="black">
-          <Lines items={p.public.items} />
-        </Block>
-      </Section>
+      <ShapesBand kind="parallax" index={p.public.left} label={p.public.label} description={p.public.right} title={p.public.title}>
+        <Lines items={p.public.items} />
+      </ShapesBand>
 
       <Section theme="white" className="u-padding-top-xl u-padding-bottom-xl" id="approche">
         <Block label={p.continuity.label} title={p.continuity.title} paragraphs={p.continuity.paragraphs}>

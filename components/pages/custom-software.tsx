@@ -1,6 +1,6 @@
 "use client"
 
-import { Block, Button, List, Media, PageHero, Rail, Section, SectionHeading, Shell, Steps, StickyHeading } from "@/components/landing/kit"
+import { Block, Button, List, Media, PageHero, Rail, Rows, Section, SectionHeading, ShapesBand, Shell, Steps, StickyHeading, Timeline } from "@/components/landing/kit"
 import { useT } from "@/components/landing/i18n"
 
 export default function CustomSoftwarePage() {
@@ -38,20 +38,17 @@ export default function CustomSoftwarePage() {
 
       <Section theme="black" className="u-padding-bottom-2xl" id="expertise">
         <SectionHeading title={[p.expertise.heading[0], p.expertise.heading[1]]} left={p.expertise.left} right={p.expertise.right} />
-        <Steps items={p.expertise.steps} />
+        <Rows items={p.expertise.steps} />
       </Section>
 
-      <Section theme="white" className="u-padding-top-xl u-padding-bottom-xl">
-        <Block label={p.durable.label} title={p.durable.title} paragraphs={[p.durable.paragraph]} />
-        <div className="u-margin-top-lg">
-          <Steps numbered={false} items={p.durable.steps} />
-        </div>
-      </Section>
+      <ShapesBand kind="progress" index={p.durable.label} label={p.durable.label} description={p.durable.paragraph} title={p.durable.title}>
+        <Steps numbered={false} items={p.durable.steps} />
+      </ShapesBand>
 
       <section className="u-relative u-padding-bottom-2xl" data-theme="white">
         <StickyHeading title={p.process.sticky} description={p.process.stickyDescription} />
         <div className="o-container u-margin-top-sm">
-          <Steps items={p.process.steps} />
+          <Timeline label={p.process.sticky} title={p.process.stickyDescription} items={p.process.steps} />
           <div className="u-margin-top-lg">
             <Button label={p.process.cta} href="/consultation" />
           </div>
