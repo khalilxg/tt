@@ -9,8 +9,9 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react"
-import { general, footerWords, nav } from "./content"
+import { general, navHrefs } from "./content"
 import { useLocoApp } from "./use-loco-app"
+import { LangSwitch, useLang, useT } from "./i18n"
 
 const SPRITE = "/loco/sprite.svg"
 const year = new Date().getFullYear()
@@ -420,15 +421,18 @@ export function Media({
   ratio = "4 / 3",
   caption,
   speed = "-0.08",
+  natural = false,
 }: {
   src: string
   alt: string
   ratio?: string
   caption?: ReactNode
   speed?: string
+  /** Show the photo in its own colours (no grey + red wash), e.g. for images that are already on-brand. */
+  natural?: boolean
 }) {
   return (
-    <figure className="c-media" style={{ "--ratio": ratio } as CSSProperties} data-scroll data-scroll-offset="10%">
+    <figure className={`c-media ${natural ? "-natural" : ""}`} style={{ "--ratio": ratio } as CSSProperties} data-scroll data-scroll-offset="10%">
       <div className="c-media_inner" data-scroll data-scroll-speed={speed}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={alt} loading="lazy" />
@@ -485,6 +489,8 @@ export function Chips({ items }: { items: string[] }) {
 /* ---------------------------------------------------------------- header / footer / shell */
 
 export function Header() {
+  const t = useT()
+  const nav = navHrefs.map((href, i) => ({ href, label: t.common.nav[i] }))
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
 
@@ -505,7 +511,7 @@ export function Header() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/aibc-logo-square.png" alt="AIBC" width={557} height={552} />
           </Link>
-          <p className="c-text -body-regular u-hidden-md">{general.tagline}</p>
+          <p className="c-text -body-regular u-hidden-md">{t.common.tagline}</p>
         </div>
         <div className="c-header_col -center">
           <nav className="c-nav" aria-label="Navigation principale">
@@ -521,14 +527,15 @@ export function Header() {
             ))}
           </nav>
           <button className="c-menu-toggle c-text -body-regular" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(true)}>
-            Menu
+            {t.common.menu}
           </button>
         </div>
         <div className="c-header_col">
           <Link className="c-text -body-regular u-hover-underline" href="/consultation" aria-current={current("/consultation")}>
-            <span data-module-hover-shuffle>Consultation</span>
+            <span data-module-hover-shuffle>{t.common.consultation}</span>
             <span className="u-external-icon">↗</span>
           </Link>
+          <LangSwitch className="u-hidden-md" />
           <p className="u-hidden-md">©{year}</p>
         </div>
       </header>
@@ -538,11 +545,11 @@ export function Header() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/aibc-logo-square.png" alt="" width={36} height={36} />
           <button className="c-menu-toggle c-text -body-regular" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
-            Fermer ✕
+            {t.common.close} ✕
           </button>
         </div>
         <nav className="c-menu_links" aria-label="Menu">
-          {[{ label: "Accueil", href: "/" }, ...nav, { label: "Consultation", href: "/consultation" }].map((item, i) => (
+          {[{ label: t.common.home, href: "/" }, ...nav, { label: t.common.consultation, href: "/consultation" }].map((item, i) => (
             <Link
               key={item.href}
               href={item.href}
@@ -555,21 +562,21 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <a className="c-text -body-medium" href={`mailto:${general.email}`} tabIndex={open ? 0 : -1}>
-          {general.email}
-        </a>
+        <div className="c-menu_foot">
+          <a className="c-text -body-medium" href={`mailto:${general.email}`} tabIndex={open ? 0 : -1}>
+            {general.email}
+          </a>
+          <LangSwitch className="-large" tabIndex={open ? 0 : -1} />
+        </div>
       </div>
     </>
   )
 }
 
-export function Footer({
-  thanks = "Parlons de votre transformation digitale.",
-  words = footerWords,
-}: {
-  thanks?: string
-  words?: string[][]
-}) {
+export function Footer({ thanks, words }: { thanks?: string; words?: string[][] }) {
+  const t = useT()
+  thanks = thanks ?? t.common.thanks
+  words = words ?? t.common.footerWords
   return (
     <footer className="u-relative c-footer o-container u-padding-top-sm" data-theme="red">
       <ThemeToggler />
@@ -601,21 +608,21 @@ export function Footer({
         <div className="c-hero_heading">
           <HeroTitle footer as="p" />
           <p className="c-text -body-regular c-footer_website" data-scroll data-scroll-position="end" data-scroll-repeat>
-            Écrivez-nous :{" "}
+            {t.common.writeUs}{" "}
             <a className="u-hover-underline" href={`mailto:${general.email}`} data-module-hover-shuffle>
               {general.email}
             </a>
             <br />
-            {general.locations}
+            {t.common.locations}
           </p>
         </div>
         <nav className="c-hero_nav" aria-label="Contact">
           <ul className="c-hero_links">
             <li className="c-hero_links_item">
-              <Button label="Demander une consultation" icon="arrow-right" href="/consultation" />
+              <Button label={t.common.ctaConsult} icon="arrow-right" href="/consultation" />
             </li>
             <li className="c-hero_links_item">
-              <Button label="Nous écrire" icon="mail" href={`mailto:${general.email}`} stroke />
+              <Button label={t.common.ctaWrite} icon="mail" href={`mailto:${general.email}`} stroke />
             </li>
           </ul>
         </nav>
@@ -624,8 +631,18 @@ export function Footer({
   )
 }
 
-/** Wraps a page: loader, header, smooth scroll, footer. */
-export function Shell({ children, footer }: { children: ReactNode; footer?: { thanks?: string; words?: string[][] } }) {
+type ShellProps = { children: ReactNode; footer?: { thanks?: string; words?: string[][] } }
+
+/**
+ * Wraps a page: loader, header, smooth scroll, footer.
+ * The page is rebuilt when the language changes, because the scroll effects split text into lines.
+ */
+export function Shell(props: ShellProps) {
+  const { lang } = useLang()
+  return <ShellInner key={lang} {...props} />
+}
+
+function ShellInner({ children, footer }: ShellProps) {
   useLocoApp()
   return (
     <div className="loco">

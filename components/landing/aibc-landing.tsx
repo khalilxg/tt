@@ -8,18 +8,20 @@
  */
 
 import type { CSSProperties, ReactNode } from "react"
-import { general, perks, tools, method, sectors, cascade } from "./content"
+import { sectorUrls } from "./content"
+import { useT } from "./i18n"
 import { Button, FadeText, HeroTitle, Icon, List, Mark, SectionHeading, Shell, ThemeToggler } from "./kit"
 
 function HeroLinks() {
+  const t = useT()
   return (
     <nav className="c-hero_nav">
       <ul className="c-hero_links">
         <li className="c-hero_links_item">
-          <Button label="Demander une consultation" icon="arrow-right" href="/consultation" />
+          <Button label={t.common.ctaConsult} icon="arrow-right" href="/consultation" />
         </li>
         <li className="c-hero_links_item">
-          <Button label="Voir les études de cas" icon="doc" href="/case-studies" stroke />
+          <Button label={t.home.ctaCases} icon="doc" href="/case-studies" stroke />
         </li>
       </ul>
     </nav>
@@ -78,6 +80,8 @@ function LinkCell({ area, href, label, icon }: { area: string; href: string; lab
 const shapes = ["-first", "-second", "-third", "-fourth", "-fifth", "-sixth"]
 
 export default function AibcLanding() {
+  const t = useT()
+  const h = t.home
   return (
     <Shell>
 
@@ -91,11 +95,11 @@ export default function AibcLanding() {
                     <HeroTitle />
                     <div className="c-hero_description_container fadeInText -red">
                       <FadeText className="c-text -body-medium u-max-w440 c-hero_description" offset="10%,30%">
-                        {general.description}
+                        {h.description}
                       </FadeText>
                       <p className="c-hero_version c-text -body-medium u-clipped" data-scroll data-scroll-offset="25%">
                         <span className="u-glyph" aria-hidden="true">🔹</span>
-                        <span>{general.locations}</span>
+                        <span>{t.common.locations}</span>
                       </p>
                     </div>
                   </div>
@@ -113,7 +117,7 @@ export default function AibcLanding() {
               <div className="c-rail_inner" data-rail="container" aria-hidden="true">
                 <div data-rail="pattern">
                   <p className="c-rail_item" data-rail-item>
-                    {perks.rail} ({new Date().getFullYear()})
+                    {h.rail} ({new Date().getFullYear()})
                     <span className="c-rail_glyph" aria-hidden="true">🟥</span>
                   </p>
                 </div>
@@ -121,22 +125,22 @@ export default function AibcLanding() {
             </div>
 
             <div className="o-container">
-              <List items={perks.items} modifier="-perks" />
+              <List items={h.services} modifier="-perks" />
 
               <div className="o-grid -gutters -col-4@from-medium u-margin-top-xl u-margin-bottom-3xl">
                 <div className="o-grid_item u-gc-2/5@from-medium">
-                  <p className="c-heading -h2">{perks.bigText}</p>
+                  <p className="c-heading -h2">{h.bigText}</p>
                 </div>
               </div>
 
               <div className="c-cascade u-margin-3xl-top" aria-hidden="true">
                 <div className="c-cascade_text fadeInText -white">
                   <span className="u-glyph" aria-hidden="true">🔹</span>
-                  <FadeText className="c-text -body-medium u-margin-top-2xs">{perks.smallText}</FadeText>
+                  <FadeText className="c-text -body-medium u-margin-top-2xs">{h.smallText}</FadeText>
                 </div>
                 <div className="c-cascade_container" data-scroll data-scroll-css-progress data-scroll-offset="10%, 60%">
                   <div className="c-cascade_inner">
-                    {cascade.map(([first, second], i) => (
+                    {h.cascade.map(([first, second], i) => (
                       <div className="c-cascade_item c-heading -h2" style={{ "--item-index": i } as CSSProperties} key={i}>
                         <span className="c-cascade_line">
                           <span className="c-cascade_word">{first}</span>
@@ -159,15 +163,15 @@ export default function AibcLanding() {
           <section className="u-relative u-clipped u-padding-bottom-2xl" data-theme="red">
             <ThemeToggler offset="100%" />
             <SectionHeading
-              title={["Nos", "Expertises"]}
+              title={[h.expertise.heading[0], h.expertise.heading[1]]}
               left={
                 <>
-                  <span className="u-glyph" aria-hidden="true">🔹</span>Sécurisé
+                  <span className="u-glyph" aria-hidden="true">🔹</span>{h.expertise.left}
                 </>
               }
               right={
                 <>
-                  Sur mesure<span className="u-glyph" aria-hidden="true">🔹</span>
+                  {h.expertise.right}<span className="u-glyph" aria-hidden="true">🔹</span>
                 </>
               }
             />
@@ -177,9 +181,9 @@ export default function AibcLanding() {
               <div className="o-container">
                 <div className="c-tool_head">
                   <span className="c-tool_index">01</span>
-                  <span className="c-tool_label">{tools.cloud.title}</span>
-                  <span className="c-tool_description">{tools.cloud.description}</span>
-                  <h3 className="c-tool_title c-heading -h2">{tools.cloud.title}</h3>
+                  <span className="c-tool_label">{h.expertise.cloud.title}</span>
+                  <span className="c-tool_description">{h.expertise.cloud.description}</span>
+                  <h3 className="c-tool_title c-heading -h2">{h.expertise.cloud.title}</h3>
                 </div>
               </div>
               <div className="c-tool_playground" style={{ "--container-ratio": "7/5" } as CSSProperties}>
@@ -210,9 +214,9 @@ export default function AibcLanding() {
               <div className="o-container">
                 <div className="c-tool_head">
                   <span className="c-tool_index">02</span>
-                  <span className="c-tool_label">{tools.ai.title}</span>
-                  <span className="c-tool_description">{tools.ai.description}</span>
-                  <h3 className="c-tool_title c-heading -h2">{tools.ai.title}</h3>
+                  <span className="c-tool_label">{h.expertise.ai.title}</span>
+                  <span className="c-tool_description">{h.expertise.ai.description}</span>
+                  <h3 className="c-tool_title c-heading -h2">{h.expertise.ai.title}</h3>
                 </div>
               </div>
               <div className="c-tool_playground" style={{ "--container-ratio": "12/5" } as CSSProperties}>
@@ -231,9 +235,9 @@ export default function AibcLanding() {
               <div className="o-container">
                 <div className="c-tool_head">
                   <span className="c-tool_index">03</span>
-                  <span className="c-tool_label">{tools.automation.title}</span>
-                  <span className="c-tool_description">{tools.automation.description}</span>
-                  <h3 className="c-tool_title c-heading -h2">{tools.automation.title}</h3>
+                  <span className="c-tool_label">{h.expertise.automation.title}</span>
+                  <span className="c-tool_description">{h.expertise.automation.description}</span>
+                  <h3 className="c-tool_title c-heading -h2">{h.expertise.automation.title}</h3>
                 </div>
               </div>
               <div className="c-tool_playground" style={{ "--container-ratio": "10/5" } as CSSProperties}>
@@ -252,14 +256,14 @@ export default function AibcLanding() {
           <section className="u-relative o-container" data-theme="black" id="methode">
             <ThemeToggler offset="100%" />
             <div data-scroll data-scroll-speed="-0.1">
-              <SectionHeading title={["Méthode"]} />
+              <SectionHeading title={[h.method.heading]} />
             </div>
 
             <div className="o-grid -col-2 -gutters">
               <div className="o-grid_item u-gc-2/3">
                 <div className="u-max-w300 c-text -body-medium fadeInText -black">
                   <span className="u-glyph" aria-hidden="true">🔹</span>
-                  <FadeText className="u-margin-top-sm">{method.description}</FadeText>
+                  <FadeText className="u-margin-top-sm">{h.method.description}</FadeText>
                 </div>
               </div>
             </div>
@@ -267,39 +271,39 @@ export default function AibcLanding() {
             <div className="c-features-grid">
               <div className="c-features-grid_container">
                 <div className="c-features-grid_inner">
-                  <LinkCell area="-lenis" href="/consultation" label="Consultation" icon={<Mark className="c-features-grid_logo -mark" />} />
+                  <LinkCell area="-lenis" href="/consultation" label={h.method.linkConsult} icon={<Mark className="c-features-grid_logo -mark" />} />
                   <LinkCell
                     area="-locomotive"
                     href="/case-studies"
-                    label="Études de cas"
+                    label={h.method.linkCases}
                     icon={<Icon icon="doc" className="c-features-grid_logo -doc" />}
                   />
-                  <FeatureCell area="-scrollbar" index="01" {...method.audit} />
-                  <FeatureCell area="-normalized" index="02" {...method.architecture} />
-                  <FeatureCell area="-sticky" index="03" {...method.security} />
+                  <FeatureCell area="-scrollbar" index="01" {...h.method.items[0]} />
+                  <FeatureCell area="-normalized" index="02" {...h.method.items[1]} />
+                  <FeatureCell area="-sticky" index="03" {...h.method.items[2]} />
                   <FeatureCell
                     area="-io"
                     index="04"
-                    {...method.demos}
+                    {...h.method.items[3]}
                     extra={{ "data-scroll": true, "data-scroll-offset": "60%", "data-scroll-repeat": true }}
                   />
-                  <FeatureCell area="-scroll-to" index="05" {...method.rollout} extra={{ "data-scroll": true }} />
+                  <FeatureCell area="-scroll-to" index="05" {...h.method.items[4]} extra={{ "data-scroll": true }} />
                   <div className="c-features-grid_cell -direction">
                     <div className="c-features-grid_cell_ratio">
                       <div className="c-features-grid_cell_inner">
                         <span className="c-features-grid_index c-text -label-small">06</span>
                         <div className="c-features_direction_title">
-                          <h3 className="c-features-grid_title c-heading -h3">{method.iterations.title}</h3>
+                          <h3 className="c-features-grid_title c-heading -h3">{h.method.items[5].title}</h3>
                           <div className="c-heading -h3 c-features_direction_arrows">
                             <span>↓</span>
                             <span>↑</span>
                           </div>
                         </div>
-                        <p className="c-features-grid_desc c-text -body-regular">{method.iterations.description}</p>
+                        <p className="c-features-grid_desc c-text -body-regular">{h.method.items[5].description}</p>
                       </div>
                     </div>
                   </div>
-                  <FeatureCell area="-custom-easing" index="07" {...method.handover} />
+                  <FeatureCell area="-custom-easing" index="07" {...h.method.items[6]} />
                 </div>
               </div>
             </div>
@@ -314,15 +318,15 @@ export default function AibcLanding() {
                   <div className="c-sticky-heading_description fadeInText -white">
                     <div className="c-text -body-medium">
                       <span className="u-glyph" aria-hidden="true">🔹</span>
-                      <FadeText className="u-margin-top-2xs">{sectors.description}</FadeText>
+                      <FadeText className="u-margin-top-2xs">{h.sectors.description}</FadeText>
                     </div>
                   </div>
-                  <h2 className="c-sticky-heading_title">{sectors.title}</h2>
+                  <h2 className="c-sticky-heading_title">{h.sectors.title}</h2>
                 </div>
               </div>
             </div>
             <div className="o-container u-margin-top-sm">
-              <List items={sectors.items} modifier="-showcase" link />
+              <List items={h.sectors.items.map((it, i) => ({ ...it, url: sectorUrls[i] }))} modifier="-showcase" link />
             </div>
           </section>
 

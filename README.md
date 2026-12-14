@@ -36,10 +36,11 @@ The homepage (`app/page.tsx`) is a port of the [Locomotive Scroll](https://scrol
 
 | File | What it is |
 | --- | --- |
-| `components/landing/content.ts` | All homepage text (edit copy here) |
+| `components/landing/i18n/fr.ts`, `en.ts`, `de.ts` | All site text, one file per language (edit copy here; keep the same structure in all three) |
+| `components/landing/content.ts` | Values shared by all languages (email, page links) |
 | `components/landing/aibc-landing.tsx` | Homepage markup, same structure/class names as the Locomotive site |
 | `components/landing/kit.tsx` | Shared pieces for every page: header + mobile menu, footer, hero, blocks, steps, images |
-| `app/*/page.tsx` | Inner pages (IA & Data, Cloud, Web & Cloud, Études de cas, Blog, Consultation) built from the kit |
+| `components/pages/*.tsx` | Inner pages (IA & Data, Cloud, Web & Cloud, Études de cas, Blog, Consultation) built from the kit |
 | `app/landing-pages.css` | Styles for the navigation and inner-page blocks |
 | `components/landing/use-loco-app.ts` | Smooth scroll (locomotive-scroll v5), header colour switching, text fade-in, rail marquee, hover shuffle, footer scramble (gsap) |
 | `app/landing.css` | Locomotive's compiled CSS, recoloured and scoped to `.loco` so other pages are untouched |
@@ -49,3 +50,9 @@ The homepage (`app/page.tsx`) is a port of the [Locomotive Scroll](https://scrol
 Palette: logo red `#FF3131` (replaces Locomotive blue), white, black; logo blue `#38B6FF` only as a small accent.
 
 Run locally: `pnpm install && pnpm dev`, then open http://localhost:3000.
+
+### Languages (FR / EN / DE)
+
+The FR · EN · DE switch sits in the header (and at the bottom of the phone menu).
+A visitor's choice is remembered in their browser; first-time visitors get their browser language if it is English or German, French otherwise.
+Links can force a language with `?lang=en`, `?lang=de` or `?lang=fr`.

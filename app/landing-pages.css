@@ -600,3 +600,67 @@ a:hover .c-media::after {
 .c-cascade_item:nth-child(even) {
     opacity: 0.45;
 }
+
+/* ---------- Language switch (FR / EN / DE) ---------- */
+
+.c-lang {
+    display: inline-flex;
+    align-items: center;
+    column-gap: 0.15rem;
+}
+
+.c-lang_btn {
+    padding: 0.15rem 0.35rem;
+    font: inherit;
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    color: inherit;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    opacity: 0.6;
+    cursor: pointer;
+    transition: opacity var(--timing-fast), border-color var(--timing-fast);
+}
+
+.c-lang_btn:hover {
+    opacity: 1;
+}
+
+.c-lang_btn[aria-pressed="true"] {
+    opacity: 1;
+    border-color: currentColor;
+}
+
+.c-lang.-large .c-lang_btn {
+    font-size: var(--font-size-body-medium);
+    padding: 0.3rem 0.6rem;
+}
+
+.c-menu_foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-xs);
+    flex-wrap: wrap;
+}
+
+@media (max-width: 999px) {
+    .c-lang.u-hidden-md {
+        display: none;
+    }
+}
+
+/* Photos that are already in brand colours keep them */
+.c-media.-natural img {
+    filter: none;
+}
+
+.c-media.-natural::after {
+    display: none;
+}
+
+.c-media.-natural .c-media_inner {
+    top: -4%;
+    height: 108%;
+}
