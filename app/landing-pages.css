@@ -650,3 +650,17 @@ a:hover .c-media::after {
         display: none;
     }
 }
+
+/* Photos that are already in brand colours keep them */
+.c-media.-natural img {
+    filter: none;
+}
+
+.c-media.-natural::after {
+    display: none;
+}
+
+.c-media.-natural .c-media_inner {
+    top: -4%;
+    height: 108%;
+}

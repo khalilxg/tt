@@ -421,15 +421,18 @@ export function Media({
   ratio = "4 / 3",
   caption,
   speed = "-0.08",
+  natural = false,
 }: {
   src: string
   alt: string
   ratio?: string
   caption?: ReactNode
   speed?: string
+  /** Show the photo in its own colours (no grey + red wash), e.g. for images that are already on-brand. */
+  natural?: boolean
 }) {
   return (
-    <figure className="c-media" style={{ "--ratio": ratio } as CSSProperties} data-scroll data-scroll-offset="10%">
+    <figure className={`c-media ${natural ? "-natural" : ""}`} style={{ "--ratio": ratio } as CSSProperties} data-scroll data-scroll-offset="10%">
       <div className="c-media_inner" data-scroll data-scroll-speed={speed}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={alt} loading="lazy" />

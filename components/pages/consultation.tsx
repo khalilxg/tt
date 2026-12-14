@@ -40,7 +40,7 @@ export default function ConsultationPage() {
             </Block>
           </div>
           <div className="u-margin-top-lg">
-            <Media src="/teamred.jpg" alt={p.imageAlt} ratio="16 / 7" />
+            <Media src="/teamred-hd.jpg" alt={p.imageAlt} ratio="16 / 9" speed="-0.04" natural />
           </div>
         </div>
       </section>
