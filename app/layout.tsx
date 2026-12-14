@@ -1,5 +1,7 @@
 import type React from "react"
 import "@/styles/globals.css"
+import "./landing.css"
+import "./landing-pages.css"
 import { Inter } from "next/font/google"
 import localFont from "next/font/local"
 import type { Metadata } from "next"
@@ -23,7 +25,10 @@ const aibcSerif = localFont({
 })
 
 export const metadata: Metadata = {
-  title: "AIBC - Transformation Digitale & Solutions Innovantes",
+  title: {
+    default: "AIBC - Transformation Digitale & Solutions Innovantes",
+    template: "%s | AIBC",
+  },
   description:
     "AIBC vous accompagne dans votre transformation digitale : Cloud Privé, AI & Data, Solutions Web & Cloud, et Automatisation sécurisée.",
   generator: "v0.app",

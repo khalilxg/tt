@@ -8,167 +8,8 @@
  */
 
 import type { CSSProperties, ReactNode } from "react"
-import { general, perks, tools, method, sectors, footerWords } from "./content"
-import { useLocoApp } from "./use-loco-app"
-
-const SPRITE = "/loco/sprite.svg"
-
-function Icon({ icon, className = "" }: { icon: string; className?: string }) {
-  return (
-    <span className={`o-icon ${className}`}>
-      <svg className={`svg-${icon}`} focusable="false" aria-hidden="true">
-        <use href={`${SPRITE}#${icon}`} />
-      </svg>
-    </span>
-  )
-}
-
-/** The boxed "I" of the AIBC logo, used where the original uses emoji glyphs. */
-function Mark({ className = "" }: { className?: string }) {
-  return (
-    <svg className={`c-aibc-mark ${className}`} viewBox="0 0 76 170" aria-hidden="true" focusable="false">
-      <use href={`${SPRITE}#aibc-mark`} />
-    </svg>
-  )
-}
-
-function Button({
-  label,
-  icon,
-  href,
-  stroke = false,
-}: {
-  label: string
-  icon: string
-  href: string
-  stroke?: boolean
-}) {
-  return (
-    <a className={`c-button ${stroke ? "-stroke" : ""}`} href={href}>
-      {[0, 1].map((i) => (
-        <span className="c-button_wrap" key={i} aria-hidden={i === 1 ? true : undefined}>
-          <span className="c-button_inner">
-            <Icon icon={icon} className="c-button_icon" />
-            <span className="c-button_label">{label}</span>
-          </span>
-        </span>
-      ))}
-    </a>
-  )
-}
-
-function ThemeToggler({ offset, hero = false }: { offset?: string; hero?: boolean }) {
-  return (
-    <div
-      className={`c-header-theme-toggler ${hero ? "-hero" : ""}`}
-      data-scroll
-      data-scroll-repeat
-      data-scroll-call="changeHeaderTheme"
-      data-scroll-offset={offset}
-      data-scroll-ignore-fold
-    />
-  )
-}
-
-function FadeText({
-  children,
-  className = "",
-  offset = "0, 25%",
-}: {
-  children: ReactNode
-  className?: string
-  offset?: string
-}) {
-  return (
-    <div
-      role="group"
-      className={className}
-      data-module-fade-in-text
-      data-scroll
-      data-scroll-offset={offset}
-      data-scroll-event-progress="fadeinTextProgress"
-    >
-      {children}
-    </div>
-  )
-}
-
-function SectionHeading({ title, left, right }: { title: [string, string?]; left?: ReactNode; right?: ReactNode }) {
-  return (
-    <h2 className="c-heading-serif -large c-section-heading u-padding-bottom-3xl u-padding-top-md">
-      <span className="c-section-heading_line">
-        <span className="c-section-heading_word">{title[0]}</span>
-      </span>
-      <span className="c-section-heading_line">
-        <span className="c-section-heading_word">{title[1]}</span>
-        {left && <span className="c-text -body-medium c-section-heading_label -left">{left}</span>}
-        {right && <span className="c-text -body-medium c-section-heading_label -right">{right}</span>}
-      </span>
-    </h2>
-  )
-}
-
-function List({
-  items,
-  modifier,
-  link = false,
-}: {
-  items: { title: string; description: string; url?: string }[]
-  modifier: string
-  link?: boolean
-}) {
-  return (
-    <div className={`c-list ${modifier}`} data-scroll>
-      <ul className="c-list_inner">
-        {items.map((item, index) => (
-          <li className="c-list_item c-text -body-regular" style={{ "--index": index } as CSSProperties} key={item.title}>
-            {link ? (
-              <a
-                className="c-list_item_inner u-hover-underline"
-                href={item.url}
-                data-module-hover-shuffle
-                data-hover-shuffle="children"
-              >
-                <span className="c-list_title c-text -body-regular" data-hover-shuffle-child>
-                  {item.title}
-                </span>
-                <span className="c-list_description c-text -body-regular" data-hover-shuffle-child>
-                  {item.description}
-                </span>
-                <span className="c-list-anchor">↗</span>
-              </a>
-            ) : (
-              <div className="c-list_item_inner">
-                <p className="c-list_title c-text -body-regular">{item.title}</p>
-                <p className="c-list_description c-text -body-regular">{item.description}</p>
-              </div>
-            )}
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
-function HeroTitle({ footer = false, as: Tag = "h1" }: { footer?: boolean; as?: "h1" | "p" }) {
-  const mod = footer ? "-footer" : "-hero"
-  const extra = footer ? { "data-scroll": true, "data-scroll-position": "end", "data-scroll-repeat": true } : {}
-  return (
-    <Tag className="c-hero_title c-heading -h1" {...extra}>
-      <span className="c-hero_line" style={{ "--index": 0 } as CSSProperties}>
-        <span className={`u-glyph c-hero_word ${mod}`} aria-hidden="true">
-          <Mark className="-title" />
-        </span>
-      </span>
-      <span className="c-hero_line" style={{ "--index": 1 } as CSSProperties}>
-        <span className={`c-hero_word ${mod}`}>AIBC®</span>
-      </span>
-      <span className="c-hero_line" style={{ "--index": 2 } as CSSProperties}>
-        <span className={`c-hero_word ${mod}`}>Digital</span>
-      </span>
-    </Tag>
-  )
-}
+import { general, perks, tools, method, sectors, cascade } from "./content"
+import { Button, FadeText, HeroTitle, Icon, List, Mark, SectionHeading, Shell, ThemeToggler } from "./kit"
 
 function HeroLinks() {
   return (
@@ -237,38 +78,9 @@ function LinkCell({ area, href, label, icon }: { area: string; href: string; lab
 const shapes = ["-first", "-second", "-third", "-fourth", "-fifth", "-sixth"]
 
 export default function AibcLanding() {
-  useLocoApp()
-
   return (
-    <div className="loco">
-      <div className="c-preloader" />
+    <Shell>
 
-      <div>
-        {/* ---------------- Header ---------------- */}
-        <header className="c-header">
-          <div className="c-header_col">
-            <a href="/" className="c-header_logo" aria-label="AIBC, accueil">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/aibc-logo-square.png" alt="AIBC" width={557} height={552} />
-            </a>
-            <p className="c-text -body-regular u-hidden-md">{general.tagline}</p>
-          </div>
-          <div className="c-header_col -center">
-            <a className="c-text -body-regular u-hover-underline" href="/case-studies">
-              <span data-module-hover-shuffle>Études de cas</span>
-              <span className="u-external-icon">↗</span>
-            </a>
-          </div>
-          <div className="c-header_col">
-            <a className="c-text -body-regular u-hover-underline" href="/consultation">
-              <span data-module-hover-shuffle>Consultation</span>
-              <span className="u-external-icon">↗</span>
-            </a>
-            <p className="u-hidden-md">©{new Date().getFullYear()}</p>
-          </div>
-        </header>
-
-        <main>
           {/* ---------------- Hero (red) ---------------- */}
           <section className="o-container u-relative" data-theme="red">
             <ThemeToggler hero />
@@ -324,13 +136,13 @@ export default function AibcLanding() {
                 </div>
                 <div className="c-cascade_container" data-scroll data-scroll-css-progress data-scroll-offset="10%, 60%">
                   <div className="c-cascade_inner">
-                    {Array.from({ length: 8 }).map((_, i) => (
+                    {cascade.map(([first, second], i) => (
                       <div className="c-cascade_item c-heading -h2" style={{ "--item-index": i } as CSSProperties} key={i}>
                         <span className="c-cascade_line">
-                          <span className="c-cascade_word">AIBC®</span>
+                          <span className="c-cascade_word">{first}</span>
                         </span>
                         <span className="c-cascade_line">
-                          <span className="c-cascade_word">Digital</span>
+                          <span className="c-cascade_word">{second}</span>
                         </span>
                       </div>
                     ))}
@@ -514,57 +326,6 @@ export default function AibcLanding() {
             </div>
           </section>
 
-          {/* ---------------- Footer (red) ---------------- */}
-          <footer className="u-relative c-footer o-container u-padding-top-sm" data-theme="red">
-            <ThemeToggler offset="100%" />
-
-            <div aria-hidden className="c-footer_attributes o-grid -cols">
-              {footerWords.map((col, i) => (
-                <div data-scroll data-scroll-position="end" data-scroll-call="randomize" key={i}>
-                  {col.map((w, j) => (
-                    <p key={j}>{w}</p>
-                  ))}
-                </div>
-              ))}
-            </div>
-
-            <div className="o-grid -cols u-padding-top-lg">
-              <h2
-                data-module-mask-lines
-                data-scroll
-                data-scroll-event-progress="progressEvent"
-                data-scroll-position="start, end"
-                data-scroll-offset="100px, 75%"
-                className="c-footer_thanks c-hero_title c-heading -h1"
-              >
-                Parlons de votre transformation digitale.
-              </h2>
-            </div>
-
-            <div className="c-hero_main -footer u-padding-bottom-lg">
-              <div className="c-hero_heading">
-                <HeroTitle footer as="p" />
-                <p className="c-text -body-regular c-footer_website" data-scroll data-scroll-position="end" data-scroll-repeat>
-                  Écrivez-nous :{" "}
-                  <a className="u-hover-underline" href={`mailto:${general.email}`} data-module-hover-shuffle>
-                    {general.email}
-                  </a>
-                </p>
-              </div>
-              <nav className="c-hero_nav">
-                <ul className="c-hero_links">
-                  <li className="c-hero_links_item">
-                    <Button label="Demander une consultation" icon="arrow-right" href="/consultation" />
-                  </li>
-                  <li className="c-hero_links_item">
-                    <Button label="Nous écrire" icon="mail" href={`mailto:${general.email}`} stroke />
-                  </li>
-                </ul>
-              </nav>
-            </div>
-          </footer>
-        </main>
-      </div>
-    </div>
+    </Shell>
   )
 }

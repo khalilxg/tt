@@ -1,0 +1,602 @@
+/* AIBC inner pages and navigation.
+ * Written in the same vocabulary as landing.css (Locomotive Scroll landing page port):
+ * thin 1px rules that draw in on view, display type, red / white / black themes. */
+
+/* ---------- Header navigation ---------- */
+
+.c-nav {
+    display: flex;
+    align-items: center;
+    column-gap: 1.5rem;
+}
+
+.c-nav a[aria-current="page"]::before {
+    transform: scale3d(1, 1, 1);
+}
+
+.c-menu-toggle {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+@media (min-width: 1000px) {
+    .c-menu-toggle {
+        display: none;
+    }
+}
+
+@media (max-width: 999px) {
+    .c-nav {
+        display: none;
+    }
+}
+
+.c-menu {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-header) + 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--grid-margin);
+    color: var(--color-white);
+    background-color: var(--color-red);
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path var(--timing-slow) var(--ease-power3-in-out);
+    pointer-events: none;
+}
+
+.c-menu.is-open {
+    clip-path: inset(0 0 0 0);
+    pointer-events: auto;
+}
+
+.c-menu_head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.c-menu_links {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.15em;
+    font-family: var(--font-serif);
+    font-weight: var(--font-weight-light);
+    font-size: clamp(40px, 12vw, 96px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.c-menu_links a {
+    display: inline-block;
+    transform: translate3d(0, 30%, 0);
+    opacity: 0;
+    transition: transform var(--timing-slow) var(--ease-power3-out), opacity var(--timing-slow) var(--ease-power3-out);
+}
+
+.c-menu.is-open .c-menu_links a {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    transition-delay: calc(0.2s + var(--index, 0) * 0.05s);
+}
+
+.c-menu_links a[aria-current="page"] {
+    opacity: 0.5;
+}
+
+/* ---------- Page hero (shorter title words, long lead below) ---------- */
+
+.c-page-lead {
+    max-width: 34rem;
+}
+
+/* ---------- Section label + content block ---------- */
+
+.c-block {
+    position: relative;
+    display: grid;
+    row-gap: var(--spacing-sm);
+    column-gap: var(--grid-gutter);
+    padding-top: var(--spacing-xs);
+}
+
+@media (min-width: 1000px) {
+    .c-block {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .c-block_label {
+        grid-column: 1 / 2;
+    }
+
+    .c-block_body {
+        grid-column: 2 / -1;
+    }
+
+    .c-block.-half .c-block_body {
+        grid-column: 2 / 4;
+    }
+}
+
+.c-block::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform-origin: top right;
+    transform: scale3d(0, 1, 1);
+}
+
+html.is-first-loaded .c-block::before {
+    transition: transform var(--timing-slow) var(--ease-power3-in-out);
+}
+
+html.is-first-loaded .c-block.is-inview::before {
+    transform: scale3d(1, 1, 1);
+}
+
+.c-block_body > * + * {
+    margin-top: var(--spacing-sm);
+}
+
+.c-block_paragraphs {
+    display: grid;
+    gap: var(--spacing-sm) var(--grid-gutter);
+}
+
+@media (min-width: 700px) {
+    .c-block_paragraphs {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.c-block_paragraphs p {
+    opacity: 0.85;
+}
+
+/* ---------- Steps (numbered cards on a rule) ---------- */
+
+.c-steps {
+    display: grid;
+    gap: var(--spacing-md) var(--grid-gutter);
+}
+
+@media (min-width: 700px) {
+    .c-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1000px) {
+    .c-steps {
+        grid-template-columns: repeat(var(--steps, 4), 1fr);
+    }
+}
+
+.c-steps_item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.75rem;
+    padding-top: 0.75rem;
+}
+
+.c-steps_item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform-origin: top right;
+    transform: scale3d(0, 1, 1);
+}
+
+html.is-first-loaded .c-steps_item::before {
+    transition: transform var(--timing-slow) var(--ease-power3-in-out);
+    transition-delay: calc(var(--index, 0) * 0.08s);
+}
+
+html.is-first-loaded .c-steps.is-inview .c-steps_item::before {
+    transform: scale3d(1, 1, 1);
+}
+
+.c-steps_index {
+    display: flex;
+    justify-content: space-between;
+}
+
+.c-steps_title {
+    min-height: 2.2em;
+}
+
+.c-steps_item p {
+    max-width: 22rem;
+    opacity: 0.8;
+}
+
+.c-steps_title,
+.c-steps_item p,
+.c-steps_index {
+    opacity: 0;
+    transform: translate3d(0, 40%, 0);
+}
+
+html.is-first-loaded .c-steps_title,
+html.is-first-loaded .c-steps_item p,
+html.is-first-loaded .c-steps_index {
+    transition: transform var(--timing-normal) var(--ease-power3-out), opacity var(--timing-normal) var(--ease-power3-out);
+}
+
+html.is-first-loaded .c-steps.is-inview .c-steps_title,
+html.is-first-loaded .c-steps.is-inview .c-steps_index {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--index, 0) * 0.08s + 0.2s);
+}
+
+html.is-first-loaded .c-steps.is-inview .c-steps_item p {
+    opacity: 0.8;
+    transform: none;
+    transition-delay: calc(var(--index, 0) * 0.08s + 0.3s);
+}
+
+/* ---------- Feature (head + bullet lines + image) ---------- */
+
+.c-feature {
+    position: relative;
+    padding-top: 0.5rem;
+}
+
+.c-feature + .c-feature {
+    margin-top: var(--spacing-2xl);
+}
+
+.c-feature_grid {
+    display: grid;
+    gap: var(--spacing-md) var(--grid-gutter);
+    margin-top: var(--spacing-md);
+}
+
+@media (min-width: 1000px) {
+    .c-feature_grid {
+        grid-template-columns: repeat(4, 1fr);
+        align-items: end;
+    }
+
+    .c-feature_grid .c-media {
+        grid-column: 1 / 3;
+    }
+
+    .c-feature_side {
+        grid-column: 3 / -1;
+    }
+
+    .c-feature.-reverse .c-media {
+        grid-column: 3 / -1;
+        grid-row: 1;
+    }
+
+    .c-feature.-reverse .c-feature_side {
+        grid-column: 1 / 3;
+        grid-row: 1;
+    }
+}
+
+.c-feature_side > * + * {
+    margin-top: var(--spacing-sm);
+}
+
+.c-lines li {
+    position: relative;
+    padding-block: 0.6rem;
+    border-top: 1px solid currentColor;
+    border-top-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.c-lines li::before {
+    content: "↳";
+    margin-right: 0.6em;
+    color: var(--color-accent);
+}
+
+[data-theme="red"] .c-lines li::before {
+    color: currentColor;
+}
+
+/* ---------- Media frame with inner parallax ---------- */
+
+.c-media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--ratio, 4 / 3);
+    border-radius: 4px;
+    background-color: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.c-media_inner {
+    position: absolute;
+    left: 0;
+    top: -10%;
+    width: 100%;
+    height: 120%;
+}
+
+.c-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+    transform: scale(1.08);
+    transition: filter var(--timing-slow) var(--ease-power3-out), transform var(--timing-slower) var(--ease-power3-out);
+}
+
+.c-media.is-inview img {
+    transform: scale(1);
+}
+
+.c-media:hover img,
+a:hover .c-media img {
+    filter: grayscale(0);
+}
+
+/* A red wash keeps photos inside the palette until hovered */
+.c-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-red);
+    mix-blend-mode: multiply;
+    opacity: 0.35;
+    pointer-events: none;
+    transition: opacity var(--timing-slow) var(--ease-power3-out);
+}
+
+.c-media:hover::after,
+a:hover .c-media::after {
+    opacity: 0;
+}
+
+.c-media_caption {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    right: 0.75rem;
+    z-index: 1;
+    color: var(--color-white);
+}
+
+/* ---------- Tags ---------- */
+
+.c-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.c-chips span {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    font-size: var(--font-size-label-small);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+/* ---------- Two-column definition (challenge / target) ---------- */
+
+.c-pair {
+    display: grid;
+    gap: var(--spacing-sm) var(--grid-gutter);
+}
+
+@media (min-width: 700px) {
+    .c-pair {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.c-pair dt {
+    margin-bottom: 0.5rem;
+    opacity: 0.6;
+}
+
+.c-pair dd {
+    margin: 0;
+}
+
+/* ---------- Blog cards ---------- */
+
+.c-posts {
+    display: grid;
+    gap: var(--spacing-lg) var(--grid-gutter);
+}
+
+@media (min-width: 1000px) {
+    .c-posts {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.c-post {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.9rem;
+}
+
+.c-post_meta {
+    display: flex;
+    justify-content: space-between;
+    opacity: 0.7;
+}
+
+.c-post p {
+    opacity: 0.8;
+}
+
+/* ---------- Form ---------- */
+
+.c-form {
+    display: grid;
+    gap: var(--spacing-sm) var(--grid-gutter);
+}
+
+@media (min-width: 700px) {
+    .c-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .c-form_field.-full,
+    .c-form_actions {
+        grid-column: 1 / -1;
+    }
+}
+
+.c-form_field {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.5rem;
+}
+
+.c-form_field label {
+    opacity: 0.7;
+}
+
+.c-form_field input,
+.c-form_field textarea {
+    width: 100%;
+    padding: 0.6rem 0;
+    font-family: var(--font-display);
+    font-size: var(--font-size-body-medium);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.01em;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    border-radius: 0;
+    outline: none;
+    resize: vertical;
+}
+
+.c-form_field input::placeholder,
+.c-form_field textarea::placeholder {
+    color: inherit;
+    opacity: 0.35;
+}
+
+.c-form_field input:focus-visible,
+.c-form_field textarea:focus-visible {
+    outline: none;
+    border-bottom-color: var(--color-accent);
+    box-shadow: 0 1px 0 var(--color-accent);
+}
+
+.c-form_actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+}
+
+.c-form button.c-button {
+    cursor: pointer;
+}
+
+/* ---------- Small helpers ---------- */
+
+.u-opacity-70 {
+    opacity: 0.7;
+}
+
+.u-margin-top-md {
+    margin-top: var(--spacing-md);
+}
+
+.u-margin-top-lg {
+    margin-top: var(--spacing-lg);
+}
+
+.u-padding-top-xl {
+    padding-top: var(--spacing-xl);
+}
+
+.u-padding-bottom-xl {
+    padding-bottom: var(--spacing-xl);
+}
+
+/* ToolHead outside the red "Expertises" section */
+.c-tool.-flat {
+    background-color: transparent;
+    overflow: visible;
+}
+
+/* Centre header column holds a row of links on desktop */
+@media (min-width: 1000px) {
+    .c-header {
+        grid-template-columns: 1fr auto 1fr;
+    }
+
+    .c-header_col:first-child {
+        justify-content: flex-start;
+        column-gap: var(--spacing-sm);
+    }
+}
+
+.c-nav a,
+.c-header a {
+    white-space: nowrap;
+}
+
+@media (min-width: 1000px) and (max-width: 1279px) {
+    .c-nav {
+        column-gap: 1rem;
+    }
+
+    .c-header_col:first-child .c-text {
+        display: none;
+    }
+}
+
+/* Inner-page heroes carry longer text: stack it on phones */
+@media (max-width: 699px) {
+    .c-hero_description_container:has(.c-page-lead) {
+        grid-template-columns: 1fr;
+        row-gap: var(--spacing-xs);
+    }
+
+    .c-hero_description_container:has(.c-page-lead) .c-hero_version {
+        position: static;
+        justify-content: flex-start;
+    }
+
+    .c-page-lead .c-hero_description {
+        max-width: none;
+    }
+}
+
+/* Homepage cascade: each line says something different, so stack them as a
+   readable staircase instead of overlapping identical words. */
+.c-cascade_item + .c-cascade_item {
+    margin-left: calc(var(--item-index) * 1.1em);
+    margin-top: 0.12em;
+}
+
+.c-cascade_item:nth-child(odd) {
+    opacity: 1;
+}
+
+.c-cascade_item:nth-child(even) {
+    opacity: 0.45;
+}
