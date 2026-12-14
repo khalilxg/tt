@@ -7,6 +7,7 @@ import localFont from "next/font/local"
 import type { Metadata } from "next"
 
 import { ThemeProvider } from "@/components/theme-provider"
+import { LangProvider } from "@/components/landing/i18n"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -44,10 +45,13 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/image.png" />
         <link rel="apple-touch-icon" href="/image.png" />
+        <link rel="alternate" hrefLang="fr" href="https://web.aibc.tn/?lang=fr" />
+        <link rel="alternate" hrefLang="en" href="https://web.aibc.tn/?lang=en" />
+        <link rel="alternate" hrefLang="de" href="https://web.aibc.tn/?lang=de" />
       </head>
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-          {children}
+          <LangProvider>{children}</LangProvider>
         </ThemeProvider>
       </body>
     </html>
