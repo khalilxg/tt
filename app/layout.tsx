@@ -1,11 +1,26 @@
 import type React from "react"
 import "@/styles/globals.css"
 import { Inter } from "next/font/google"
+import localFont from "next/font/local"
 import type { Metadata } from "next"
 
 import { ThemeProvider } from "@/components/theme-provider"
 
 const inter = Inter({ subsets: ["latin"] })
+
+// Free stand-ins for Locomotive's commercial fonts (Helvetica Now Display / PP Locomotive New), SIL OFL.
+const aibcDisplay = localFont({
+  src: "./fonts/InterTight-Variable.woff2",
+  variable: "--font-aibc-display",
+  weight: "100 900",
+  display: "swap",
+})
+const aibcSerif = localFont({
+  src: "./fonts/BricolageGrotesque-Variable.woff2",
+  variable: "--font-aibc-serif",
+  weight: "200 800",
+  display: "swap",
+})
 
 export const metadata: Metadata = {
   title: "AIBC - Transformation Digitale & Solutions Innovantes",
@@ -20,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="fr" className={`${aibcDisplay.variable} ${aibcSerif.variable}`} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/image.png" />
         <link rel="apple-touch-icon" href="/image.png" />

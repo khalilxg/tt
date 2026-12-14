@@ -1,0 +1,3028 @@
+/* AIBC homepage styles.
+ * Ported from the Locomotive Scroll landing page (github.com/locomotivemtl/locomotive-scroll,
+ * packages/landing, MIT License, Copyright (c) Locomotive Inc.), compiled to plain CSS,
+ * recoloured for AIBC and scoped to the .loco wrapper so other pages keep their styles. */
+/* ==========================================================================
+   Main
+   ========================================================================== *//*! normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css */
+
+/* Document
+   ========================================================================== */
+
+/**
+ * 1. Correct the line height in all browsers.
+ * 2. Prevent adjustments of font size after orientation changes in iOS.
+ */
+
+html:where(:has(.loco)) {
+  line-height: 1.15; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+}
+
+/* Sections
+   ========================================================================== */
+
+/**
+ * Remove the margin in all browsers.
+ */
+
+html:where(:has(.loco)) body {
+  margin: 0;
+}
+
+/**
+ * Render the `main` element consistently in IE.
+ */
+
+:where(.loco) main {
+  display: block;
+}
+
+/**
+ * Correct the font size and margin on `h1` elements within `section` and
+ * `article` contexts in Chrome, Firefox, and Safari.
+ */
+
+:where(.loco) h1 {
+  font-size: 2em;
+  margin: 0.67em 0;
+}
+
+/* Grouping content
+   ========================================================================== */
+
+/**
+ * 1. Add the correct box sizing in Firefox.
+ * 2. Show the overflow in Edge and IE.
+ */
+
+:where(.loco) hr {
+  box-sizing: content-box; /* 1 */
+  height: 0; /* 1 */
+  overflow: visible; /* 2 */
+}
+
+/**
+ * 1. Correct the inheritance and scaling of font size in all browsers.
+ * 2. Correct the odd `em` font sizing in all browsers.
+ */
+
+:where(.loco) pre {
+  font-family: monospace, monospace; /* 1 */
+  font-size: 1em; /* 2 */
+}
+
+/* Text-level semantics
+   ========================================================================== */
+
+/**
+ * Remove the gray background on active links in IE 10.
+ */
+
+:where(.loco) a {
+  background-color: transparent;
+}
+
+/**
+ * 1. Remove the bottom border in Chrome 57-
+ * 2. Add the correct text decoration in Chrome, Edge, IE, Opera, and Safari.
+ */
+
+:where(.loco) abbr[title] {
+  border-bottom: none; /* 1 */
+  text-decoration: underline; /* 2 */
+  -webkit-text-decoration: underline dotted;
+          text-decoration: underline dotted; /* 2 */
+}
+
+/**
+ * Add the correct font weight in Chrome, Edge, and Safari.
+ */
+
+:where(.loco) b,
+:where(.loco) strong {
+  font-weight: bolder;
+}
+
+/**
+ * 1. Correct the inheritance and scaling of font size in all browsers.
+ * 2. Correct the odd `em` font sizing in all browsers.
+ */
+
+:where(.loco) code,
+:where(.loco) kbd,
+:where(.loco) samp {
+  font-family: monospace, monospace; /* 1 */
+  font-size: 1em; /* 2 */
+}
+
+/**
+ * Add the correct font size in all browsers.
+ */
+
+:where(.loco) small {
+  font-size: 80%;
+}
+
+/**
+ * Prevent `sub` and `sup` elements from affecting the line height in
+ * all browsers.
+ */
+
+:where(.loco) sub,
+:where(.loco) sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+:where(.loco) sub {
+  bottom: -0.25em;
+}
+
+:where(.loco) sup {
+  top: -0.5em;
+}
+
+/* Embedded content
+   ========================================================================== */
+
+/**
+ * Remove the border on images inside links in IE 10.
+ */
+
+:where(.loco) img {
+  border-style: none;
+}
+
+/* Forms
+   ========================================================================== */
+
+/**
+ * 1. Change the font styles in all browsers.
+ * 2. Remove the margin in Firefox and Safari.
+ */
+
+:where(.loco) button,
+:where(.loco) input,
+:where(.loco) optgroup,
+:where(.loco) select,
+:where(.loco) textarea {
+  font-family: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  line-height: 1.15; /* 1 */
+  margin: 0; /* 2 */
+}
+
+/**
+ * Show the overflow in IE.
+ * 1. Show the overflow in Edge.
+ */
+
+:where(.loco) button,
+:where(.loco) input { /* 1 */
+  overflow: visible;
+}
+
+/**
+ * Remove the inheritance of text transform in Edge, Firefox, and IE.
+ * 1. Remove the inheritance of text transform in Firefox.
+ */
+
+:where(.loco) button,
+:where(.loco) select { /* 1 */
+  text-transform: none;
+}
+
+/**
+ * Correct the inability to style clickable types in iOS and Safari.
+ */
+
+:where(.loco) button,
+:where(.loco) [type="button"],
+:where(.loco) [type="reset"],
+:where(.loco) [type="submit"] {
+  -webkit-appearance: button;
+}
+
+/**
+ * Remove the inner border and padding in Firefox.
+ */
+
+:where(.loco) button::-moz-focus-inner,
+:where(.loco) [type="button"]::-moz-focus-inner,
+:where(.loco) [type="reset"]::-moz-focus-inner,
+:where(.loco) [type="submit"]::-moz-focus-inner {
+  border-style: none;
+  padding: 0;
+}
+
+/**
+ * Restore the focus styles unset by the previous rule.
+ */
+
+:where(.loco) button:-moz-focusring,
+:where(.loco) [type="button"]:-moz-focusring,
+:where(.loco) [type="reset"]:-moz-focusring,
+:where(.loco) [type="submit"]:-moz-focusring {
+  outline: 1px dotted ButtonText;
+}
+
+/**
+ * Correct the padding in Firefox.
+ */
+
+:where(.loco) fieldset {
+  padding: 0.35em 0.75em 0.625em;
+}
+
+/**
+ * 1. Correct the text wrapping in Edge and IE.
+ * 2. Correct the color inheritance from `fieldset` elements in IE.
+ * 3. Remove the padding so developers are not caught out when they zero out
+ *    `fieldset` elements in all browsers.
+ */
+
+:where(.loco) legend {
+  box-sizing: border-box; /* 1 */
+  color: inherit; /* 2 */
+  display: table; /* 1 */
+  max-width: 100%; /* 1 */
+  padding: 0; /* 3 */
+  white-space: normal; /* 1 */
+}
+
+/**
+ * Add the correct vertical alignment in Chrome, Firefox, and Opera.
+ */
+
+:where(.loco) progress {
+  vertical-align: baseline;
+}
+
+/**
+ * Remove the default vertical scrollbar in IE 10+.
+ */
+
+:where(.loco) textarea {
+  overflow: auto;
+}
+
+/**
+ * 1. Add the correct box sizing in IE 10.
+ * 2. Remove the padding in IE 10.
+ */
+
+:where(.loco) [type="checkbox"],
+:where(.loco) [type="radio"] {
+  box-sizing: border-box; /* 1 */
+  padding: 0; /* 2 */
+}
+
+/**
+ * Correct the cursor style of increment and decrement buttons in Chrome.
+ */
+
+:where(.loco) [type="number"]::-webkit-inner-spin-button,
+:where(.loco) [type="number"]::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/**
+ * 1. Correct the odd appearance in Chrome and Safari.
+ * 2. Correct the outline style in Safari.
+ */
+
+:where(.loco) [type="search"] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/**
+ * Remove the inner padding in Chrome and Safari on macOS.
+ */
+
+:where(.loco) [type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/**
+ * 1. Correct the inability to style clickable types in iOS and Safari.
+ * 2. Change font properties to `inherit` in Safari.
+ */
+
+:where(.loco) ::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/* Interactive
+   ========================================================================== */
+
+/*
+ * Add the correct display in Edge, IE 10+, and Firefox.
+ */
+
+:where(.loco) details {
+  display: block;
+}
+
+/*
+ * Add the correct display in all browsers.
+ */
+
+:where(.loco) summary {
+  display: list-item;
+}
+
+/* Misc
+   ========================================================================== */
+
+/**
+ * Add the correct display in IE 10+.
+ */
+
+:where(.loco) template {
+  display: none;
+}
+
+/**
+ * Add the correct display in IE 10.
+ */
+
+:where(.loco) [hidden] {
+  display: none;
+}
+
+html:where(:has(.loco)).lenis,html:where(:has(.loco)).lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis [data-lenis-prevent-horizontal],.lenis [data-lenis-prevent-touch],.lenis [data-lenis-prevent-vertical],.lenis [data-lenis-prevent-wheel],.lenis [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}.lenis.lenis-autoToggle{transition-behavior:allow-discrete;transition-duration:1ms;transition-property:overflow}/* Settings *//* ==========================================================================
+   Settings / Config / Breakpoints
+   ========================================================================== */
+
+/* `--to-*` stops 1px below the breakpoint, so `--from-*` and `--to-*` never overlap. */
+/* ==========================================================================
+   Settings / Config / Colors
+   ========================================================================== */
+
+:root {
+    --color-red: #ff3131;
+    --color-white: #ffffff;
+    --color-black: #000000;
+    --color-accent: #38b6ff;
+
+    --color-selection-text: var(--color-black);
+    --color-selection-background: var(--color-white);
+}
+
+/* ==========================================================================
+   Settings / Config / Eases
+   ========================================================================== */
+
+:root {
+    --ease-power3-out: cubic-bezier(0.165, 0.840, 0.440, 1.000);
+    --ease-power3-in-out: cubic-bezier(0.770, 0.000, 0.175, 1.000);
+    --ease-power4-out: cubic-bezier(0.230, 1.000, 0.320, 1.000);
+}
+
+/* ==========================================================================
+   Settings / Config / Fonts
+   ========================================================================== */
+
+/* Paths are relative to the compiled stylesheet, in `assets/styles/`. */
+
+:root {
+    /* Retrieved from systemfontstack.com on 2022-05-31 */
+    --font-fallback-sans: -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
+
+    --font-display: var(--font-aibc-display), var(--font-fallback-sans);
+    --font-serif: var(--font-aibc-serif), var(--font-fallback-sans);
+
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+}
+
+/* ==========================================================================
+   Settings / Config / Spacers
+   ========================================================================== */
+
+/*
+ * Each spacer scales with the viewport between its mobile and desktop sizes,
+ * in pixels. The desktop size is reached at 1440px wide (1vw = 14.4px).
+ */
+:root {
+    --spacing-2xs-mobile: 6;
+    --spacing-2xs-desktop: 10;
+    --spacing-xs-mobile: 14;
+    --spacing-xs-desktop: 16;
+    --spacing-sm-mobile: 28;
+    --spacing-sm-desktop: 32;
+    --spacing-md-mobile: 42;
+    --spacing-md-desktop: 56;
+    --spacing-lg-mobile: 72;
+    --spacing-lg-desktop: 96;
+    --spacing-xl-mobile: 90;
+    --spacing-xl-desktop: 120;
+    --spacing-2xl-mobile: 96;
+    --spacing-2xl-desktop: 160;
+    --spacing-3xl-mobile: 112;
+    --spacing-3xl-desktop: 224;
+
+    --spacing-2xs: clamp(calc(0.0625rem * var(--spacing-2xs-mobile)), calc(var(--spacing-2xs-desktop) / 14.4 * 1vw), calc(0.0625rem * var(--spacing-2xs-desktop)));
+    --spacing-xs: clamp(calc(0.0625rem * var(--spacing-xs-mobile)), calc(var(--spacing-xs-desktop) / 14.4 * 1vw), calc(0.0625rem * var(--spacing-xs-desktop)));
+    --spacing-sm: clamp(calc(0.0625rem * var(--spacing-sm-mobile)), calc(var(--spacing-sm-desktop) / 14.4 * 1vw), calc(0.0625rem * var(--spacing-sm-desktop)));
+    --spacing-md: clamp(calc(0.0625rem * var(--spacing-md-mobile)), calc(var(--spacing-md-desktop) / 14.4 * 1vw), calc(0.0625rem * var(--spacing-md-desktop)));
+    --spacing-lg: clamp(calc(0.0625rem * var(--spacing-lg-mobile)), calc(var(--spacing-lg-desktop) / 14.4 * 1vw), calc(0.0625rem * var(--spacing-lg-desktop)));
+    --spacing-xl: clamp(calc(0.0625rem * var(--spacing-xl-mobile)), calc(var(--spacing-xl-desktop) / 14.4 * 1vw), calc(0.0625rem * var(--spacing-xl-desktop)));
+    --spacing-2xl: clamp(calc(0.0625rem * var(--spacing-2xl-mobile)), calc(var(--spacing-2xl-desktop) / 14.4 * 1vw), calc(0.0625rem * var(--spacing-2xl-desktop)));
+    --spacing-3xl: clamp(calc(0.0625rem * var(--spacing-3xl-mobile)), calc(var(--spacing-3xl-desktop) / 14.4 * 1vw), calc(0.0625rem * var(--spacing-3xl-desktop)));
+}
+/* ==========================================================================
+   Settings / Config / Timings
+   ========================================================================== */
+
+:root {
+    --timing-fastest: 0.1s;
+    --timing-faster: 0.15s;
+    --timing-fast: 0.25s;
+    --timing-normal: 0.5s;
+    --timing-medium: 0.6s;
+    --timing-slow: 0.75s;
+    --timing-slower: 1s;
+    --timing-slowest: 2s;
+}
+
+/* ==========================================================================
+   Settings / Config / Variables
+   ========================================================================== */
+
+:root {
+    --grid-columns: 4;
+    --grid-gutter: 0.625rem;
+    --grid-margin: 0.625rem;
+    --container-width: calc(100% - 2 * var(--grid-margin));
+}
+
+@media (max-width: 699px) {
+
+:root {
+        --header-height: 2.125rem;
+}
+    }
+
+@media (min-width: 700px) {
+
+:root {
+        --grid-gutter: 1rem;
+        --grid-margin: 1.25rem;
+        --header-height: 3.75rem;
+}
+    }
+
+/* ==========================================================================
+   Settings / Config / Z-indexes
+   ========================================================================== */
+
+:root {
+    --z-header: 200;
+    --z-above: 1;
+    --z-default: 0;
+    --z-below: -1;
+}
+
+/* Generic */
+
+/* ==========================================================================
+   Generic
+   ========================================================================== */
+
+html:where(:has(.loco)) {
+    box-sizing: border-box;
+}
+
+/* Add the correct display in IE. */
+:where(.loco) template,
+:where(.loco) [hidden] {
+    display: none;
+}
+
+:where(.loco) *,
+:where(.loco) :before,
+:where(.loco) :after {
+    box-sizing: inherit;
+}
+
+:where(.loco) address {
+    font-style: inherit;
+}
+
+:where(.loco) dfn,
+:where(.loco) cite,
+:where(.loco) em,
+:where(.loco) i {
+    font-style: italic;
+}
+
+:where(.loco) b,
+:where(.loco) strong {
+    font-weight: var(--font-weight-medium);
+}
+
+:where(.loco) a {
+    text-decoration: none;
+}
+
+:where(.loco) a svg {
+        pointer-events: none;
+    }
+
+:where(.loco) ul,
+:where(.loco) ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+:where(.loco) p,
+:where(.loco) figure {
+    margin: 0;
+    padding: 0;
+}
+
+:where(.loco) h1, :where(.loco) h2, :where(.loco) h3, :where(.loco) h4, :where(.loco) h5, :where(.loco) h6 {
+    margin: 0;
+}
+
+/* Single taps should be dispatched immediately on clickable elements. */
+:where(.loco) a, :where(.loco) area, :where(.loco) button, :where(.loco) input, :where(.loco) label, :where(.loco) select, :where(.loco) textarea, :where(.loco) [tabindex] {
+    touch-action: manipulation;
+}
+
+:where(.loco) [hreflang] > abbr[title] {
+    text-decoration: none;
+}
+
+:where(.loco) table {
+    border-spacing: 0;
+    border-collapse: collapse;
+}
+
+:where(.loco) hr {
+    display: block;
+    margin: 1em 0;
+    padding: 0;
+    height: 1px;
+    border: 0;
+    border-top: 1px solid #CCCCCC;
+}
+
+/* ==========================================================================
+   Generic / Media
+   ========================================================================== */
+
+/* Removes the whitespace under `img` dropped in as-is, safer than `display: block`. */
+:where(.loco) audio,
+:where(.loco) canvas,
+:where(.loco) iframe,
+:where(.loco) img,
+:where(.loco) svg,
+:where(.loco) video {
+    vertical-align: middle;
+}
+
+/* Add the correct display in iOS 4-7. */
+:where(.loco) audio:not([controls]) {
+    display: none;
+    height: 0;
+}
+
+:where(.loco) img,
+:where(.loco) svg {
+    height: auto;
+}
+
+/* Explicit `width` or `height` attributes keep the media from being fluid. */
+:where(.loco) img[width],
+:where(.loco) img[height],
+:where(.loco) svg[width],
+:where(.loco) svg[height] {
+    max-width: none;
+}
+
+/* Offset `alt` text from surrounding copy. */
+:where(.loco) img {
+    font-style: italic;
+}
+
+/* SVG elements fall back to their surrounding text color. */
+:where(.loco) svg {
+    fill: currentColor;
+}
+/* ==========================================================================
+   Generic / Buttons
+   ========================================================================== */
+
+:where(.loco) button,
+.c-button {
+    display: inline-block;
+    /* Fixes odd inner spacing in IE7. */
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    outline: 0;
+    border: 0;
+    background: none transparent;
+    color: inherit;
+    /* Lines different sized buttons up a little nicer. */
+    vertical-align: middle;
+    text-align: center;
+    text-decoration: none;
+    text-transform: none;
+    /* Inherit font styles, often needed when styling `input`s as buttons. */
+    font: inherit;
+    line-height: normal;
+    cursor: pointer;
+    -webkit-user-select: none;
+       -moz-user-select: none;
+            user-select: none;
+}
+
+:where(.loco) button:focus,
+:where(.loco) button:hover,
+.c-button:focus,
+.c-button:hover {
+    text-decoration: none;
+}
+
+/* Elements */
+
+/* ==========================================================================
+   Elements / Document
+   ========================================================================== */
+
+html:where(:has(.loco)) {
+    /* The page always fills at least the entire height of the viewport. */
+    min-height: 100%;
+    line-height: 1.5;
+    font-family: var(--font-display);
+    color: var(--color-black);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 699px) {
+
+html:where(:has(.loco)) {
+        font-size: 14px;
+}
+    }
+
+@media (min-width: 700px) and (max-width: 999px) {
+
+html:where(:has(.loco)) {
+        font-size: 14px;
+}
+    }
+
+@media (min-width: 1000px) and (max-width: 1199px) {
+
+html:where(:has(.loco)) {
+        font-size: 15px;
+}
+    }
+
+@media (min-width: 1200px) and (max-width: 1599px) {
+
+html:where(:has(.loco)) {
+        font-size: 16px;
+}
+    }
+
+@media (min-width: 1600px) and (max-width: 1999px) {
+
+html:where(:has(.loco)) {
+        font-size: 17px;
+}
+    }
+
+@media (min-width: 2000px) and (max-width: 2399px) {
+
+html:where(:has(.loco)) {
+        font-size: 18px;
+}
+    }
+
+@media (min-width: 2400px) {
+
+html:where(:has(.loco)) {
+        font-size: 20px;
+}
+    }
+
+html:where(:has(.loco)).is-loading {
+        cursor: wait;
+    }
+
+:where(.loco) ::-moz-selection {
+    background-color: var(--color-selection-background);
+    color: var(--color-selection-text);
+    text-shadow: none;
+}
+
+:where(.loco) ::selection {
+    background-color: var(--color-selection-background);
+    color: var(--color-selection-text);
+    text-shadow: none;
+}
+
+:where(.loco) a {
+    color: inherit;
+}
+
+:where(.loco) *:focus-visible:not(input):not(textarea):not(select) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+[data-theme="dark"] *:focus-visible:not(input):not(textarea):not(select),[data-theme="red"] *:focus-visible:not(input):not(textarea):not(select) {
+        outline-color: #FFFFFF;
+    }
+
+[data-theme="white"] *:focus-visible:not(input):not(textarea):not(select) {
+        outline-color: #ff3131;
+    }
+
+:where(.loco) :is(input,select,textarea):focus-visible {
+        outline: 2px solid var(--color-theme-dark);
+        outline-offset: 0px;
+    }
+
+/* Objects */
+
+/* ==========================================================================
+   Objects / Container
+   ========================================================================== */
+
+/* Page-level constraining and wrapping elements. */
+.o-container {
+    margin-right: auto;
+    margin-left: auto;
+    padding-left: var(--grid-margin);
+    padding-right: var(--grid-margin);
+}
+/* ==========================================================================
+   Objects / SVG Icons
+   ========================================================================== */
+
+/*
+ * Markup
+ *
+ * 1. If icon is accessible and has a title
+ * 2. If icon is decorative
+ *
+ * <i class="o-icon ${modifier}">
+ *     <svg
+ *         class="svg-${icon-name}"
+ *         xmlns="http://www.w3.org/2000/svg"
+ *         role="img" [1]
+ *         aria-hidden="true" [2]
+ *         focusable="false" [2]
+ *         aria-labelledby="${id}" [1]
+ *     >
+ *         <title id="${id}"> [1]
+ *             Locomotive
+ *         </title>
+ *         <use xlink:href="assets/images/sprite.svg#${icon-name}" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+ *     </svg>
+ * </i>
+ */
+
+:root {
+    --icon-width: 1.5rem;
+    --icon-ratio: 1;
+}
+
+.o-icon {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.o-icon svg {
+        display: block;
+        width: var(--icon-width);
+        height: calc(var(--icon-width) * (1 / (var(--icon-ratio))));
+    }
+
+.svg-logo-lenis {
+    --icon-width: 4.1875rem;
+    --icon-ratio: 67/72;
+}
+
+.svg-logo-locomotive {
+    --icon-width: 4.9375rem;
+    --icon-ratio: 79/35;
+}
+
+.svg-arrow-external {
+    --icon-width: 0.75rem;
+}
+
+.svg-inview-01,
+.svg-inview-02,
+.svg-inview-03,
+.svg-inview-04,
+.svg-inview-05,
+.svg-inview-06 {
+    --icon-width: calc(24 * var(--vw, 1vw));
+}
+
+.svg-progress-01,
+.svg-progress-02,
+.svg-progress-03,
+.svg-progress-04,
+.svg-progress-05 {
+    --icon-width: calc(24 * var(--vw, 1vw));
+    --icon-ratio: 224/350;
+}
+
+.svg-parallax-01,
+.svg-parallax-02,
+.svg-parallax-03,
+.svg-parallax-04,
+.svg-parallax-05 {
+    --icon-width: calc(24 * var(--vw, 1vw));
+}
+
+/* ==========================================================================
+   Objects / Grid
+   ========================================================================== */
+
+/*
+ * Help: https://css-tricks.com/snippets/css/complete-guide-grid/
+ *
+ * Usage:
+ *
+ * ```html
+ * <div class="o-grid -col-4 -col-12@from-medium -gutters">
+ *     <div class="o-grid_item u-gc-1/2 u-gc-3/9@from-medium">
+ *         <p>Hello</p>
+ *     </div>
+ *     <div class="o-grid_item u-gc-3/4 u-gc-9/13@from-medium">
+ *         <p>Hello</p>
+ *     </div>
+ * </div>
+ * ```
+ */
+.o-grid {
+    display: grid;
+    width: 100%;
+}
+.o-grid:is(ul,ol) {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+/* Responsive grid columns based on `--grid-columns` */
+.o-grid.-cols {
+        grid-template-columns: repeat(var(--grid-columns), 1fr);
+    }
+.o-grid.-col-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+.o-grid.-col-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+@media (min-width: 1000px) {
+.o-grid.-col-4\@from-medium {
+            grid-template-columns: repeat(4, 1fr);
+    }
+        }
+/* Gutters rows and columns */
+.o-grid.-gutters {
+        gap: var(--grid-gutter);
+        -moz-column-gap: var(--grid-gutter);
+             column-gap: var(--grid-gutter);
+    }
+/* Modifiers */
+.o-grid.-full-height {
+        height: 100%;
+    }
+/* Items inside cells */
+.o-grid.-top-items {
+        align-items: start;
+    }
+.o-grid.-right-items {
+        justify-items: end;
+    }
+.o-grid.-bottom-items {
+        align-items: end;
+    }
+.o-grid.-left-items {
+        justify-items: start;
+    }
+.o-grid.-center-items {
+        align-items: center;
+        justify-items: center;
+    }
+.o-grid.-center-items-x {
+        justify-items: center;
+    }
+.o-grid.-center-items-y {
+        align-items: center;
+    }
+.o-grid.-stretch-items {
+        align-items: stretch;
+        justify-items: stretch;
+    }
+/* Cells */
+.o-grid.-top-cells {
+        align-content: start;
+    }
+.o-grid.-right-cells {
+        justify-content: end;
+    }
+.o-grid.-bottom-cells {
+        align-content: end;
+    }
+.o-grid.-left-cells {
+        justify-content: start;
+    }
+.o-grid.-center-cells {
+        align-content: center;
+        justify-content: center;
+    }
+.o-grid.-center-cells-x {
+        justify-content: center;
+    }
+.o-grid.-center-cells-y {
+        align-content: center;
+    }
+.o-grid.-stretch-cells {
+        align-content: stretch;
+        justify-content: stretch;
+    }
+.o-grid.-space-around-cells {
+        align-content: space-around;
+        justify-content: space-around;
+    }
+.o-grid.-space-around-cells-x {
+        justify-content: space-around;
+    }
+.o-grid.-space-around-cells-y {
+        align-content: space-around;
+    }
+.o-grid.-space-between-cells {
+        justify-content: space-between;
+        align-content: space-between;
+    }
+.o-grid.-space-between-cells-x {
+        justify-content: space-between;
+    }
+.o-grid.-space-between-cells-y {
+        align-content: space-between;
+    }
+.o-grid.-space-evenly-cells {
+        justify-content: space-evenly;
+        align-content: space-evenly;
+    }
+.o-grid.-space-evenly-cells-x {
+        justify-content: space-evenly;
+    }
+.o-grid.-space-evenly-cells-y {
+        align-content: space-evenly;
+    }
+
+/* By default, a grid item takes full width of its parent. */
+.o-grid_item {
+    grid-column-start: var(--gc-start, 1);
+    grid-column-end: var(--gc-end, -1);
+}
+.o-grid_item.-align-end {
+        align-self: end;
+    }
+/* Components */
+/* ==========================================================================
+   Components / Headings
+   ========================================================================== */
+
+/* Each size reaches its maximum at 1440px wide (1vw = 14.4px). */
+:root {
+    --font-size-serif-large:  clamp(100px, calc(300 / 14.4 * var(--vw, 1vw)), 300px);
+    --font-size-serif-medium: clamp(40px, calc(120 / 14.4 * var(--vw, 1vw)), 120px);
+
+    --font-size-h1:     clamp(54px, calc(120 / 14.4 * var(--vw, 1vw)), 120px);
+    --font-size-h2:     clamp(32px, calc(90 / 14.4 * var(--vw, 1vw)), 90px);
+    --font-size-h3:     clamp(14px, calc(28 / 14.4 * var(--vw, 1vw)), 28px);
+}
+
+/* The heading styles are repeated in `rail.css`, `hero.css` and `sticky-heading.css`. */
+.c-heading {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-regular);
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+.c-heading.-h1 {
+        font-size: var(--font-size-h1);
+    }
+.c-heading.-h2 {
+        font-size: var(--font-size-h2);
+    }
+.c-heading.-h3 {
+        font-size: var(--font-size-h3);
+    }
+
+.c-heading-serif {
+    font-family: var(--font-serif);
+    font-weight: var(--font-weight-light);
+    line-height: 0.85;
+    letter-spacing: -0.03em;
+}
+
+.c-heading-serif.-large {
+        font-size: var(--font-size-serif-large);
+    }
+
+.c-heading-serif.-medium {
+        font-size: var(--font-size-serif-medium);
+    }
+
+/* ==========================================================================
+   Components / Text
+   ========================================================================== */
+
+:root {
+    --font-size-body-regular: 1rem;
+    --font-size-body-medium:  1.3125rem;
+    --font-size-label:        1rem;
+    --font-size-label-small:  0.75rem;
+}
+
+/* The text styles are repeated in `button.css`. */
+.c-text {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+.c-text.-body-regular {
+        font-size: var(--font-size-body-regular);
+    }
+.c-text.-body-medium {
+        font-size: var(--font-size-body-medium);
+    }
+.c-text.-label {
+        font-size: var(--font-size-label);
+    }
+.c-text.-label-small {
+        font-size: var(--font-size-label-small);
+    }
+/* ==========================================================================
+   Components / Buttons
+   ========================================================================== */
+
+.c-button {
+    --button-height: 3.5rem;
+    --button-padding: 1rem;
+    --button-gap: 1rem;
+
+    --button-color-text: var(--color-background);
+    --button-color-background: var(--color-text);
+    --button-color-stroke: var(--color-text);
+
+    --button-hover-color-text: var(--color-text);
+    --button-hover-color-background: var(--color-background);
+
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    color: var(--button-color-text);
+    border: 1px solid var(--button-color-stroke);
+    background-color: var(--button-color-background);
+}
+
+.c-button.-stroke {
+        --button-color-text: currentColor;
+        --button-color-background: transparent;
+
+        --button-hover-color-text: var(--color-background);
+        --button-hover-color-background: var(--color-text);
+    }
+
+.c-button_wrap:nth-child(2) {
+        position: absolute;
+        top: -1px;
+        left: -1px;
+        width: calc(100% + 2px);
+        height: calc(100% + 2px);
+        color: var(--button-hover-color-text);
+        background-color: var(--button-hover-color-background);
+        clip-path: inset(10% -100% 10% 100% round 4px 4px 4px 4px);
+        transition: clip-path var(--timing-normal) var(--ease-power3-in-out);
+    }
+
+.c-button:hover .c-button_wrap:nth-child(2) {
+            clip-path: inset(0 0 0 0 round 4px 4px 4px 4px);
+        }
+
+.c-button_inner {
+    display: inline-flex;
+    align-items: center;
+    -moz-column-gap: var(--button-gap);
+         column-gap: var(--button-gap);
+    min-height: var(--button-height);
+    padding: 0 var(--button-padding);
+    transition: transform var(--timing-normal) var(--ease-power3-in-out);
+}
+
+.c-button:hover .c-button_wrap:nth-child(1) .c-button_inner {
+        transform: translate3d(calc(-1 * var(--icon-width) - var(--button-gap)), 0, 0);
+    }
+
+.c-button_wrap:nth-child(2) .c-button_inner {
+        position: absolute;
+        top: -1px;
+        left: -1px;
+        width: calc(100% + 2px);
+        height: calc(100% + 2px);
+        flex-direction: row-reverse;
+        transform: translate3d(calc(var(--icon-width) + var(--button-gap)), 0, 0);
+    }
+
+.c-button:hover .c-button_wrap:nth-child(2) .c-button_inner {
+        transform: translate3d(0, 0, 0);
+    }
+
+/* Repeats the `.c-text` styles. */
+.c-button_label {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-size: var(--font-size-label);
+}
+/* ==========================================================================
+   Components / Header
+   ========================================================================== */
+
+.c-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: grid;
+    align-items: center;
+    grid-template-columns: repeat(3, 1fr);
+    -moz-column-gap: var(--grid-gutter);
+         column-gap: var(--grid-gutter);
+    color: var(--color-header-text);
+    background-color: var(--color-header-background);
+    padding: var(--grid-margin);
+    z-index: var(--z-header);
+}
+
+[data-header-theme="red"] .c-header {
+        --color-header-text: var(--color-white);
+        --color-header-background: var(--color-red);
+    }
+
+[data-header-theme="black"] .c-header {
+        --color-header-text: var(--color-white);
+        --color-header-background: var(--color-black);
+    }
+
+[data-header-theme="white"] .c-header {
+        --color-header-text: var(--color-red);
+        --color-header-background: var(--color-white);
+    }
+
+@media (max-width: 699px) {
+
+.c-header {
+        align-items: flex-start;
+}
+    }
+
+@media (min-width: 700px) {
+
+.c-header {
+        height: var(--header-height);
+}
+    }
+
+html:where(:has(.loco)).is-first-loaded .c-header {
+        transition: color var(--timing-faster), background-color var(--timing-faster);
+    }
+
+.c-header_col {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.c-header_col.-center {
+        justify-content: center;
+        align-items: center;
+    }
+
+@media (max-width: 699px) {
+
+.c-header_col {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--grid-margin);
+}
+
+        .c-header_col:last-of-type {
+            align-items: flex-end;
+        }
+    }
+
+.c-header-theme-toggler {
+    position: absolute;
+    top: calc(-1 * var(--header-height));
+    bottom: var(--header-height);
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Components / Hero
+   ========================================================================== */
+
+.c-hero_sticky {
+    position: sticky;
+    bottom: 0;
+}
+
+.c-hero_main {
+    display: grid;
+    gap: var(--grid-gutter);
+    align-items: flex-end;
+    min-height: 100svh;
+    padding-bottom: var(--grid-margin);
+    position: relative;
+    z-index: 10;
+}
+
+.c-hero_main.-footer {
+        min-height: 100svh;
+    }
+
+@media (max-width: 699px) {
+
+.c-hero_main {
+        grid-template-rows: 1fr auto 1fr;
+}
+    }
+
+@media (min-width: 700px) {
+
+.c-hero_main {
+        grid-template-columns: 1fr 1fr;
+}
+    }
+
+.c-hero_heading {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--spacing-md);
+    height: 100%;
+}
+
+@media (max-width: 699px) {
+
+.c-hero_heading {
+        grid-row: 2/3;
+}
+    }
+
+@media (min-width: 700px) {
+
+.c-hero_heading {
+        grid-column: 2/3;
+        grid-row: 1/2;
+}
+    }
+
+@media (max-width: 699px) {
+
+.c-hero_nav {
+        grid-row: 3/4;
+}
+    }
+
+@media (min-width: 700px) {
+
+.c-hero_nav {
+        grid-column: 1/2;
+        grid-row: 1/2;
+}
+    }
+
+.c-hero_title {
+    margin-block: auto;
+}
+
+.c-footer .c-hero_title {
+        margin-top: auto;
+        margin-bottom: 0;
+    }
+
+.c-hero_links_item + .c-hero_links_item {
+        margin-top: 0.5rem;
+    }
+
+.c-hero_description_container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    -moz-column-gap: var(--grid-gutter);
+         column-gap: var(--grid-gutter);
+    align-items: flex-end;
+}
+
+.c-hero_version {
+    display: flex;
+    justify-content: flex-end;
+    -moz-column-gap: .5em;
+         column-gap: .5em;
+}
+
+@media (max-width: 699px) {
+
+.c-hero_version {
+        position: absolute;
+        bottom: var(--grid-margin);
+        right: 0;
+}
+    }
+
+.c-hero_version span {
+        transition: transform var(--timing-slow) var(--ease-power3-out);
+        transform: translate3d(0,100%,0);
+    }
+
+:where(.loco) :is(.c-hero_version span):nth-child(1) {
+            position: relative;
+            top: .1em;
+        }
+
+.c-hero_version.is-inview span {
+            transform: translate3d(0,0,0);
+        }
+
+.c-hero_line {
+    display: block;
+    clip-path: inset(-5% 0);
+}
+
+.c-hero_word {
+    display: inline-block;
+    transform: translate3d(0,-110%,0);
+}
+
+html:where(:has(.loco)).is-first-loaded .c-hero_word {
+        transition: transform var(--timing-medium) var(--ease-power3-out);
+        transition-delay: calc(var(--index) * 0.1s);
+    }
+
+html:where(:has(.loco)).is-ready .c-hero_word.-hero {
+            transform: translate3d(0,0,0);
+        }
+
+.is-inview .c-hero_word.-footer {
+            transform: translate3d(0,0,0);
+        }
+
+/* ==========================================================================
+   Components / Rail
+   ========================================================================== */
+
+.c-rail {
+    position: relative;
+    overflow: hidden;
+    padding: var(--spacing-md) 0;
+}
+
+.c-rail_inner {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+/* Repeats the `.c-heading-serif` styles. */
+.c-rail_item {
+    font-family: var(--font-serif);
+    font-weight: var(--font-weight-light);
+    line-height: 0.85;
+    letter-spacing: -0.03em;
+    font-size: var(--font-size-serif-medium);
+    padding-right: 0.5em;
+}
+.c-rail_item .c-icon {
+        transform: translateY(-0.075em);
+    }
+
+.c-rail_glyph {
+    display: inline-block;
+    padding-left: 0.5em;
+    width: 100px;
+    text-align: center;
+}
+
+@media (min-width: 1000px) {
+
+.c-rail_glyph {
+        width: 140px;
+}
+    }
+
+@media (min-width: 1200px) {
+
+.c-rail_glyph {
+        width: 170px;
+}
+    }
+
+/* ==========================================================================
+   Components / Cascade
+   ========================================================================== */
+
+.c-cascade {
+    position: relative;
+}
+
+.c-cascade_text {
+    display: flex;
+    flex-direction: column;
+    max-width: 13.75rem;
+}
+
+@media (max-width: 1199px) {
+
+.c-cascade_text {
+        margin-left: 50%;
+        margin-bottom: var(--spacing-xl);
+}
+    }
+
+@media (min-width: 1200px) {
+
+.c-cascade_text {
+        position: absolute;
+        top: 0;
+        left: calc((100% + var(--grid-gutter)) / 4 * 3);
+}
+    }
+
+.c-cascade_container {
+    display: flex;
+    justify-content: center;
+    margin-left: calc(-1 * var(--grid-margin));
+    margin-right: calc(-1 * var(--grid-margin));
+    overflow: hidden;
+}
+
+.c-cascade_inner {
+    width: auto;
+}
+
+.c-cascade_item + .c-cascade_item {
+        margin-left: calc(var(--item-index) * 2.35em);
+        margin-top: calc(-1em);
+    }
+
+.c-cascade_item:nth-child(odd) {
+        opacity: 0.35;
+    }
+
+.c-cascade_line {
+    display: block;
+    perspective: 100vw;
+    transform-style: preserve-3d;
+}
+
+/* Each of the 8 items unfolds over its own eighth of `--progress`. */
+.c-cascade_word {
+    --item-progress: calc(var(--progress) * 8 - var(--item-index));
+
+    display: inline-block;
+    white-space: nowrap;
+    transform: rotate3d(1, 0, 0, clamp(0deg, 90deg - var(--item-progress) * 90deg, 90deg));
+    opacity: clamp(0, var(--item-progress), 1);
+    transform-origin: top;
+    clip-path: inset(0);
+}
+
+.c-cascade_glyph {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    font-size: var(--font-size-serif-medium);
+}
+
+/* ==========================================================================
+   Components / Section heading
+   ========================================================================== */
+
+.c-section-heading {
+    display: flex;
+    flex-direction: column;
+}
+
+.c-section-heading_line + .c-section-heading_line {
+        margin-top: 0.05em;
+    }
+
+@media (max-width: 999px) {
+
+.c-section-heading_line {
+        display: flex;
+        flex-wrap: wrap;
+}
+    }
+
+@media (min-width: 1000px) {
+
+.c-section-heading_line:last-child {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            -moz-column-gap: var(--grid-gutter);
+                 column-gap: var(--grid-gutter);
+            align-items: flex-end;
+    }
+        }
+
+.c-section-heading_word {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+}
+
+@media (max-width: 999px) {
+        .c-section-heading_line:last-child .c-section-heading_word {
+            margin-bottom: 3.125rem;
+        }
+    }
+
+@media (min-width: 1000px) {
+        .c-section-heading_line:last-child .c-section-heading_word {
+            grid-column: 2/3;
+            margin-bottom: -0.02em;
+        }
+    }
+
+.c-section-heading_label {
+    display: flex;
+    align-items: center;
+}
+
+@media (max-width: 999px) {
+
+.c-section-heading_label {
+        flex: 0 0 50%;
+}
+
+        .c-section-heading_label.-left {
+            flex-direction: column;
+        }
+
+        .c-section-heading_label.-right {
+            flex-direction: column-reverse;
+        }
+    }
+
+@media (min-width: 1000px) {
+
+.c-section-heading_label {
+        justify-content: center;
+        -moz-column-gap: .5em;
+             column-gap: .5em;
+        grid-row: 1/2;
+}
+
+        .c-section-heading_label.-left {
+            grid-column: 1/2;
+        }
+
+        .c-section-heading_label.-right {
+            grid-column: 3/4;
+        }
+    }
+
+/* ==========================================================================
+   Components / Tool
+   ========================================================================== */
+
+.c-tool {
+    position: relative;
+    background-color: var(--color-red);
+    overflow: hidden;
+}
+
+.c-tool.-parallax {
+        padding-bottom: var(--spacing-sm);
+
+        /* Eased fade to the background red. */
+    }
+
+.c-tool.-parallax:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: var(--spacing-xl);
+            background-image: linear-gradient(
+                to bottom,
+                hsla(0, 100%, 60%, 0) 0%,
+                hsla(0, 100%, 60%, 0.013) 8.1%,
+                hsla(0, 100%, 60%, 0.049) 15.5%,
+                hsla(0, 100%, 60%, 0.104) 22.5%,
+                hsla(0, 100%, 60%, 0.175) 29%,
+                hsla(0, 100%, 60%, 0.259) 35.3%,
+                hsla(0, 100%, 60%, 0.352) 41.2%,
+                hsla(0, 100%, 60%, 0.45) 47.1%,
+                hsla(0, 100%, 60%, 0.55) 52.9%,
+                hsla(0, 100%, 60%, 0.648) 58.8%,
+                hsla(0, 100%, 60%, 0.741) 64.7%,
+                hsla(0, 100%, 60%, 0.825) 71%,
+                hsla(0, 100%, 60%, 0.896) 77.5%,
+                hsla(0, 100%, 60%, 0.951) 84.5%,
+                hsla(0, 100%, 60%, 0.987) 91.9%,
+                hsla(0, 100%, 60%, 1) 100%
+            );
+
+            z-index: 1;
+        }
+
+.c-tool_head {
+    position: relative;
+    display: grid;
+    -moz-column-gap: var(--grid-gutter);
+         column-gap: var(--grid-gutter);
+    z-index: 1;
+    padding-top: 0.5rem;
+}
+
+@media (max-width: 999px) {
+
+.c-tool_head {
+        grid-template-columns: repeat(4, 1fr);
+}
+    }
+
+@media (min-width: 1000px) {
+
+.c-tool_head {
+        grid-template-columns: repeat(3, 1fr);
+        margin-left: calc((100% + var(--grid-gutter)) / 4);
+}
+    }
+
+.c-tool_head::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background-color: currentColor;
+        transform-origin: top right;
+        transform: scale3d(0, 1, 1);
+    }
+
+html:where(:has(.loco)).is-first-loaded .c-tool_head::before {
+        transition: transform var(--timing-slow) var(--ease-power3-in-out);
+    }
+
+html:where(:has(.loco)).is-first-loaded .c-tool.is-inview .c-tool_head::before {
+        transform: scale3d(1, 1, 1);
+    }
+
+@media (max-width: 999px) {
+
+.c-tool_index {
+        grid-column: span 2;
+}
+    }
+
+@media (min-width: 1000px) {
+
+.c-tool_index {
+        grid-column: span 1;
+}
+    }
+
+@media (max-width: 699px) {
+
+.c-tool_label {
+        grid-column: span 2;
+}
+    }
+
+@media (min-width: 700px) {
+
+.c-tool_label {
+        grid-column: span 1;
+}
+    }
+
+@media (max-width: 699px) {
+
+.c-tool_description {
+        grid-column: 1/-1;
+        grid-row: 3/4;
+        max-width: 17.5rem;
+        margin-top: 0.625rem;
+}
+    }
+
+@media (min-width: 700px) {
+
+.c-tool_description {
+        grid-column: span 1;
+        grid-column-end: -1;
+}
+    }
+
+.c-tool_title {
+    grid-column: 1/-1;
+    max-width: 31.25rem;
+}
+
+@media (max-width: 699px) {
+
+.c-tool_title {
+        grid-row: 2/3;
+        margin-top: 0.8em;
+        margin-bottom: 0.4em;
+}
+    }
+
+.c-tool_playground {
+    position: relative;
+    aspect-ratio: var(--container-ratio);
+    width: 100%;
+}
+
+@media (max-width: 699px) {
+
+.c-tool.-parallax .c-tool_playground {
+            margin-top: var(--spacing-md);
+    }
+        }
+
+.c-tool_shape {
+    position: absolute;
+
+    /* Positions are in pixels on a 1440px wide container. */
+}
+
+.c-tool.-inview .c-tool_shape {
+        left: calc(var(--left, 0) / 1440 * 100%);
+        top: calc(var(--top, 0) / (1 / (var(--container-ratio)) * 1440) * 100%);
+        transform: translateX(-50%) translateY(-50%);
+    }
+
+.-first:is(.c-tool.-inview .c-tool_shape) {
+            --top: 502;
+            --left: 90;
+        }
+
+.-second:is(.c-tool.-inview .c-tool_shape) {
+            --top: 700;
+            --left: 355;
+        }
+
+.-third:is(.c-tool.-inview .c-tool_shape) {
+            --top: 475;
+            --left: 655;
+        }
+
+.-fourth:is(.c-tool.-inview .c-tool_shape) {
+            --top: 250;
+            --left: 987;
+        }
+
+.-fifth:is(.c-tool.-inview .c-tool_shape) {
+            --top: 345;
+            --left: 1310;
+        }
+
+.-sixth:is(.c-tool.-inview .c-tool_shape) {
+            --top: 750;
+            --left: 1050;
+        }
+
+.-first:is(.c-tool.-inview .c-tool_shape) svg {
+            transform: rotate(calc(var(--progress) * -90deg));
+        }
+
+.-fifth:is(.c-tool.-inview .c-tool_shape) svg {
+            transform: rotate(calc(var(--progress) * 150deg));
+        }
+
+.c-tool.-progress .c-tool_shape {
+        top: 50%;
+        left: 50%;
+        transform: translateX(-50%) translateY(-50%);
+    }
+
+.-fourth:is(.c-tool.-progress .c-tool_shape) {
+            z-index: 1;
+        }
+
+.c-tool.-parallax .c-tool_shape {
+        left: calc(var(--left, 0));
+        top: calc(var(--top, 0));
+        transform: translateX(-50%) translateY(-50%);
+    }
+
+.-first:is(.c-tool.-parallax .c-tool_shape) {
+            --top: 40%;
+            --left: 16%;
+        }
+
+.-second:is(.c-tool.-parallax .c-tool_shape) {
+            --top: 55%;
+            --left: 34%;
+        }
+
+.-third:is(.c-tool.-parallax .c-tool_shape) {
+            --top: 30%;
+            --left: 53%;
+        }
+
+.-fourth:is(.c-tool.-parallax .c-tool_shape) {
+            --top: 65%;
+            --left: 68%;
+        }
+
+.-fifth:is(.c-tool.-parallax .c-tool_shape) {
+            --top: 40%;
+            --left: 86%;
+        }
+
+.c-tool.-inview .c-tool_shape_svg {
+        transform: scale3d(0, 0, 1);
+    }
+
+html:where(:has(.loco)).is-first-loaded .c-tool.-inview .c-tool_shape_svg {
+        transition: transform var(--timing-normal) var(--ease-power3-out);
+    }
+
+.c-tool.-inview .c-tool_shape.is-inview .c-tool_shape_svg {
+        transform: scale3d(1, 1, 1);
+    }
+
+.c-tool.-progress .c-tool_shape_svg {
+        display: block;
+        transform: translate3d(
+            calc((0.5 + 0.5 * var(--progress)) * var(--index) * 100%),
+            0,
+            0
+        );
+    }
+
+@keyframes rotation {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(180deg);
+    }
+}
+
+/* ==========================================================================
+   Components / Features grid
+   ========================================================================== */
+
+.c-features-grid {
+    position: relative;
+}
+
+@media (max-width: 699px) {
+
+.c-features-grid {
+        --rows: 6;
+        --columns: 2;
+        --cell-ratio: 180/220;
+        --grid-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xml:space='preserve' viewBox='0 0 361.5 1980'%3E%3Cpath fill='%23282828' fill-rule='evenodd' d='M173 1760H1.5c-.3 0-.5.2-.5.5s.2.5.5.5H173c4.4 0 8 3.6 8 8v211h1v-211c0-4.4 3.6-8 8-8h171.5v-1H190c-4.4 0-8-3.6-8-8v-203c0-4.4 3.6-8 8-8h171.5v-1H190c-4.4 0-8-3.6-8-8v-203c0-4.4 3.6-8 8-8h171.5v-1H190c-4.4 0-8-3.6-8-8v-203c0-4.4 3.6-8 8-8h171.5v-1H190c-4.4 0-8-3.6-8-8V889c0-4.4 3.6-8 8-8h171.5v-1H190c-4.4 0-8-3.6-8-8V669c0-4.4 3.6-8 8-8h171.5v-1H190c-4.4 0-8-3.6-8-8V449c0-4.4 3.6-8 8-8h171.5v-1H190c-4.4 0-8-3.6-8-8V229c0-4.4 3.6-8 8-8h171.5v-1H190c-4.4 0-8-3.6-8-8V.5c0-.3-.2-.5-.5-.5s-.5.2-.5.5V212c0 4.4-3.6 8-8 8H1.5c-.3 0-.5.2-.5.5s.2.5.5.5H173c4.4 0 8 3.6 8 8v203c0 4.4-3.6 8-8 8H1.5c-.3 0-.5.2-.5.5s.2.5.5.5H173c4.4 0 8 3.6 8 8v203c0 4.4-3.6 8-8 8H1.5c-.3 0-.5.2-.5.5s.2.5.5.5H173c4.4 0 8 3.6 8 8v203c0 4.4-3.6 8-8 8H1.5c-.3 0-.5.2-.5.5s.2.5.5.5H173c4.4 0 8 3.6 8 8v203c0 4.4-3.6 8-8 8H1.5c-.3 0-.5.2-.5.5s.2.5.5.5H173c4.4 0 8 3.6 8 8v203c0 4.4-3.6 8-8 8H1.5c-.3 0-.5.2-.5.5s.2.5.5.5H173c4.4 0 8 3.6 8 8v203c0 4.4-3.6 8-8 8H1.5c-.3 0-.5.2-.5.5s.2.5.5.5H173c4.4 0 8 3.6 8 8v203c0 4.4-3.6 8-8 8z' clip-rule='evenodd'/%3E%3C/svg%3E%0A");
+}
+    }
+
+@media (min-width: 700px) {
+
+.c-features-grid {
+        --rows: 6;
+        --columns: 4;
+        --cell-ratio: 1;
+        --grid-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 1400 4198'%3E%3Cpath fill='%23282828' fill-rule='evenodd' d='M342 349a8 8 0 0 0 8-8V.5a.5.5 0 0 1 1 0V341a8 8 0 0 0 8 8h333.5a8 8 0 0 0 8-8V.5a.5.5 0 0 1 1 0V341a8 8 0 0 0 8 8h333a8 8 0 0 0 8-8V.5c0-.276.22-.5.5-.5s.5.224.5.5V341a8 8 0 0 0 8 8h340c.28 0 .5.224.5.5s-.22.5-.5.5h-340a8 8 0 0 0-8 8v333a8 8 0 0 0 8 8h340c.28 0 .5.224.5.5s-.22.5-.5.5h-340a8 8 0 0 0-8 8v333c0 4.42 3.58 8 8 8h339c.28 0 .5.22.5.5s-.22.5-.5.5h-339c-4.42 0-8 3.58-8 8v333c0 4.42 3.58 8 8 8h339c.28 0 .5.22.5.5s-.22.5-.5.5h-339c-4.42 0-8 3.58-8 8v333c0 4.42 3.58 8 8 8h339c.28 0 .5.22.5.5s-.22.5-.5.5h-339c-4.42 0-8 3.58-8 8v333c0 4.42 3.58 8 8 8h339c.28 0 .5.22.5.5s-.22.5-.5.5h-339c-4.42 0-8 3.58-8 8v333c0 4.42 3.58 8 8 8h339c.28 0 .5.22.5.5s-.22.5-.5.5h-339c-4.42 0-8 3.58-8 8v333c0 4.42 3.58 8 8 8h339c.28 0 .5.22.5.5s-.22.5-.5.5h-339c-4.42 0-8 3.58-8 8v333c0 4.42 3.58 8 8 8h339c.28 0 .5.22.5.5s-.22.5-.5.5h-339c-4.42 0-8 3.58-8 8v333c0 4.42 3.58 8 8 8h339c.28 0 .5.22.5.5s-.22.5-.5.5h-339c-4.42 0-8 3.58-8 8v333c0 4.42 3.58 8 8 8h339c.28 0 .5.22.5.5s-.22.5-.5.5h-339c-4.42 0-8 3.58-8 8v339.5c0 .28-.22.5-.5.5s-.5-.22-.5-.5V3858c0-4.42-3.58-8-8-8h-333a8 8 0 0 0-8 8v339.5c0 .28-.224.5-.5.5s-.5-.22-.5-.5V3858a8 8 0 0 0-8-8H359a8 8 0 0 0-8 8v339.5c0 .28-.224.5-.5.5s-.5-.22-.5-.5V3858a8 8 0 0 0-8-8H.5c-.276 0-.5-.22-.5-.5s.224-.5.5-.5H342a8 8 0 0 0 8-8v-333a8 8 0 0 0-8-8H.5c-.276 0-.5-.22-.5-.5s.224-.5.5-.5H342a8 8 0 0 0 8-8v-333a8 8 0 0 0-8-8H.5c-.276 0-.5-.22-.5-.5s.224-.5.5-.5H342a8 8 0 0 0 8-8v-333a8 8 0 0 0-8-8H.5c-.276 0-.5-.22-.5-.5s.224-.5.5-.5H342a8 8 0 0 0 8-8v-333a8 8 0 0 0-8-8H.5c-.276 0-.5-.22-.5-.5s.224-.5.5-.5H342a8 8 0 0 0 8-8v-333a8 8 0 0 0-8-8H.5c-.276 0-.5-.22-.5-.5s.224-.5.5-.5H342a8 8 0 0 0 8-8v-333a8 8 0 0 0-8-8H.5c-.276 0-.5-.22-.5-.5s.224-.5.5-.5H342a8 8 0 0 0 8-8v-333a8 8 0 0 0-8-8H.5c-.276 0-.5-.22-.5-.5s.224-.5.5-.5H342a8 8 0 0 0 8-8v-333a8 8 0 0 0-8-8H.5c-.276 0-.5-.22-.5-.5s.224-.5.5-.5H342a8 8 0 0 0 8-8V708a8 8 0 0 0-8-8H.5a.5.5 0 0 1 0-1H342a8 8 0 0 0 8-8V358a8 8 0 0 0-8-8H.5a.5.5 0 0 1 0-1H342Zm17 1a8 8 0 0 0-8 8v333a8 8 0 0 0 8 8h333.5a8 8 0 0 0 8-8V358a8 8 0 0 0-8-8H359Zm350.5 0a8 8 0 0 0-8 8v333a8 8 0 0 0 8 8h333a8 8 0 0 0 8-8V358a8 8 0 0 0-8-8h-333Zm341 358a8 8 0 0 0-8-8h-333a8 8 0 0 0-8 8v333a8 8 0 0 0 8 8h333c4.42 0 8-3.58 8-8V708Zm0 350c0-4.42-3.58-8-8-8h-333a8 8 0 0 0-8 8v333a8 8 0 0 0 8 8h333c4.42 0 8-3.58 8-8v-333Zm0 350c0-4.42-3.58-8-8-8h-333a8 8 0 0 0-8 8v333a8 8 0 0 0 8 8h333c4.42 0 8-3.58 8-8v-333Zm0 350c0-4.42-3.58-8-8-8h-333a8 8 0 0 0-8 8v333a8 8 0 0 0 8 8h333c4.42 0 8-3.58 8-8v-333Zm0 350c0-4.42-3.58-8-8-8h-333a8 8 0 0 0-8 8v333a8 8 0 0 0 8 8h333c4.42 0 8-3.58 8-8v-333Zm0 350c0-4.42-3.58-8-8-8h-333a8 8 0 0 0-8 8v333a8 8 0 0 0 8 8h333c4.42 0 8-3.58 8-8v-333Zm0 350c0-4.42-3.58-8-8-8h-333a8 8 0 0 0-8 8v333a8 8 0 0 0 8 8h333c4.42 0 8-3.58 8-8v-333Zm0 350c0-4.42-3.58-8-8-8h-333a8 8 0 0 0-8 8v333a8 8 0 0 0 8 8h333c4.42 0 8-3.58 8-8v-333Zm0 350c0-4.42-3.58-8-8-8h-333a8 8 0 0 0-8 8v333a8 8 0 0 0 8 8h333c4.42 0 8-3.58 8-8v-333Zm-358 341a8 8 0 0 0 8-8v-333a8 8 0 0 0-8-8H359a8 8 0 0 0-8 8v333a8 8 0 0 0 8 8h333.5ZM351 3491a8 8 0 0 0 8 8h333.5a8 8 0 0 0 8-8v-333a8 8 0 0 0-8-8H359a8 8 0 0 0-8 8v333Zm0-350a8 8 0 0 0 8 8h333.5a8 8 0 0 0 8-8v-333a8 8 0 0 0-8-8H359a8 8 0 0 0-8 8v333Zm0-350a8 8 0 0 0 8 8h333.5a8 8 0 0 0 8-8v-333a8 8 0 0 0-8-8H359a8 8 0 0 0-8 8v333Zm0-350a8 8 0 0 0 8 8h333.5a8 8 0 0 0 8-8v-333a8 8 0 0 0-8-8H359a8 8 0 0 0-8 8v333Zm0-350a8 8 0 0 0 8 8h333.5a8 8 0 0 0 8-8v-333a8 8 0 0 0-8-8H359a8 8 0 0 0-8 8v333Zm0-350a8 8 0 0 0 8 8h333.5a8 8 0 0 0 8-8v-333a8 8 0 0 0-8-8H359a8 8 0 0 0-8 8v333Zm0-350a8 8 0 0 0 8 8h333.5a8 8 0 0 0 8-8v-333a8 8 0 0 0-8-8H359a8 8 0 0 0-8 8v333Zm0-350a8 8 0 0 0 8 8h333.5a8 8 0 0 0 8-8V708a8 8 0 0 0-8-8H359a8 8 0 0 0-8 8v333Z' clip-rule='evenodd'/%3E%3C/svg%3E%0A");
+}
+    }
+
+.c-features-grid:before {
+        content: '';
+        display: block;
+        width: 100%;
+        padding-top: calc(
+            (var(--rows) + 2) / var(--columns) * (1 / (var(--cell-ratio))) *
+                100%
+        );
+        pointer-events: none;
+    }
+
+.c-features-grid:after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-image: var(--grid-image);
+        pointer-events: none;
+    }
+
+.c-features-grid_container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.c-features-grid_container::before,.c-features-grid_container::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        width: 100%;
+        padding-top: calc(
+            1 / var(--columns) * (1 / (var(--cell-ratio))) * 100%
+        );
+        background-color: var(--color-background);
+        z-index: 1;
+    }
+
+.c-features-grid_container::before {
+        top: 0;
+        -webkit-mask-image: -webkit-linear-gradient(
+            bottom,
+            rgba(0, 0, 0, 0),
+            rgba(0, 0, 0, 1)
+        );
+    }
+
+.c-features-grid_container::after {
+        bottom: 0;
+        -webkit-mask-image: -webkit-linear-gradient(
+            top,
+            rgba(0, 0, 0, 0),
+            rgba(0, 0, 0, 1)
+        );
+    }
+
+.c-features-grid_inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr);
+    grid-template-rows: repeat(var(--rows), 1fr);
+    width: 100%;
+    height: 100%;
+    padding-top: calc(1 / var(--columns) * (1 / (var(--cell-ratio))) * 100%);
+    padding-bottom: calc(1 / var(--columns) * (1 / (var(--cell-ratio))) * 100%);
+    pointer-events: none;
+}
+
+@media (max-width: 699px) {
+
+.c-features-grid_inner {
+        grid-template-areas:
+            'locomotive lenis'
+            '. scrollbar'
+            'normalized sticky'
+            'io sticky'
+            'direction scroll-to'
+            '. custom-easing';
+}
+    }
+
+@media (min-width: 700px) {
+
+.c-features-grid_inner {
+        grid-template-areas:
+            'scrollbar  . lenis locomotive'
+            '. normalized  . .'
+            '. . sticky .'
+            'io . sticky .'
+            '. scroll-to sticky direction'
+            '. custom-easing sticky direction';
+}
+    }
+
+.c-features-grid_cell {
+    position: relative;
+    text-align: left;
+}
+
+.c-features-grid_cell.-lenis {
+        grid-area: lenis;
+    }
+
+.c-features-grid_cell.-locomotive {
+        grid-area: locomotive;
+    }
+
+.c-features-grid_cell.-scrollbar {
+        grid-area: scrollbar;
+    }
+
+.c-features-grid_cell.-normalized {
+        grid-area: normalized;
+    }
+
+.c-features-grid_cell.-sticky {
+        grid-area: sticky;
+    }
+
+.c-features-grid_cell.-io {
+        grid-area: io;
+    }
+
+.c-features-grid_cell.-scroll-to {
+        grid-area: scroll-to;
+    }
+
+.c-features-grid_cell.-direction {
+        grid-area: direction;
+    }
+
+.c-features-grid_cell.-custom-easing {
+        grid-area: custom-easing;
+    }
+
+@media (min-width: 700px) {
+        .c-features-grid_cell.-io {
+            transition: transform var(--timing-slow) var(--ease-power3-out);
+        }
+
+            .c-features-grid_cell.-io.is-inview {
+                transform: translate3d(100%, 0, 0);
+            }
+    }
+
+.c-features-grid_cell_ratio {
+    display: flex;
+    aspect-ratio: var(--cell-ratio);
+    padding: 1rem;
+    pointer-events: auto;
+}
+
+@media (min-width: 700px) {
+
+.c-features-grid_cell.-sticky .c-features-grid_cell_ratio {
+            position: sticky;
+            top: calc(var(--header-height) + 1px);
+            z-index: 1;
+    }
+            :where(.loco) :is(.c-features-grid_cell.-sticky .c-features-grid_cell_ratio)::before {
+                content: '';
+                position: absolute;
+                background-color: var(--color-background);
+                z-index: -1;
+                top: -1px;
+                left: 0px;
+                width: calc(100% + 1px);
+                height: calc(100% + 1px);
+                border: 1px solid #282828;
+                border-radius: calc(var(--vw, 1vw) * 0.6);
+            }
+        }
+
+.c-features-grid_cell.-direction .c-features-grid_cell_ratio {
+        position: relative;
+    }
+
+@media (min-width: 700px) {
+        .c-features-grid_cell.-io .c-features-grid_cell_ratio {
+            z-index: 1;
+        }
+
+            :where(.loco) :is(.c-features-grid_cell.-io .c-features-grid_cell_ratio)::before {
+                content: '';
+                position: absolute;
+                top: -1px;
+                left: 0px;
+                width: calc(100% + 1px);
+                height: calc(100% + 1px);
+                background-color: var(--color-background);
+                border-top: 1px solid #282828;
+                border-right: 1px solid #282828;
+                border-bottom: 1px solid #282828;
+                border-top-right-radius: calc(var(--vw, 1vw) * 0.6);
+                border-bottom-right-radius: calc(var(--vw, 1vw) * 0.6);
+                z-index: -1;
+            }
+            :where(.loco) :is(.c-features-grid_cell.-io.is-inview .c-features-grid_cell_ratio)::before {
+                border-left: 1px solid #282828;
+                border-radius: calc(var(--vw, 1vw) * 0.6);
+            }
+    }
+
+.c-features-grid_cell_inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    padding-right: 1.875rem;
+}
+
+.c-features-grid_cell_inner.-logo {
+        padding-right: 0;
+    }
+
+.c-features-grid_link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+@media (hover: hover) {
+        .c-features-grid_link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.07;
+            background-color: currentColor;
+            clip-path: polygon(
+                80% 20%,
+                80% 20%,
+                80% 20%,
+                20% 80%,
+                20% 80%,
+                20% 80%,
+                20% 80%,
+                80% 20%
+            );
+            transition: clip-path var(--timing-fast) var(--ease-power3-out);
+        }
+            .c-features-grid_link:hover::before {
+                animation-play-state: running;
+                clip-path: polygon(
+                    15% 5%,
+                    85% 5%,
+                    95% 15%,
+                    95% 85%,
+                    85% 95%,
+                    15% 95%,
+                    5% 85%,
+                    5% 15%
+                );
+            }
+    }
+
+.c-features-grid_title {
+    display: inline-block;
+    text-wrap: balance;
+}
+
+.c-features-grid_cell.-direction .c-features-grid_title {
+        transition: transform var(--timing-normal) var(--ease-power3-out);
+    }
+
+.c-features-grid_cell.-link .c-features-grid_title {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        clip-path: inset(0 -1rem);
+    }
+
+.c-features_direction_title {
+    display: flex;
+    gap: 0.625rem;
+}
+
+.c-features_direction_arrows {
+    position: relative;
+    clip-path: inset(0);
+}
+
+.c-features_direction_arrows span {
+        --translate: 0%;
+        display: block;
+        transition: transform var(--timing-medium) var(--ease-power3-out);
+    }
+
+:where(.loco) :is(.c-features_direction_arrows span):nth-of-type(1) {
+            transform: translate3d(0, var(--translate), 0);
+        }
+
+:where(.loco) :is(.c-features_direction_arrows span):nth-of-type(2) {
+            position: absolute;
+            transform: translate3d(0, calc(var(--translate) + 100%), 0);
+            top: 0;
+            left: 0;
+        }
+
+html:where(:has(.loco)).is-scrolling-up :is(.c-features_direction_arrows span) {
+            --translate: -100%;
+        }
+
+.c-features-grid_title_label {
+    display: inline-block;
+}
+
+@media (hover: none) {
+        .c-features-grid_title_label:nth-child(2) {
+            display: none;
+        }
+    }
+
+@media (hover: hover) {
+
+.c-features-grid_title_label {
+        transition: transform var(--timing-normal) var(--ease-power4-out);
+}
+
+        .c-features-grid_title_label:nth-child(2) {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform: translate3d(-1rem, -100%, 0);
+        }
+            :where(.loco) :is(.c-features-grid_cell:hover .c-features-grid_title_label):nth-child(1) {
+                transform: translate3d(1rem, 100%, 0);
+            }
+            :where(.loco) :is(.c-features-grid_cell:hover .c-features-grid_title_label):nth-child(2) {
+                transform: translate3d(0, 0, 0);
+            }
+    }
+
+.c-features-grid_desc {
+    max-width: 13.75rem;
+}
+
+@media (max-width: 699px) {
+
+.c-features-grid_desc {
+        opacity: 0.6;
+}
+    }
+
+.c-features-grid_index {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.c-features-grid_logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+@media (hover: hover) {
+        .c-features-grid_logo svg {
+            transition: transform var(--timing-normal) var(--ease-power4-out);
+        }
+
+            .c-features-grid_cell:hover :is(.c-features-grid_logo svg) {
+                transform: scale3d(0.95, 0.95, 1);
+                animation: blink 100ms step-start 3;
+            }
+    }
+
+.c-features-grid_icon-container {
+    position: absolute;
+    top: 0.625rem;
+    right: 0.625rem;
+    display: flex;
+    overflow: hidden;
+}
+
+.c-features-grid_icon {
+    padding: 0.375rem;
+}
+
+.c-features-grid_icon:nth-child(2) {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        transform: translate3d(-100%, 100%, 0);
+    }
+
+html:where(:has(.loco)).is-first-loaded .c-features-grid_icon {
+        transition: transform var(--timing-normal) var(--ease-power4-out);
+    }
+
+:where(.loco) :is(html.is-first-loaded .c-features-grid_cell:hover .c-features-grid_icon):nth-child(1) {
+            transform: translate3d(100%, -100%, 0);
+        }
+
+:where(.loco) :is(html.is-first-loaded .c-features-grid_cell:hover .c-features-grid_icon):nth-child(2) {
+            transform: translate3d(0, 0, 0);
+        }
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   Components / Sticky heading
+   ========================================================================== */
+
+.c-sticky-heading {
+    height: 300vh;
+}
+
+@media (max-aspect-ratio: 1.25 / 1) {
+
+.c-sticky-heading {
+        height: auto;
+        padding-top: var(--spacing-2xl);
+}
+    }
+
+.c-sticky-heading_inner {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    height: calc(var(--vh, 1vh) * 100);
+    overflow: hidden;
+}
+
+@media (max-aspect-ratio: 1.25 / 1) {
+
+.c-sticky-heading_inner {
+        align-items: start;
+        height: auto;
+        position: relative;
+        padding-top: var(--spacing-xs);
+}
+    }
+
+/* Repeats the `.c-heading-serif` styles. Sizes are 870px at 1740px and 1440px wide. */
+.c-sticky-heading_title {
+    font-family: var(--font-serif);
+    font-weight: var(--font-weight-light);
+    line-height: 0.85;
+    letter-spacing: -0.03em;
+    font-size: calc(870 / 1740 * 100 * var(--vw, 1vw));
+    width: auto;
+    padding-right: calc(var(--grid-margin) * 2);
+    transform: translate3d(calc(-1 * (var(--progress) * (100% - (var(--vw, 1vw) * 100)))), 0, 0);
+}
+@media (max-aspect-ratio: 1.25 / 1) {
+.c-sticky-heading_title {
+        font-size: calc(870 / 1440 * 49 * var(--vw, 1vw));
+        transform: none;
+}
+    }
+
+.c-sticky-heading_description {
+    margin-left: calc(100vw - 13.75rem - var(--grid-margin) * 2);
+    max-width: 13.75rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+@media (min-width: 1000px) {
+
+.c-sticky-heading_description {
+        max-width: 17.5rem;
+        margin-left: 50vw;
+        font-size: calc(870 / 1740 * 100 * var(--vw, 1vw));
+        margin-bottom: -.075em;
+}
+    }
+
+.c-sticky_scroll {
+    display: block;
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 100%;
+}
+
+/* ==========================================================================
+   Components / List
+   ========================================================================== */
+
+.c-list {
+    position: relative;
+}
+
+.c-list::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background-color: currentColor;
+        transform-origin: top right;
+        transform: scale3d(0,1,1);
+    }
+
+:where(.loco) :is(html.is-first-loaded .c-list)::before {
+            transition: transform var(--timing-normal) var(--ease-power3-in-out);
+        }
+
+.is-inview:is(html.is-first-loaded .c-list)::before {
+            transform: scale3d(1,1,1);
+        }
+
+@media (min-width: 1000px) {
+
+.c-list {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        -moz-column-gap: var(--grid-gutter);
+             column-gap: var(--grid-gutter);
+}
+    }
+
+.c-list *:focus-visible:not(input):not(textarea):not(select) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    padding-inline: 0.5rem;
+}
+
+[data-theme="dark"] .c-list *:focus-visible:not(input):not(textarea):not(select),
+[data-theme="red"] .c-list *:focus-visible:not(input):not(textarea):not(select) {
+    outline-color: #FFFFFF;
+    outline-offset: -4px;
+}
+
+[data-theme="white"] .c-list *:focus-visible:not(input):not(textarea):not(select) {
+    outline-color: #ff3131;
+    outline-offset: -4px;
+}
+
+.c-list_inner {
+    font-size: 0;
+}
+
+@media (min-width: 1000px) {
+
+.c-list_inner {
+        grid-column: 2/-1;
+}
+    }
+
+.c-list_item_inner {
+    position: relative;
+    clip-path: inset(0);
+    padding-block: 0.75rem;
+}
+
+.c-list_item_inner::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background-color: currentColor;
+        transform-origin: top right;
+        transform: scale3d(0,1,1);
+    }
+
+html:where(:has(.loco)).is-first-loaded .c-list_item_inner::before {
+        transition: transform var(--timing-normal) var(--ease-power3-in-out);
+    }
+
+html:where(:has(.loco)).is-first-loaded .c-list.is-inview .c-list_item_inner::before {
+        transform: scale3d(1,1,1);
+        transition-delay: calc((var(--index) + 1) * 0.08s);
+    }
+
+@media (max-width: 699px) {
+
+.c-list_item_inner {
+        display: flex;
+        flex-direction: column;
+}
+
+        .-showcase .c-list_item_inner {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.9375rem;
+            padding-right: 1.875rem;
+        }
+
+        .-perks .c-list_item_inner {
+            padding-block: 1.25rem;
+        }
+    }
+
+@media (min-width: 700px) {
+
+.c-list_item_inner {
+        display: grid;
+        align-items: center;
+}
+    }
+
+@media (min-width: 700px) and (max-width: 999px) {
+
+.c-list_item_inner {
+        grid-template-columns: 1fr 1fr;
+}
+
+        .c-list.-showcase .c-list_item_inner {
+            grid-template-columns: 4fr 2fr 1fr;
+        }
+    }
+
+@media (min-width: 1000px) {
+
+.c-list_item_inner {
+        grid-template-columns: 1fr 2fr;
+}
+
+        .c-list.-showcase .c-list_item_inner {
+            grid-template-columns: 4fr 2fr 1fr;
+        }
+    }
+
+.c-list_item_inner .c-list-anchor {
+        text-align: end;
+    }
+
+@media (max-width: 699px) {
+
+.c-list_item_inner .c-list-anchor {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+    }
+
+            .-showcase :is(.c-list_item_inner .c-list-anchor) {
+                top: 0.625rem;
+            }
+        }
+
+@media (max-width: 699px) {
+        .c-list_title.-body-regular {
+            --font-size-body-regular: var(--font-size-body-medium);
+        }
+    }
+
+@media (min-width: 1000px) {
+
+.c-list_title {
+        grid-column: 1/2;
+}
+    }
+
+@media (max-width: 699px) {
+
+.c-list_description {
+        margin-top: 0.5rem;
+}
+
+        .-showcase .c-list_description {
+            display: none;
+        }
+    }
+
+@media (min-width: 1000px) {
+
+.c-list_description {
+        grid-column: 2/-1;
+}
+
+        .c-list.-showcase .c-list_description {
+            grid-column: auto;
+        }
+    }
+
+.c-list_title,
+.c-list_description,
+.c-list-anchor {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+}
+
+html:where(:has(.loco)).is-first-loaded :is(.c-list_title,.c-list_description,.c-list-anchor) {
+        transition: transform var(--timing-normal) var(--ease-power3-out), opacity var(--timing-normal) var(--ease-power3-out);
+    }
+
+html:where(:has(.loco)).is-first-loaded .c-list.is-inview :is(.c-list_title,.c-list_description,.c-list-anchor) {
+        opacity: 1;
+        transform: translate3d(0,0,0);
+        transition-delay: calc((var(--index) + 1) * 0.08s + .25s);
+    }
+
+/* ==========================================================================
+   Components / Footer
+   ========================================================================== */
+
+.c-footer_attributes {
+    align-items: flex-start;
+}
+
+@media (max-width: 999px) {
+
+.c-footer_attributes div {
+            white-space: nowrap;
+    }
+        }
+
+:where(.loco) :is(.c-footer_attributes div) p {
+            line-height: 1.25;
+            opacity: 0;
+        }
+
+@media (max-width: 999px) {
+
+:where(.loco) :is(.c-footer_attributes div):nth-of-type(1) {
+                grid-column: 3 / 1;
+        }
+            }
+
+@media (max-width: 999px) {
+
+:where(.loco) :is(.c-footer_attributes div):nth-of-type(2) {
+                grid-column: 5 / 3;
+                margin-top: 10rem;
+        }
+            }
+
+@media (min-width: 1000px) {
+
+:where(.loco) :is(.c-footer_attributes div):nth-of-type(2) {
+                margin-top: 15rem;
+        }
+            }
+
+@media (max-width: 999px) {
+
+:where(.loco) :is(.c-footer_attributes div):nth-of-type(3) {
+                grid-column: 5 / 2;
+                margin-top: 5rem;
+        }
+            }
+
+@media (min-width: 1000px) {
+
+:where(.loco) :is(.c-footer_attributes div):nth-of-type(3) {
+                margin-top: 10rem;
+        }
+            }
+
+@media (max-width: 999px) {
+
+:where(.loco) :is(.c-footer_attributes div):nth-of-type(4) {
+                grid-column: 3 / 1;
+                margin-top: 5rem;
+        }
+            }
+
+@media (min-width: 1000px) {
+
+:where(.loco) :is(.c-footer_attributes div):nth-of-type(4) {
+                margin-top: 25rem;
+        }
+            }
+
+.c-footer_thanks {
+    grid-column: 5 / 2;
+    margin-top: calc(var(--spacing-3xl) * 1.5);
+}
+
+@media (min-width: 1000px) {
+
+.c-footer_thanks {
+        grid-column: 5 / 3;
+        margin-top: var(--spacing-3xl);
+}
+    }
+
+.c-footer_website {
+    opacity: 0;
+    transform: translate3d(0,100%,0);
+    transition: transform var(--timing-slow) var(--ease-power3-out), opacity var(--timing-slow) var(--ease-power3-out);
+}
+
+.c-footer_website.is-inview {
+        opacity: 1;
+        transform: translate3d(0,0,0);
+    }
+
+/* ==========================================================================
+   Components / Fade in text
+   ========================================================================== */
+
+.c-fadein-text_line {
+    background: var(--background);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.fadeInText.-red {
+        --color-cta-fadein: #ffa3a3;
+        --color: white;
+    }
+
+.fadeInText.-white {
+        --color-cta-fadein: #ffcfcf;
+        --color: var(--color-red);
+    }
+
+.fadeInText.-black {
+        --color-cta-fadein: #424242;
+        --color: white;
+    }
+
+/* ==========================================================================
+   Components / Preloader
+   ========================================================================== */
+
+.c-preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    cursor: wait;
+    background-color: #ff3131;
+    pointer-events: none;
+}
+
+html:where(:has(.loco)).is-ready .c-preloader {
+        transition: opacity 0.6s cubic-bezier(0.215, 0.610, 0.355, 1.000), visibility 0s 0.6s cubic-bezier(0.215, 0.610, 0.355, 1.000);
+        opacity: 0;
+        visibility: hidden;
+    }
+
+/* Utilities */
+
+/* ==========================================================================
+   Utilities / Grid columns
+   ========================================================================== */
+
+/*
+ * `.u-gc-{start}/{end}` places an `.o-grid_item`, plus `@from-medium` and `@to-medium`
+ * variants. Unused classes are purged.
+ */
+
+.u-gc-2\/3 {
+    --gc-start: 2;
+    --gc-end: 3;
+}
+
+@media (min-width: 1000px) {
+
+    .u-gc-2\/5\@from-medium {
+        --gc-start: 2;
+        --gc-end: 5;
+    }
+}
+
+/* ==========================================================================
+   Utilities / Theme
+   ========================================================================== */
+
+:root {
+    --color-text: var(--color-red);
+    --color-background: var(--color-white);
+}
+
+[data-theme="white"] {
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+[data-theme="red"] {
+    --color-text: var(--color-white);
+    --color-background: var(--color-red);
+
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+[data-theme="black"] {
+    --color-text: var(--color-white);
+    --color-background: var(--color-black);
+
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+/* ==========================================================================
+   Utilities / Helpers
+   ========================================================================== */
+
+.u-relative {
+    position: relative;
+}
+
+.u-clipped {
+    clip-path: polygon(0% 0, 100% 00%, 100% 100%, 0 100%);
+}
+
+.u-max-w300 {
+    max-width: 18.75rem;
+}
+
+.u-max-w440 {
+    max-width: 27.5rem;
+}
+
+.u-glyph {
+    font-family: var(--font-serif);
+    font-feature-settings: 'dlig' on, 'ss01' on, 'salt' on;
+    font-weight: var(--font-weight-regular);
+}
+
+.u-hover-underline {
+    position: relative;
+}
+
+@media (hover: hover) {
+        .u-hover-underline::before {
+            content: '';
+            position: absolute;
+            bottom: -0.1em;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: currentColor;
+            transform: scale3d(0, 1, 1);
+            transition: transform var(--timing-fast) var(--ease-power3-out);
+            transform-origin: top right;
+        }
+
+        .u-hover-underline:hover::before,.u-hover:hover .u-hover-underline::before {
+            transform: scale3d(1, 1, 1);
+            transform-origin: top left;
+        }
+    }
+
+/* Completely remove from the flow but leave available to screen readers. */
+.u-screen-reader-text {
+    position: absolute !important;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    margin: 0;
+    padding: 0;
+    width: 1px;
+    height: 1px;
+    border: 0;
+
+    /* Focusable when navigated to via the keyboard (https://www.drupal.org/node/897638). */
+}
+.u-screen-reader-text.-focusable:focus,.u-screen-reader-text.-focusable:active {
+        clip: auto;
+        width: auto;
+        height: auto;
+    }
+
+@media not print {
+    .u-screen-reader-text\@screen {
+        position: absolute !important;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        margin: 0;
+        padding: 0;
+        width: 1px;
+        height: 1px;
+        border: 0;
+    }
+}
+
+.u-external-icon {
+    font-size: 0.85em;
+}
+
+.u-text-balance {
+    text-wrap: balance;
+}
+
+@media (max-width: 999px) {
+
+.u-hidden-md {
+        display: none;
+}
+    }
+
+/* ==========================================================================
+   Utilities / Spacing
+   ========================================================================== */
+
+/*
+ * `.u-{padding|margin}[-{top|right|bottom|left|x|y}][-{size}]`, plus `@from-medium` and `@to-medium`
+ * variants. Without a size, the spacing is the grid gutter. Unused classes are purged.
+ */
+
+.u-padding-top-sm {
+    padding-top: var(--spacing-sm) !important;
+}
+
+.u-padding-top-md {
+    padding-top: var(--spacing-md) !important;
+}
+
+.u-padding-top-lg {
+    padding-top: var(--spacing-lg) !important;
+}
+
+.u-padding-bottom-lg {
+    padding-bottom: var(--spacing-lg) !important;
+}
+
+.u-padding-bottom-2xl {
+    padding-bottom: var(--spacing-2xl) !important;
+}
+
+.u-padding-bottom-3xl {
+    padding-bottom: var(--spacing-3xl) !important;
+}
+
+.u-margin-top-2xs {
+    margin-top: var(--spacing-2xs) !important;
+}
+
+.u-margin-top-sm {
+    margin-top: var(--spacing-sm) !important;
+}
+
+.u-margin-top-xl {
+    margin-top: var(--spacing-xl) !important;
+}
+
+.u-margin-bottom-3xl {
+    margin-bottom: var(--spacing-3xl) !important;
+}
+
+/* ==========================================================================
+   AIBC additions (logo mark, header logo, link-cell icons)
+   ========================================================================== */
+:root {
+    --color-accent: #38b6ff;
+}
+
+.c-aibc-mark {
+    display: inline-block;
+    width: auto;
+    height: 0.82em;
+    color: var(--color-white);
+    vertical-align: baseline;
+}
+
+[data-theme="white"] .c-aibc-mark,
+[data-theme="black"] .c-aibc-mark {
+    color: var(--color-red);
+}
+
+.c-cascade_glyph .c-aibc-mark {
+    height: 0.9em;
+}
+
+.c-header_logo {
+    display: inline-flex;
+    align-items: center;
+}
+
+.c-header_logo img {
+    display: block;
+    width: auto;
+    height: 2.25rem;
+    border-radius: 2px;
+}
+
+@media (max-width: 699px) {
+    .c-header_logo img {
+        height: 1.75rem;
+    }
+}
+
+.c-features-grid_logo.-mark {
+    height: 4.5rem;
+    width: auto;
+}
+
+.c-features-grid_logo.-doc svg {
+    width: 4rem;
+    height: 4rem;
+}
