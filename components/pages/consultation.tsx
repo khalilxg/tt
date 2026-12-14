@@ -1,6 +1,6 @@
 "use client"
 
-import { Block, List, Media, PageHero, Rail, Section, Shell, Steps } from "@/components/landing/kit"
+import { Block, List, Media, PageHero, Rail, Rows, Section, Shell } from "@/components/landing/kit"
 import { ContactForm } from "@/components/landing/contact-form"
 import { general } from "@/components/landing/content"
 import { useT } from "@/components/landing/i18n"
@@ -24,31 +24,35 @@ export default function ConsultationPage() {
       <section className="u-relative u-padding-bottom-2xl" data-theme="white" id="formulaire">
         <div className="c-header-theme-toggler" data-scroll data-scroll-repeat data-scroll-call="changeHeaderTheme" data-scroll-offset="100%,0" data-scroll-ignore-fold />
         <Rail text={p.rail} glyph="🔷" />
-        <div className="o-container">
-          <Block label={p.formLabel} title={p.formTitle}>
-            <ContactForm />
-          </Block>
-
-          <div className="u-margin-top-xl">
-            <Block label={p.direct} half>
-              <List
-                items={[
-                  { title: p.emailLabel, description: general.email },
-                  { title: p.hqLabel, description: p.hq },
-                ]}
-              />
-            </Block>
-          </div>
-          <div className="u-margin-top-lg">
-            <Media src="/teamred-hd.jpg" alt={p.imageAlt} ratio="16 / 9" speed="-0.04" natural />
+        <div className="o-container c-contact">
+          <aside className="c-contact_aside">
+            <p className="c-text -body-regular">
+              <span className="u-glyph" aria-hidden="true">🔹</span> {p.direct}
+            </p>
+            <List
+              items={[
+                { title: p.emailLabel, description: general.email },
+                { title: p.hqLabel, description: p.hq },
+              ]}
+            />
+            <Media src="/teamred-hd.jpg" alt={p.imageAlt} ratio="4 / 5" speed="-0.04" natural />
+          </aside>
+          <div className="c-contact_main">
+            <p className="c-text -body-regular">
+              <span className="u-glyph" aria-hidden="true">🔹</span> {p.formLabel}
+            </p>
+            <h2 className="c-heading -h2 u-margin-top-sm">{p.formTitle}</h2>
+            <div className="u-margin-top-lg">
+              <ContactForm />
+            </div>
           </div>
         </div>
       </section>
 
       <Section theme="black" className="u-padding-top-xl u-padding-bottom-2xl">
-        <Block label={p.first.label} title={p.first.title} theme="black" paragraphs={[p.first.paragraph]} />
+        <Block label={p.first.label} title={p.first.title} theme="black" paragraphs={[p.first.paragraph]} half />
         <div className="u-margin-top-lg">
-          <Steps items={p.first.steps} />
+          <Rows items={p.first.steps} />
         </div>
       </Section>
     </Shell>

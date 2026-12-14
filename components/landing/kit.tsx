@@ -302,7 +302,9 @@ export function PageHero({
   lead,
   description,
   actions,
+  variant = "split",
 }: {
+  variant?: "split" | "mirror" | "stack"
   lines: string[]
   eyebrow: string
   lead?: string
@@ -314,7 +316,7 @@ export function PageHero({
       <ThemeToggler hero />
       <div className="c-hero">
         <div className="c-hero_sticky">
-          <div className="c-hero_main">
+          <div className={`c-hero_main -${variant}`}>
             <div className="c-hero_heading">
               <HeroTitle lines={lines} />
               <div className="c-hero_description_container fadeInText -red">
@@ -652,6 +654,124 @@ function ShellInner({ children, footer }: ShellProps) {
         {children}
         <Footer {...footer} />
       </main>
+    </div>
+  )
+}
+
+/* ---------------------------------------------------------------- layout variants for inner pages */
+
+const SHAPES = ["-first", "-second", "-third", "-fourth", "-fifth", "-sixth"]
+
+/** Red band with the moving shapes from the homepage "Expertises" section. */
+export function ShapesBand({
+  kind,
+  index,
+  label,
+  description,
+  title,
+  children,
+}: {
+  kind: "inview" | "progress" | "parallax"
+  index: string
+  label: string
+  description: string
+  title: string
+  children?: ReactNode
+}) {
+  return (
+    <section className="u-relative u-clipped u-padding-bottom-xl" data-theme="red">
+      <ThemeToggler />
+      <div className={`c-tool -${kind}`} data-scroll data-scroll-offset="5%">
+        <div className="o-container">
+          <div className="c-tool_head">
+            <span className="c-tool_index">{index}</span>
+            <span className="c-tool_label">{label}</span>
+            <span className="c-tool_description">{description}</span>
+            <h2 className="c-tool_title c-heading -h2">{title}</h2>
+          </div>
+        </div>
+        {kind === "inview" && (
+          <div className="c-tool_playground" style={{ "--container-ratio": "7/5" } as CSSProperties}>
+            {[
+              ["10%", "0.01", true],
+              ["30%", "0.1", false],
+              ["25%", "0.02", false],
+              ["45%", "0.05", false],
+              ["20%", "0.15", true],
+              ["60%", "0.05", false],
+            ].map(([offset, speed, progress], i) => (
+              <div className={`c-tool_shape ${SHAPES[i]}`} data-scroll data-scroll-offset={offset as string} data-scroll-repeat key={i}>
+                <div className="c-tool_shape_inner" data-scroll data-scroll-speed={speed as string} {...(progress ? { "data-scroll-css-progress": true } : {})}>
+                  <Icon icon={`inview-0${i + 1}`} className="c-tool_shape_svg" />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+        {kind === "progress" && (
+          <div className="c-tool_playground" style={{ "--container-ratio": "12/5" } as CSSProperties}>
+            {[-2, -1, 0, 1, 2].map((n, i) => (
+              <div className={`c-tool_shape ${SHAPES[i]}`} style={{ "--index": n } as CSSProperties} data-scroll data-scroll-css-progress key={i}>
+                <div className="c-tool_shape_inner">
+                  <Icon icon={`progress-0${i + 1}`} className="c-tool_shape_svg" />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+        {kind === "parallax" && (
+          <div className="c-tool_playground" style={{ "--container-ratio": "10/5" } as CSSProperties}>
+            {["0.04", "0.2", "0.3", "0.15", "0.25"].map((speed, i) => (
+              <div className={`c-tool_shape ${SHAPES[i]}`} key={i}>
+                <div className="c-tool_shape_inner" data-scroll data-scroll-speed={speed} data-scroll-enable-touch-speed>
+                  <Icon icon={`parallax-0${i + 1}`} className="c-tool_shape_svg" />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      {children && <div className="o-container c-band_body">{children}</div>}
+    </section>
+  )
+}
+
+/** Large numbered rows: big index, title, text. */
+export function Rows({ items }: { items: { title: string; text?: string; description?: string }[] }) {
+  return (
+    <ol className="c-rows" data-scroll data-scroll-offset="10%">
+      {items.map((it, i) => (
+        <li className="c-rows_item" style={{ "--index": i } as CSSProperties} key={it.title}>
+          <span className="c-rows_index c-heading-serif -medium">{String(i + 1).padStart(2, "0")}</span>
+          <h3 className="c-rows_title c-heading -h2">{it.title}</h3>
+          <p className="c-rows_text c-text -body-medium">{it.text ?? it.description}</p>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+/** Sticky heading on the left, steps scrolling past on the right. */
+export function Timeline({ label, title, items }: { label: string; title: string; items: { title: string; text: string }[] }) {
+  return (
+    <div className="c-timeline">
+      <div className="c-timeline_aside">
+        <p className="c-text -body-regular">
+          <Glyph /> {label}
+        </p>
+        <h2 className="c-heading -h2 u-margin-top-sm">{title}</h2>
+      </div>
+      <ol className="c-timeline_list">
+        {items.map((it, i) => (
+          <li className="c-timeline_item" data-scroll data-scroll-offset="15%" key={it.title}>
+            <span className="c-timeline_index c-heading-serif -medium">{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <h3 className="c-heading -h3">{it.title}</h3>
+              <p className="c-text -body-medium u-margin-top-2xs">{it.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   )
 }

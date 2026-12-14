@@ -664,3 +664,334 @@ a:hover .c-media::after {
     top: -4%;
     height: 108%;
 }
+
+/* ==========================================================================
+   Mobile fit: nothing may push the page wider than the screen
+   ========================================================================== */
+
+/* Footer word columns don't wrap by design; keep them inside the page */
+.c-footer {
+    overflow-x: clip;
+}
+
+@media (max-width: 699px) {
+    /* Big serif section titles ("Our approach", "Expertises"...) scale with the screen */
+    .c-heading-serif.-large {
+        font-size: min(var(--font-size-serif-large), 17vw);
+        hyphens: auto;
+    }
+
+    .c-section-heading_word {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Giant sliding word ("Sectors", "Security", "Process") and its intro text on phones/tablets in portrait */
+@media (max-aspect-ratio: 1.25 / 1) {
+    .c-sticky-heading_title {
+        font-size: min(calc(870 / 1440 * 49 * var(--vw, 1vw)), 18vw);
+        padding-right: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .c-sticky-heading_description {
+        margin-left: 40%;
+        max-width: 60%;
+    }
+}
+
+@media (max-width: 699px) {
+    /* Long hero words (e.g. German "aufnehmen") stay on screen */
+    .c-hero_title {
+        overflow-wrap: anywhere;
+    }
+
+    /* Headline sizes for long translated titles */
+    .c-tool_title,
+    .c-block_body > .c-heading.-h2 {
+        overflow-wrap: break-word;
+        hyphens: auto;
+    }
+}
+
+/* ==========================================================================
+   Layout variants so each page has its own rhythm
+   ========================================================================== */
+
+/* ---------- Hero variants ---------- */
+
+@media (min-width: 700px) {
+    /* Title on the left, buttons on the right */
+    .c-hero_main.-mirror .c-hero_heading {
+        grid-column: 1 / 2;
+    }
+
+    .c-hero_main.-mirror .c-hero_nav {
+        grid-column: 2 / 3;
+        justify-self: end;
+    }
+
+    .c-hero_main.-mirror .c-hero_links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    /* One huge title line across the page, text and buttons under it */
+    .c-hero_main.-stack {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr auto;
+    }
+
+    .c-hero_main.-stack .c-hero_heading {
+        grid-column: 1 / -1;
+        grid-row: 1 / 2;
+    }
+
+    .c-hero_main.-stack .c-hero_title {
+        font-size: clamp(64px, calc(200 / 14.4 * var(--vw, 1vw)), 220px);
+        margin-block: auto 0;
+    }
+
+    .c-hero_main.-stack .c-hero_line {
+        display: inline-block;
+        margin-right: 0.22em;
+    }
+
+    .c-hero_main.-stack .c-hero_line:first-child {
+        display: block;
+    }
+
+    .c-hero_main.-stack .c-hero_description_container {
+        width: 50%;
+        margin-left: 50%;
+    }
+
+    .c-hero_main.-stack .c-hero_nav {
+        grid-column: 1 / 2;
+        grid-row: 2 / 3;
+    }
+}
+
+/* ---------- Text under a shapes band ---------- */
+
+.c-band_body {
+    position: relative;
+    z-index: 2;
+}
+
+@media (min-width: 1000px) {
+    .c-band_body {
+        padding-left: calc((100% + var(--grid-gutter)) / 4);
+    }
+}
+
+/* ---------- Big numbered rows ---------- */
+
+.c-rows_item {
+    position: relative;
+    display: grid;
+    gap: 0.75rem var(--grid-gutter);
+    padding-block: var(--spacing-sm);
+}
+
+@media (min-width: 1000px) {
+    .c-rows_item {
+        grid-template-columns: 1fr 2fr 1fr;
+        align-items: start;
+    }
+}
+
+.c-rows_item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform-origin: top left;
+    transform: scale3d(0, 1, 1);
+}
+
+html.is-first-loaded .c-rows_item::before {
+    transition: transform var(--timing-slow) var(--ease-power3-in-out);
+    transition-delay: calc(var(--index, 0) * 0.1s);
+}
+
+html.is-first-loaded .c-rows.is-inview .c-rows_item::before {
+    transform: scale3d(1, 1, 1);
+}
+
+.c-rows_index {
+    line-height: 0.8;
+    color: var(--color-accent);
+}
+
+[data-theme="red"] .c-rows_index {
+    color: inherit;
+    opacity: 0.6;
+}
+
+.c-rows_text {
+    opacity: 0.8;
+}
+
+.c-rows_title,
+.c-rows_text,
+.c-rows_index {
+    opacity: 0;
+    transform: translate3d(0, 30%, 0);
+}
+
+html.is-first-loaded .c-rows_title,
+html.is-first-loaded .c-rows_text,
+html.is-first-loaded .c-rows_index {
+    transition: transform var(--timing-slow) var(--ease-power3-out), opacity var(--timing-slow) var(--ease-power3-out);
+    transition-delay: calc(var(--index, 0) * 0.1s + 0.15s);
+}
+
+html.is-first-loaded .c-rows.is-inview .c-rows_title,
+html.is-first-loaded .c-rows.is-inview .c-rows_index {
+    opacity: 1;
+    transform: none;
+}
+
+html.is-first-loaded .c-rows.is-inview .c-rows_text {
+    opacity: 0.8;
+    transform: none;
+}
+
+/* ---------- Timeline with sticky heading ---------- */
+
+.c-timeline {
+    display: grid;
+    gap: var(--spacing-lg) var(--grid-gutter);
+}
+
+@media (min-width: 1000px) {
+    .c-timeline {
+        grid-template-columns: repeat(4, 1fr);
+        align-items: start;
+    }
+
+    .c-timeline_aside {
+        grid-column: 1 / 3;
+        position: sticky;
+        top: calc(var(--header-height) + var(--spacing-md));
+        padding-right: var(--spacing-lg);
+    }
+
+    .c-timeline_list {
+        grid-column: 3 / -1;
+    }
+}
+
+.c-timeline_item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--spacing-sm);
+    padding-block: var(--spacing-md);
+    border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    opacity: 0.25;
+    transition: opacity var(--timing-slow) var(--ease-power3-out);
+}
+
+.c-timeline_item.is-inview {
+    opacity: 1;
+}
+
+.c-timeline_index {
+    line-height: 0.8;
+    min-width: 1.4em;
+}
+
+/* ---------- Case study card (wide image) ---------- */
+
+.c-case + .c-case {
+    margin-top: var(--spacing-2xl);
+}
+
+.c-case_head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid currentColor;
+}
+
+.c-case_title {
+    max-width: 52rem;
+    margin-block: var(--spacing-sm);
+}
+
+.c-case_foot {
+    display: grid;
+    gap: var(--spacing-sm) var(--grid-gutter);
+    margin-top: var(--spacing-sm);
+}
+
+@media (min-width: 1000px) {
+    .c-case_foot {
+        grid-template-columns: 3fr 1fr;
+        align-items: end;
+    }
+
+    .c-case_foot .c-hero_links {
+        justify-self: end;
+    }
+}
+
+/* ---------- Contact: sticky info column + form ---------- */
+
+.c-contact {
+    display: grid;
+    gap: var(--spacing-lg) var(--grid-gutter);
+}
+
+@media (min-width: 1000px) {
+    .c-contact {
+        grid-template-columns: repeat(4, 1fr);
+        align-items: start;
+    }
+
+    .c-contact_aside {
+        grid-column: 1 / 2;
+        position: sticky;
+        top: calc(var(--header-height) + var(--spacing-md));
+    }
+
+    .c-contact_main {
+        grid-column: 2 / -1;
+    }
+}
+
+.c-contact_aside > * + * {
+    margin-top: var(--spacing-sm);
+}
+
+/* ---------- Blog: featured full-width ---------- */
+
+.c-featured_meta {
+    display: grid;
+    gap: var(--spacing-sm) var(--grid-gutter);
+    margin-top: var(--spacing-sm);
+}
+
+@media (min-width: 1000px) {
+    .c-featured_meta {
+        grid-template-columns: 1fr 2fr 1fr;
+        align-items: end;
+    }
+
+    .c-featured_meta .c-button {
+        justify-self: end;
+    }
+}
+
+.c-timeline_item .c-heading.-h3,
+.c-steps_title {
+    font-size: max(var(--font-size-h3), 1.3rem);
+}

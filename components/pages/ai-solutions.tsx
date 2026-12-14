@@ -1,6 +1,6 @@
 "use client"
 
-import { Block, Button, Lines, Media, PageHero, Rail, Section, SectionHeading, Shell, Steps, ToolHead } from "@/components/landing/kit"
+import { Block, Button, Lines, Media, PageHero, Rail, Rows, Section, ShapesBand, Shell, Timeline, ToolHead } from "@/components/landing/kit"
 import { useT } from "@/components/landing/i18n"
 
 const images = [
@@ -15,6 +15,7 @@ export default function AISolutionsPage() {
   return (
     <Shell footer={{ thanks: p.thanks }}>
       <PageHero
+        variant="mirror"
         lines={p.heroLines}
         eyebrow={p.eyebrow}
         lead={p.lead}
@@ -44,12 +45,10 @@ export default function AISolutionsPage() {
         </div>
       </section>
 
-      <Section theme="black" className="u-padding-bottom-2xl">
-        <SectionHeading title={[p.approach.heading[0], p.approach.heading[1]]} left={p.approach.left} right={p.approach.right} />
-        <Block label={p.approach.label} title={p.approach.title} theme="black" />
-        <div className="u-margin-top-lg">
-          <Steps items={p.approach.steps} />
-        </div>
+      <ShapesBand kind="inview" index="End-to-End" label={p.approach.right} description={p.approach.title} title={`${p.approach.heading[0]} ${p.approach.heading[1]}`} />
+
+      <Section theme="black" className="u-padding-top-xl u-padding-bottom-2xl">
+        <Timeline label={p.approach.label} title={p.approach.title} items={p.approach.steps} />
       </Section>
 
       <Section theme="white" className="u-padding-top-xl u-padding-bottom-2xl">
@@ -66,7 +65,7 @@ export default function AISolutionsPage() {
       <Section theme="black" className="u-padding-top-xl u-padding-bottom-2xl">
         <Block label={p.trust.label} title={p.trust.title} paragraphs={p.trust.paragraphs} theme="black" />
         <div className="u-margin-top-lg">
-          <Steps numbered={false} items={p.trust.steps} />
+          <Rows items={p.trust.steps} />
         </div>
       </Section>
     </Shell>
