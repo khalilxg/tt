@@ -28,3 +28,21 @@ Continue building your app on:
 2. Deploy your chats from the v0 interface
 3. Changes are automatically pushed to this repository
 4. Vercel deploys the latest version from this repository
+
+## Homepage design (Locomotive Scroll style)
+
+The homepage (`app/page.tsx`) is a port of the [Locomotive Scroll](https://scroll.locomotive.ca/) landing page
+(MIT, © Locomotive Inc., source: `packages/landing` in `locomotivemtl/locomotive-scroll`), restyled for AIBC.
+
+| File | What it is |
+| --- | --- |
+| `components/landing/content.ts` | All homepage text (edit copy here) |
+| `components/landing/aibc-landing.tsx` | Page markup, same structure/class names as the Locomotive site |
+| `components/landing/use-loco-app.ts` | Smooth scroll (locomotive-scroll v5), header colour switching, text fade-in, rail marquee, hover shuffle, footer scramble (gsap) |
+| `app/landing.css` | Locomotive's compiled CSS, recoloured and scoped to `.loco` so other pages are untouched |
+| `public/loco/sprite.svg` | Shapes and icons, including the AIBC "I" mark |
+| `app/fonts/` | Inter Tight + Bricolage Grotesque (SIL OFL), free stand-ins for Locomotive's paid fonts |
+
+Palette: logo red `#FF3131` (replaces Locomotive blue), white, black; logo blue `#38B6FF` only as a small accent.
+
+Run locally: `pnpm install && pnpm dev`, then open http://localhost:3000.

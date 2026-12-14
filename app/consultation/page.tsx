@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Mail, Phone, MapPin, Send, CheckCircle2 } from "lucide-react"
+import { Mail, MapPin, Send, CheckCircle2 } from "lucide-react"
 import Image from "next/image"
 
 export default function Consultation() {
@@ -110,20 +110,11 @@ export default function Consultation() {
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
-                      <Phone className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <div className="text-sm opacity-80">Téléphone</div>
-                      <div className="font-bold">0021628888612</div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
                       <MapPin className="w-6 h-6" />
                     </div>
                     <div>
                       <div className="text-sm opacity-80">Siège Social</div>
-                      <div className="font-bold">Tunis, Tunisie</div>
+                      <div className="font-bold">Tunis, Tunisie · International</div>
                     </div>
                   </div>
                 </CardContent>

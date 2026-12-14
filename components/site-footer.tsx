@@ -76,15 +76,10 @@ export function SiteFooter() {
           <div>
             <h4 className="font-semibold mb-4 text-primary">Contact</h4>
             <ul className="space-y-2">
-              <li className="text-sm text-muted-foreground">France, Malte, Tunisie.</li>
+              <li className="text-sm text-muted-foreground">Tunisie &amp; international</li>
               <li>
                 <Link href="mailto:contact@aibc.tn" className="text-sm text-muted-foreground hover:text-primary">
                   contact@aibc.tn
-                </Link>
-              </li>
-              <li>
-                <Link href="tel:+21612345678" className="text-sm text-muted-foreground hover:text-primary">
-                  0021628888612
                 </Link>
               </li>
             </ul>
