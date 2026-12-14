@@ -37,7 +37,10 @@ The homepage (`app/page.tsx`) is a port of the [Locomotive Scroll](https://scrol
 | File | What it is |
 | --- | --- |
 | `components/landing/content.ts` | All homepage text (edit copy here) |
-| `components/landing/aibc-landing.tsx` | Page markup, same structure/class names as the Locomotive site |
+| `components/landing/aibc-landing.tsx` | Homepage markup, same structure/class names as the Locomotive site |
+| `components/landing/kit.tsx` | Shared pieces for every page: header + mobile menu, footer, hero, blocks, steps, images |
+| `app/*/page.tsx` | Inner pages (IA & Data, Cloud, Web & Cloud, Études de cas, Blog, Consultation) built from the kit |
+| `app/landing-pages.css` | Styles for the navigation and inner-page blocks |
 | `components/landing/use-loco-app.ts` | Smooth scroll (locomotive-scroll v5), header colour switching, text fade-in, rail marquee, hover shuffle, footer scramble (gsap) |
 | `app/landing.css` | Locomotive's compiled CSS, recoloured and scoped to `.loco` so other pages are untouched |
 | `public/loco/sprite.svg` | Shapes and icons, including the AIBC "I" mark |

@@ -77,3 +77,24 @@ export const footerWords = [
   ["web", "web & cloud", "apps sur mesure", "architecture cloud", "performance"],
   ["auto", "automatisation", "rpa & workflows", "bi & analytics", "prédictions"],
 ]
+
+export const nav = [
+  { label: "IA & Data", href: "/ai-solutions" },
+  { label: "Cloud Privé", href: "/cloud-solutions" },
+  { label: "Web & Cloud", href: "/custom-software" },
+  { label: "Études de cas", href: "/case-studies" },
+  { label: "Blog", href: "/blog" },
+]
+
+// The 8 two-line messages that unfold one after another in the homepage "cascade".
+// Keep each line short (about 11 characters) so it stays on one line.
+export const cascade: [string, string][] = [
+  ["AIBC®", "Digital"],
+  ["Investir", "durablement"],
+  ["Éducation", "numérique"],
+  ["Marchés", "stratégiques"],
+  ["Économie", "digitale"],
+  ["Partenaire", "de confiance"],
+  ["Vision", "long terme"],
+  ["AIBC®", "Digital"],
+]

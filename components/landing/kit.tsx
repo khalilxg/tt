@@ -1,0 +1,640 @@
+"use client"
+
+/*
+ * Shared building blocks for every AIBC page.
+ * Markup and class names follow the Locomotive Scroll landing page
+ * (packages/landing in github.com/locomotivemtl/locomotive-scroll, MIT, © Locomotive Inc.).
+ */
+
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react"
+import { general, footerWords, nav } from "./content"
+import { useLocoApp } from "./use-loco-app"
+
+const SPRITE = "/loco/sprite.svg"
+const year = new Date().getFullYear()
+
+export type Theme = "red" | "white" | "black"
+
+/* ---------------------------------------------------------------- primitives */
+
+export function Icon({ icon, className = "" }: { icon: string; className?: string }) {
+  return (
+    <span className={`o-icon ${className}`}>
+      <svg className={`svg-${icon}`} focusable="false" aria-hidden="true">
+        <use href={`${SPRITE}#${icon}`} />
+      </svg>
+    </span>
+  )
+}
+
+/** The boxed "I" of the AIBC logo, used where the original uses emoji glyphs. */
+export function Mark({ className = "" }: { className?: string }) {
+  return (
+    <svg className={`c-aibc-mark ${className}`} viewBox="0 0 76 170" aria-hidden="true" focusable="false">
+      <use href={`${SPRITE}#aibc-mark`} />
+    </svg>
+  )
+}
+
+function ButtonInner({ label, icon }: { label: string; icon: string }) {
+  return (
+    <>
+      {[0, 1].map((i) => (
+        <span className="c-button_wrap" key={i} aria-hidden={i === 1 ? true : undefined}>
+          <span className="c-button_inner">
+            <Icon icon={icon} className="c-button_icon" />
+            <span className="c-button_label">{label}</span>
+          </span>
+        </span>
+      ))}
+    </>
+  )
+}
+
+export function Button({
+  label,
+  icon = "arrow-right",
+  href,
+  stroke = false,
+  type,
+  onClick,
+}: {
+  label: string
+  icon?: string
+  href?: string
+  stroke?: boolean
+  type?: "submit" | "button"
+  onClick?: () => void
+}) {
+  const cls = `c-button ${stroke ? "-stroke" : ""}`
+  if (!href) {
+    return (
+      <button className={cls} type={type ?? "button"} onClick={onClick}>
+        <ButtonInner label={label} icon={icon} />
+      </button>
+    )
+  }
+  const external = href.startsWith("mailto:") || href.startsWith("http")
+  return external ? (
+    <a className={cls} href={href}>
+      <ButtonInner label={label} icon={icon} />
+    </a>
+  ) : (
+    <Link className={cls} href={href}>
+      <ButtonInner label={label} icon={icon} />
+    </Link>
+  )
+}
+
+/** Tells the header which colour to take while this section is under it. Place as first child of a themed section. */
+export function ThemeToggler({ offset = "100%", hero = false }: { offset?: string; hero?: boolean }) {
+  return (
+    <div
+      className={`c-header-theme-toggler ${hero ? "-hero" : ""}`}
+      data-scroll
+      data-scroll-repeat
+      data-scroll-call="changeHeaderTheme"
+      data-scroll-offset={hero ? undefined : offset}
+      data-scroll-ignore-fold
+    />
+  )
+}
+
+/** Paragraph whose lines fill with colour as you scroll. Wrap in an element with `fadeInText -{theme}`. */
+export function FadeText({
+  children,
+  className = "",
+  offset = "0, 25%",
+}: {
+  children: ReactNode
+  className?: string
+  offset?: string
+}) {
+  return (
+    <div
+      role="group"
+      className={className}
+      data-module-fade-in-text
+      data-scroll
+      data-scroll-offset={offset}
+      data-scroll-event-progress="fadeinTextProgress"
+    >
+      {children}
+    </div>
+  )
+}
+
+export function SectionHeading({
+  title,
+  left,
+  right,
+  as: Tag = "h2",
+}: {
+  title: [string, string?]
+  left?: ReactNode
+  right?: ReactNode
+  as?: "h2" | "p"
+}) {
+  return (
+    <Tag className="c-heading-serif -large c-section-heading u-padding-bottom-3xl u-padding-top-md">
+      <span className="c-section-heading_line">
+        <span className="c-section-heading_word">{title[0]}</span>
+      </span>
+      <span className="c-section-heading_line">
+        <span className="c-section-heading_word">{title[1]}</span>
+        {left && <span className="c-text -body-medium c-section-heading_label -left">{left}</span>}
+        {right && <span className="c-text -body-medium c-section-heading_label -right">{right}</span>}
+      </span>
+    </Tag>
+  )
+}
+
+export function Glyph() {
+  return (
+    <span className="u-glyph" aria-hidden="true">
+      🔹
+    </span>
+  )
+}
+
+export function List({
+  items,
+  modifier = "-perks",
+  link = false,
+}: {
+  items: { title: string; description: string; url?: string }[]
+  modifier?: string
+  link?: boolean
+}) {
+  return (
+    <div className={`c-list ${modifier}`} data-scroll>
+      <ul className="c-list_inner">
+        {items.map((item, index) => (
+          <li className="c-list_item c-text -body-regular" style={{ "--index": index } as CSSProperties} key={item.title}>
+            {link && item.url ? (
+              <Link
+                className="c-list_item_inner u-hover-underline"
+                href={item.url}
+                data-module-hover-shuffle
+                data-hover-shuffle="children"
+              >
+                <span className="c-list_title c-text -body-regular" data-hover-shuffle-child>
+                  {item.title}
+                </span>
+                <span className="c-list_description c-text -body-regular" data-hover-shuffle-child>
+                  {item.description}
+                </span>
+                <span className="c-list-anchor">↗</span>
+              </Link>
+            ) : (
+              <div className="c-list_item_inner">
+                <p className="c-list_title c-text -body-regular">{item.title}</p>
+                <p className="c-list_description c-text -body-regular">{item.description}</p>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export function HeroTitle({
+  lines = ["AIBC®", "Digital"],
+  footer = false,
+  as: Tag = "h1",
+}: {
+  lines?: string[]
+  footer?: boolean
+  as?: "h1" | "p"
+}) {
+  const mod = footer ? "-footer" : "-hero"
+  const extra = footer ? { "data-scroll": true, "data-scroll-position": "end", "data-scroll-repeat": true } : {}
+  return (
+    <Tag className="c-hero_title c-heading -h1" {...extra}>
+      <span className="c-hero_line" style={{ "--index": 0 } as CSSProperties}>
+        <span className={`u-glyph c-hero_word ${mod}`} aria-hidden="true">
+          <Mark className="-title" />
+        </span>
+      </span>
+      {lines.map((line, i) => (
+        <span className="c-hero_line" style={{ "--index": i + 1 } as CSSProperties} key={i}>
+          <span className={`c-hero_word ${mod}`}>{line}</span>
+        </span>
+      ))}
+    </Tag>
+  )
+}
+
+export function Rail({ text, glyph = "🟥" }: { text: string; glyph?: string }) {
+  return (
+    <div
+      className="c-rail"
+      data-module-rail
+      data-rail-direction="-1"
+      data-scroll
+      data-scroll-call="toggleRail"
+      data-scroll-repeat
+    >
+      <div className="c-rail_inner" data-rail="container" aria-hidden="true">
+        <div data-rail="pattern">
+          <p className="c-rail_item" data-rail-item>
+            {text}
+            <span className="c-rail_glyph" aria-hidden="true">
+              {glyph}
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** Huge word that slides sideways while the section is pinned. */
+export function StickyHeading({ title, description, as: Tag = "h2" }: { title: string; description: string; as?: "h2" | "p" }) {
+  return (
+    <div className="c-sticky-heading" data-scroll data-scroll-offset="100%, 100%" data-scroll-css-progress>
+      <div className="c-sticky-heading_inner o-container">
+        <div className="c-sticky-heading_text">
+          <div className="c-sticky-heading_description fadeInText -white">
+            <div className="c-text -body-medium">
+              <Glyph />
+              <FadeText className="u-margin-top-2xs">{description}</FadeText>
+            </div>
+          </div>
+          <Tag className="c-sticky-heading_title">{title}</Tag>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ---------------------------------------------------------------- page blocks */
+
+export function Section({
+  theme,
+  children,
+  className = "",
+  id,
+  container = true,
+}: {
+  theme: Theme
+  children: ReactNode
+  className?: string
+  id?: string
+  container?: boolean
+}) {
+  return (
+    <section className={`u-relative ${container ? "o-container" : ""} ${className}`} data-theme={theme} id={id}>
+      <ThemeToggler />
+      {children}
+    </section>
+  )
+}
+
+/** Red full-height opening screen, same layout as the homepage hero. */
+export function PageHero({
+  lines,
+  eyebrow,
+  lead,
+  description,
+  actions,
+}: {
+  lines: string[]
+  eyebrow: string
+  lead?: string
+  description: ReactNode
+  actions?: { label: string; href: string; icon?: string }[]
+}) {
+  return (
+    <section className="o-container u-relative" data-theme="red">
+      <ThemeToggler hero />
+      <div className="c-hero">
+        <div className="c-hero_sticky">
+          <div className="c-hero_main">
+            <div className="c-hero_heading">
+              <HeroTitle lines={lines} />
+              <div className="c-hero_description_container fadeInText -red">
+                <div className="c-page-lead">
+                  {lead && <p className="c-text -body-medium">{lead}</p>}
+                  <FadeText className={`c-text -body-medium u-max-w440 c-hero_description ${lead ? "u-margin-top-2xs" : ""}`} offset="10%,30%">
+                    {description}
+                  </FadeText>
+                </div>
+                <p className="c-hero_version c-text -body-medium u-clipped" data-scroll data-scroll-offset="25%">
+                  <span className="u-glyph" aria-hidden="true">
+                    🔹
+                  </span>
+                  <span>{eyebrow}</span>
+                </p>
+              </div>
+            </div>
+            {actions && actions.length > 0 && (
+              <nav className="c-hero_nav" aria-label="Actions">
+                <ul className="c-hero_links">
+                  {actions.map((a, i) => (
+                    <li className="c-hero_links_item" key={a.label}>
+                      <Button label={a.label} href={a.href} icon={a.icon ?? (i === 0 ? "arrow-right" : "doc")} stroke={i > 0} />
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** Label in the first column, heading + text across the rest, on an animated rule. */
+export function Block({
+  label,
+  title,
+  paragraphs = [],
+  children,
+  half = false,
+  theme = "white",
+}: {
+  label: string
+  title?: string
+  paragraphs?: string[]
+  children?: ReactNode
+  half?: boolean
+  theme?: Theme
+}) {
+  return (
+    <div className={`c-block ${half ? "-half" : ""}`} data-scroll data-scroll-offset="10%">
+      <p className="c-block_label c-text -body-regular">
+        <span className="u-glyph" aria-hidden="true">
+          🔹
+        </span>{" "}
+        {label}
+      </p>
+      <div className="c-block_body">
+        {title && <h2 className="c-heading -h2">{title}</h2>}
+        {paragraphs.length > 0 && (
+          <div className={`c-block_paragraphs fadeInText -${theme}`}>
+            {paragraphs.map((p, i) => (
+              <FadeText className="c-text -body-medium" key={i} offset="0, 35%">
+                {p}
+              </FadeText>
+            ))}
+          </div>
+        )}
+        {children}
+      </div>
+    </div>
+  )
+}
+
+export function Steps({
+  items,
+  numbered = true,
+}: {
+  items: { title: string; text: string }[]
+  numbered?: boolean
+}) {
+  return (
+    <div className="c-steps" data-scroll data-scroll-offset="10%" style={{ "--steps": items.length } as CSSProperties}>
+      {items.map((item, i) => (
+        <div className="c-steps_item" style={{ "--index": i } as CSSProperties} key={item.title}>
+          <span className="c-steps_index c-text -label-small">
+            <span>{numbered ? String(i + 1).padStart(2, "0") : "↳"}</span>
+            <span aria-hidden="true">●</span>
+          </span>
+          <h3 className="c-steps_title c-heading -h3">{item.title}</h3>
+          <p className="c-text -body-regular">{item.text}</p>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** Image in a frame; the picture drifts inside it while scrolling. */
+export function Media({
+  src,
+  alt,
+  ratio = "4 / 3",
+  caption,
+  speed = "-0.08",
+}: {
+  src: string
+  alt: string
+  ratio?: string
+  caption?: ReactNode
+  speed?: string
+}) {
+  return (
+    <figure className="c-media" style={{ "--ratio": ratio } as CSSProperties} data-scroll data-scroll-offset="10%">
+      <div className="c-media_inner" data-scroll data-scroll-speed={speed}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} loading="lazy" />
+      </div>
+      {caption && <figcaption className="c-media_caption c-text -body-regular">{caption}</figcaption>}
+    </figure>
+  )
+}
+
+/** Numbered head (index · label · description · big title) like the homepage "Expertises" blocks. */
+export function ToolHead({
+  index,
+  label,
+  description,
+  title,
+}: {
+  index: string
+  label: string
+  description: string
+  title: string
+}) {
+  return (
+    <div className="c-tool -flat" data-scroll data-scroll-offset="5%">
+      <div className="c-tool_head">
+        <span className="c-tool_index">{index}</span>
+        <span className="c-tool_label">{label}</span>
+        <span className="c-tool_description">{description}</span>
+        <h2 className="c-tool_title c-heading -h2">{title}</h2>
+      </div>
+    </div>
+  )
+}
+
+export function Lines({ items }: { items: string[] }) {
+  return (
+    <ul className="c-lines c-text -body-regular">
+      {items.map((it) => (
+        <li key={it}>{it}</li>
+      ))}
+    </ul>
+  )
+}
+
+export function Chips({ items }: { items: string[] }) {
+  return (
+    <div className="c-chips c-text">
+      {items.map((t) => (
+        <span key={t}>{t}</span>
+      ))}
+    </div>
+  )
+}
+
+/* ---------------------------------------------------------------- header / footer / shell */
+
+export function Header() {
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => setOpen(false), [pathname])
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [])
+
+  const current = (href: string) => (pathname === href ? "page" : undefined)
+
+  return (
+    <>
+      <header className="c-header">
+        <div className="c-header_col">
+          <Link href="/" className="c-header_logo" aria-label="AIBC, accueil">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/aibc-logo-square.png" alt="AIBC" width={557} height={552} />
+          </Link>
+          <p className="c-text -body-regular u-hidden-md">{general.tagline}</p>
+        </div>
+        <div className="c-header_col -center">
+          <nav className="c-nav" aria-label="Navigation principale">
+            {nav.map((item) => (
+              <Link
+                key={item.href}
+                className="c-text -body-regular u-hover-underline"
+                href={item.href}
+                aria-current={current(item.href)}
+              >
+                <span data-module-hover-shuffle>{item.label}</span>
+              </Link>
+            ))}
+          </nav>
+          <button className="c-menu-toggle c-text -body-regular" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(true)}>
+            Menu
+          </button>
+        </div>
+        <div className="c-header_col">
+          <Link className="c-text -body-regular u-hover-underline" href="/consultation" aria-current={current("/consultation")}>
+            <span data-module-hover-shuffle>Consultation</span>
+            <span className="u-external-icon">↗</span>
+          </Link>
+          <p className="u-hidden-md">©{year}</p>
+        </div>
+      </header>
+
+      <div id="site-menu" className={`c-menu ${open ? "is-open" : ""}`} aria-hidden={!open}>
+        <div className="c-menu_head c-text -body-regular">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/aibc-logo-square.png" alt="" width={36} height={36} />
+          <button className="c-menu-toggle c-text -body-regular" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
+            Fermer ✕
+          </button>
+        </div>
+        <nav className="c-menu_links" aria-label="Menu">
+          {[{ label: "Accueil", href: "/" }, ...nav, { label: "Consultation", href: "/consultation" }].map((item, i) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              style={{ "--index": i } as CSSProperties}
+              aria-current={current(item.href)}
+              tabIndex={open ? 0 : -1}
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <a className="c-text -body-medium" href={`mailto:${general.email}`} tabIndex={open ? 0 : -1}>
+          {general.email}
+        </a>
+      </div>
+    </>
+  )
+}
+
+export function Footer({
+  thanks = "Parlons de votre transformation digitale.",
+  words = footerWords,
+}: {
+  thanks?: string
+  words?: string[][]
+}) {
+  return (
+    <footer className="u-relative c-footer o-container u-padding-top-sm" data-theme="red">
+      <ThemeToggler />
+
+      <div aria-hidden className="c-footer_attributes o-grid -cols">
+        {words.map((col, i) => (
+          <div data-scroll data-scroll-position="end" data-scroll-call="randomize" key={i}>
+            {col.map((w, j) => (
+              <p key={j}>{w}</p>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <div className="o-grid -cols u-padding-top-lg">
+        <p
+          data-module-mask-lines
+          data-scroll
+          data-scroll-event-progress="progressEvent"
+          data-scroll-position="start, end"
+          data-scroll-offset="100px, 75%"
+          className="c-footer_thanks c-hero_title c-heading -h1"
+        >
+          {thanks}
+        </p>
+      </div>
+
+      <div className="c-hero_main -footer u-padding-bottom-lg">
+        <div className="c-hero_heading">
+          <HeroTitle footer as="p" />
+          <p className="c-text -body-regular c-footer_website" data-scroll data-scroll-position="end" data-scroll-repeat>
+            Écrivez-nous :{" "}
+            <a className="u-hover-underline" href={`mailto:${general.email}`} data-module-hover-shuffle>
+              {general.email}
+            </a>
+            <br />
+            {general.locations}
+          </p>
+        </div>
+        <nav className="c-hero_nav" aria-label="Contact">
+          <ul className="c-hero_links">
+            <li className="c-hero_links_item">
+              <Button label="Demander une consultation" icon="arrow-right" href="/consultation" />
+            </li>
+            <li className="c-hero_links_item">
+              <Button label="Nous écrire" icon="mail" href={`mailto:${general.email}`} stroke />
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  )
+}
+
+/** Wraps a page: loader, header, smooth scroll, footer. */
+export function Shell({ children, footer }: { children: ReactNode; footer?: { thanks?: string; words?: string[][] } }) {
+  useLocoApp()
+  return (
+    <div className="loco">
+      <div className="c-preloader" />
+      <Header />
+      <main>
+        {children}
+        <Footer {...footer} />
+      </main>
+    </div>
+  )
+}
