@@ -57,7 +57,6 @@ export const appCategories: { slug: AppCategorySlug; apps: AppEntry[] }[] = [
       { name: "Flowise", coolify: "flowise" },
       { name: "Langflow", coolify: "langflow" },
       { name: "LibreChat", coolify: "librechat" },
-      { name: "AnythingLLM", coolify: "anythingllm" },
       { name: "Langfuse", coolify: "langfuse" },
     ],
   },

@@ -438,7 +438,12 @@ export function Media({
     <figure className={`c-media ${natural ? "-natural" : ""}`} style={{ "--ratio": ratio } as CSSProperties} data-scroll data-scroll-offset="10%">
       <div className="c-media_inner" data-scroll data-scroll-speed={speed}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} loading="lazy" />
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          onError={(e) => e.currentTarget.closest(".c-media")?.classList.add("-broken")}
+        />
       </div>
       {caption && <figcaption className="c-media_caption c-text -body-regular">{caption}</figcaption>}
     </figure>
