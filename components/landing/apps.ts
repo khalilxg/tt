@@ -1,5 +1,5 @@
 // AIBC Apps catalogue. Every app here is an open-source app available as a one-click
-// template in Coolify (github.com/coollabsio/coolify, templates/compose), which is how we deploy it.
+// deployment template on our hosting platform, which is how we deploy it.
 // Descriptions per language live in i18n/*.ts under `apps.appDesc[<name>]`; category texts under `apps.cats[<slug>]`.
 
 export type AppCategorySlug =
@@ -14,113 +14,113 @@ export type AppCategorySlug =
   | "websites"
   | "security"
 
-export type AppEntry = { name: string; coolify: string }
+export type AppEntry = { name: string; template: string }
 
 export const appCategories: { slug: AppCategorySlug; apps: AppEntry[] }[] = [
   {
     slug: "erp",
     apps: [
-      { name: "Odoo", coolify: "odoo" },
-      { name: "Dolibarr", coolify: "dolibarr" },
-      { name: "Invoice Ninja", coolify: "invoice-ninja" },
-      { name: "Kimai", coolify: "kimai" },
-      { name: "OrangeHRM", coolify: "orangehrm" },
-      { name: "Snipe-IT", coolify: "snipe-it" },
+      { name: "Odoo", template: "odoo" },
+      { name: "Dolibarr", template: "dolibarr" },
+      { name: "Invoice Ninja", template: "invoice-ninja" },
+      { name: "Kimai", template: "kimai" },
+      { name: "OrangeHRM", template: "orangehrm" },
+      { name: "Snipe-IT", template: "snipe-it" },
     ],
   },
   {
     slug: "ecommerce",
     apps: [
-      { name: "WooCommerce", coolify: "wordpress-with-mariadb" },
-      { name: "Vvveb", coolify: "vvveb-with-mariadb" },
-      { name: "Hi.Events", coolify: "hi-events" },
-      { name: "Paymenter", coolify: "paymenter" },
-      { name: "Cal.com", coolify: "calcom" },
+      { name: "WooCommerce", template: "wordpress-with-mariadb" },
+      { name: "Vvveb", template: "vvveb-with-mariadb" },
+      { name: "Hi.Events", template: "hi-events" },
+      { name: "Paymenter", template: "paymenter" },
+      { name: "Cal.com", template: "calcom" },
     ],
   },
   {
     slug: "crm",
     apps: [
-      { name: "Twenty", coolify: "twenty" },
-      { name: "EspoCRM", coolify: "espocrm" },
-      { name: "Chatwoot", coolify: "chatwoot" },
-      { name: "Zammad", coolify: "zammad" },
-      { name: "Mautic", coolify: "mautic5" },
-      { name: "Listmonk", coolify: "listmonk" },
+      { name: "Twenty", template: "twenty" },
+      { name: "EspoCRM", template: "espocrm" },
+      { name: "Chatwoot", template: "chatwoot" },
+      { name: "Zammad", template: "zammad" },
+      { name: "Mautic", template: "mautic5" },
+      { name: "Listmonk", template: "listmonk" },
     ],
   },
   {
     slug: "ai",
     apps: [
-      { name: "Dify", coolify: "dify" },
-      { name: "Open WebUI + Ollama", coolify: "ollama-with-open-webui" },
-      { name: "Flowise", coolify: "flowise" },
-      { name: "Langflow", coolify: "langflow" },
-      { name: "LibreChat", coolify: "librechat" },
-      { name: "Langfuse", coolify: "langfuse" },
+      { name: "Dify", template: "dify" },
+      { name: "Open WebUI + Ollama", template: "ollama-with-open-webui" },
+      { name: "Flowise", template: "flowise" },
+      { name: "Langflow", template: "langflow" },
+      { name: "LibreChat", template: "librechat" },
+      { name: "Langfuse", template: "langfuse" },
     ],
   },
   {
     slug: "automation",
     apps: [
-      { name: "n8n", coolify: "n8n-with-postgresql" },
-      { name: "Activepieces", coolify: "activepieces" },
-      { name: "Windmill", coolify: "windmill" },
-      { name: "Stirling-PDF", coolify: "stirling-pdf" },
-      { name: "Documenso", coolify: "documenso" },
+      { name: "n8n", template: "n8n-with-postgresql" },
+      { name: "Activepieces", template: "activepieces" },
+      { name: "Windmill", template: "windmill" },
+      { name: "Stirling-PDF", template: "stirling-pdf" },
+      { name: "Documenso", template: "documenso" },
     ],
   },
   {
     slug: "collaboration",
     apps: [
-      { name: "Nextcloud", coolify: "nextcloud-with-postgres" },
-      { name: "Mattermost", coolify: "mattermost" },
-      { name: "Rocket.Chat", coolify: "rocketchat" },
-      { name: "Jitsi Meet", coolify: "jitsi" },
-      { name: "Plane", coolify: "plane" },
-      { name: "Docmost", coolify: "docmost" },
+      { name: "Nextcloud", template: "nextcloud-with-postgres" },
+      { name: "Mattermost", template: "mattermost" },
+      { name: "Rocket.Chat", template: "rocketchat" },
+      { name: "Jitsi Meet", template: "jitsi" },
+      { name: "Plane", template: "plane" },
+      { name: "Docmost", template: "docmost" },
     ],
   },
   {
     slug: "analytics",
     apps: [
-      { name: "Metabase", coolify: "metabase" },
-      { name: "Apache Superset", coolify: "superset-with-postgresql" },
-      { name: "Grafana", coolify: "grafana" },
-      { name: "Plausible", coolify: "plausible" },
-      { name: "Umami", coolify: "umami" },
-      { name: "NocoDB", coolify: "nocodb" },
+      { name: "Metabase", template: "metabase" },
+      { name: "Apache Superset", template: "superset-with-postgresql" },
+      { name: "Grafana", template: "grafana" },
+      { name: "Plausible", template: "plausible" },
+      { name: "Umami", template: "umami" },
+      { name: "NocoDB", template: "nocodb" },
     ],
   },
   {
     slug: "learning",
     apps: [
-      { name: "Moodle", coolify: "moodle" },
-      { name: "ClassroomIO", coolify: "classroomio" },
-      { name: "BookStack", coolify: "bookstack" },
-      { name: "Wiki.js", coolify: "wikijs" },
-      { name: "LimeSurvey", coolify: "limesurvey" },
+      { name: "Moodle", template: "moodle" },
+      { name: "ClassroomIO", template: "classroomio" },
+      { name: "BookStack", template: "bookstack" },
+      { name: "Wiki.js", template: "wikijs" },
+      { name: "LimeSurvey", template: "limesurvey" },
     ],
   },
   {
     slug: "websites",
     apps: [
-      { name: "WordPress", coolify: "wordpress-with-mariadb" },
-      { name: "Ghost", coolify: "ghost" },
-      { name: "Directus", coolify: "directus" },
-      { name: "Strapi", coolify: "strapi" },
-      { name: "Formbricks", coolify: "formbricks" },
+      { name: "WordPress", template: "wordpress-with-mariadb" },
+      { name: "Ghost", template: "ghost" },
+      { name: "Directus", template: "directus" },
+      { name: "Strapi", template: "strapi" },
+      { name: "Formbricks", template: "formbricks" },
     ],
   },
   {
     slug: "security",
     apps: [
-      { name: "Vaultwarden", coolify: "vaultwarden" },
-      { name: "Passbolt", coolify: "passbolt" },
-      { name: "Authentik", coolify: "authentik" },
-      { name: "Keycloak", coolify: "keycloak" },
-      { name: "Uptime Kuma", coolify: "uptime-kuma" },
-      { name: "Duplicati", coolify: "duplicati" },
+      { name: "Vaultwarden", template: "vaultwarden" },
+      { name: "Passbolt", template: "passbolt" },
+      { name: "Authentik", template: "authentik" },
+      { name: "Keycloak", template: "keycloak" },
+      { name: "Uptime Kuma", template: "uptime-kuma" },
+      { name: "Duplicati", template: "duplicati" },
     ],
   },
 ]

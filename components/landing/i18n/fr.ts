@@ -464,7 +464,7 @@ const fr = {
       steps: [
         { title: "Vous choisissez", text: "Sélectionnez les applications dont votre activité a besoin dans le catalogue ou dans le formulaire de contact." },
         { title: "Nous cadrons", text: "Un échange pour dimensionner le serveur, définir les utilisateurs, les accès, le domaine et les données à reprendre." },
-        { title: "Nous déployons", text: "Serveur dédié, applications installées en un clic via Coolify, DNS, certificats SSL, pare-feu et sauvegardes configurés." },
+        { title: "Nous déployons", text: "Serveur dédié, applications installées en un clic, DNS, certificats SSL, pare-feu et sauvegardes configurés." },
         { title: "Nous exploitons", text: "Nos ingénieurs et nos agents IA surveillent, mettent à jour, sauvegardent et vous assistent au quotidien." },
       ],
     },
@@ -487,7 +487,7 @@ const fr = {
     catalog: {
       label: "Catalogue",
       title: "Des applications open source éprouvées, prêtes à déployer",
-      text: "Chaque application du catalogue est disponible en déploiement un clic sur notre plateforme Coolify. Vos données restent sur votre serveur, sans dépendance à un éditeur.",
+      text: "Chaque application du catalogue est disponible en déploiement un clic sur notre plateforme. Vos données restent sur votre serveur, sans dépendance à un éditeur.",
       appsCount: "applications",
       open: "Voir la catégorie",
     },
