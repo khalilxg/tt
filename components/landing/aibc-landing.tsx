@@ -243,7 +243,7 @@ export default function AibcLanding() {
               <div className="c-tool_playground" style={{ "--container-ratio": "10/5" } as CSSProperties}>
                 {["0.04", "0.2", "0.3", "0.15", "0.25"].map((speed, i) => (
                   <div className={`c-tool_shape ${shapes[i]}`} key={i}>
-                    <div className="c-tool_shape_inner" data-scroll data-scroll-speed={speed} data-scroll-enable-touch-speed>
+                    <div className="c-tool_shape_inner" data-scroll data-scroll-speed={speed}>
                       <Icon icon={`parallax-0${i + 1}`} className="c-tool_shape_svg" />
                     </div>
                   </div>

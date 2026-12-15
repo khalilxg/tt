@@ -34,7 +34,7 @@ export default function CaseStudiesPage() {
                 <Chips items={study.tags} />
               </div>
               <h2 className="c-case_title c-heading -h2">{study.title}</h2>
-              <Media src={images[i]} alt={study.title} ratio="16 / 7" speed="-0.1" />
+              <Media src={images[i]} alt={study.title} ratio="16 / 7" speed="-0.07" />
               <div className="c-case_foot">
                 <dl className="c-pair c-text -body-medium">
                   <div>

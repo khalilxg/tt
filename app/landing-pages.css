@@ -1632,3 +1632,69 @@ html.is-first-loaded .c-projects.is-inview .c-projects_item {
         min-height: 0;
     }
 }
+
+/* ==========================================================================
+   Scroll smoothness
+   ========================================================================== */
+
+/* Photo taller than its frame by exactly its parallax travel: no empty strip while scrolling */
+.c-media_inner,
+.c-media.-natural .c-media_inner {
+    top: calc(var(--parallax, 0.06) * -100lvh - 4px);
+    height: calc(100% + var(--parallax, 0.06) * 200lvh + 8px);
+    will-change: transform;
+}
+
+/* Touch screens have no parallax (it lags behind the finger), so the photo simply fills its frame */
+@media (hover: none), (pointer: coarse) {
+    .c-media_inner,
+    .c-media.-natural .c-media_inner {
+        top: 0;
+        height: 100%;
+        transform: none !important;
+        will-change: auto;
+    }
+}
+
+/* Photos fade in once loaded instead of popping into an empty frame */
+.c-media img {
+    opacity: 0;
+    transition: opacity var(--timing-slow) var(--ease-power3-out), filter var(--timing-slow) var(--ease-power3-out),
+        transform var(--timing-slower) var(--ease-power3-out);
+}
+
+.c-media.-loaded img {
+    opacity: 1;
+}
+
+/* Parallax shapes and animated blocks: promote to their own layer so they glide instead of shaking */
+.c-tool_shape_inner,
+.c-features-grid_cell,
+.c-catalog_item,
+.c-applist_item,
+.c-projects_item {
+    backface-visibility: hidden;
+}
+
+/* Respect "reduce motion": no drifting, no sliding, just simple fades */
+@media (prefers-reduced-motion: reduce) {
+    .c-media_inner {
+        top: 0;
+        height: 100%;
+        transform: none !important;
+    }
+
+    .c-media img,
+    .c-features-grid_cell,
+    .c-catalog_item,
+    .c-applist_item,
+    .c-projects_item,
+    .c-rows_title,
+    .c-rows_text,
+    .c-rows_index,
+    .c-steps_title,
+    .c-steps_item p,
+    .c-steps_index {
+        transform: none !important;
+    }
+}
