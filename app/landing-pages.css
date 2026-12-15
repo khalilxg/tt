@@ -995,3 +995,324 @@ html.is-first-loaded .c-rows.is-inview .c-rows_text {
 .c-steps_title {
     font-size: max(var(--font-size-h3), 1.3rem);
 }
+
+/* ==========================================================================
+   Apps store
+   ========================================================================== */
+
+/* ---------- Category cards (catalogue) ---------- */
+
+.c-catalog {
+    display: grid;
+    gap: var(--grid-gutter);
+}
+
+@media (min-width: 700px) {
+    .c-catalog {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1000px) {
+    .c-catalog {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.c-catalog_item {
+    opacity: 0;
+    transform: translate3d(0, 2rem, 0);
+}
+
+html.is-first-loaded .c-catalog_item {
+    transition: opacity var(--timing-slow) var(--ease-power3-out), transform var(--timing-slow) var(--ease-power3-out);
+    transition-delay: calc(var(--index, 0) * 0.06s);
+}
+
+html.is-first-loaded .c-catalog.is-inview .c-catalog_item {
+    opacity: 1;
+    transform: none;
+}
+
+.c-catalog_link {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.75rem;
+    height: 100%;
+    min-height: 17rem;
+    padding: 1rem;
+    border: 1px solid #282828;
+    border-radius: 8px;
+    transition: background-color var(--timing-normal) var(--ease-power3-out), color var(--timing-normal) var(--ease-power3-out),
+        border-color var(--timing-normal);
+}
+
+.c-catalog_link:hover,
+.c-catalog_link:focus-visible {
+    background-color: var(--color-red);
+    border-color: var(--color-red);
+    color: var(--color-white);
+}
+
+.c-catalog_meta {
+    display: flex;
+    justify-content: space-between;
+    opacity: 0.6;
+}
+
+.c-catalog_short {
+    opacity: 0.8;
+}
+
+.c-catalog_apps {
+    margin-top: auto;
+    color: var(--color-accent);
+}
+
+.c-catalog_link:hover .c-catalog_apps {
+    color: inherit;
+}
+
+.c-catalog_cta {
+    opacity: 0.6;
+}
+
+/* ---------- App list on a category page ---------- */
+
+.c-applist_item {
+    position: relative;
+    display: grid;
+    gap: 0.5rem var(--grid-gutter);
+    padding-block: var(--spacing-sm);
+    border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+}
+
+html.is-first-loaded .c-applist_item {
+    transition: opacity var(--timing-slow) var(--ease-power3-out), transform var(--timing-slow) var(--ease-power3-out);
+    transition-delay: calc(var(--index, 0) * 0.07s);
+}
+
+html.is-first-loaded .c-applist.is-inview .c-applist_item {
+    opacity: 1;
+    transform: none;
+}
+
+@media (min-width: 1000px) {
+    .c-applist_item {
+        grid-template-columns: 1fr 2fr 2fr 1fr;
+        align-items: baseline;
+    }
+
+    .c-applist_badge {
+        justify-self: end;
+    }
+}
+
+.c-applist_index {
+    opacity: 0.6;
+}
+
+.c-applist_desc {
+    opacity: 0.85;
+}
+
+.c-applist_badge {
+    display: inline-block;
+    width: fit-content;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 4px;
+    color: var(--color-accent);
+}
+
+/* ---------- App picker in the contact form ---------- */
+
+.c-picker {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.c-picker legend {
+    padding: 0;
+    margin-bottom: 0.5rem;
+    opacity: 0.7;
+}
+
+.c-picker_count {
+    color: var(--color-accent);
+}
+
+.c-picker_server {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-block: 0.5rem 1rem;
+    cursor: pointer;
+}
+
+.c-picker_server input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.15rem;
+    accent-color: var(--color-red);
+}
+
+.c-picker_groups {
+    display: grid;
+    gap: 1rem var(--grid-gutter);
+}
+
+@media (min-width: 700px) {
+    .c-picker_groups {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.c-picker_label {
+    margin-bottom: 0.4rem;
+    opacity: 0.6;
+}
+
+.c-picker_chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.c-picker_chip {
+    padding: 0.35rem 0.65rem;
+    font: inherit;
+    font-size: 0.875rem;
+    color: inherit;
+    background: transparent;
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color var(--timing-fast), color var(--timing-fast), border-color var(--timing-fast);
+}
+
+.c-picker_chip:hover {
+    border-color: currentColor;
+}
+
+.c-picker_chip[aria-pressed="true"] {
+    color: var(--color-white);
+    background-color: var(--color-red);
+    border-color: var(--color-red);
+}
+
+.c-picker_chip[aria-pressed="true"]::before {
+    content: "✓ ";
+}
+
+/* ---------- Footer entries are links ---------- */
+
+.c-footer_attributes a {
+    color: inherit;
+}
+
+/* ==========================================================================
+   Logo: same size in the header and in the phone menu
+   ========================================================================== */
+
+.c-header_logo img,
+.c-menu_head img {
+    display: block;
+    width: auto;
+    height: 2.75rem;
+    border-radius: 3px;
+}
+
+@media (max-width: 699px) {
+    .c-header_logo img,
+    .c-menu_head img {
+        height: 2.5rem;
+    }
+}
+
+/* ==========================================================================
+   Homepage "Méthode" grid: give phones the motion laptops have
+   ========================================================================== */
+
+@media (max-width: 699px) {
+    /* Cells rise into place one after another */
+    .c-features-grid_cell {
+        opacity: 0;
+        transform: translate3d(0, 2.5rem, 0);
+        transition: opacity var(--timing-slow) var(--ease-power3-out), transform var(--timing-slow) var(--ease-power3-out);
+    }
+
+    .c-features-grid_cell.is-inview {
+        opacity: 1;
+        transform: none;
+    }
+
+    .c-features-grid_cell:nth-child(even).is-inview {
+        transition-delay: 0.12s;
+    }
+
+    /* The tall "Sécurité & conformité" card stays pinned while its neighbours scroll */
+    .c-features-grid_cell.-sticky .c-features-grid_cell_ratio {
+        position: sticky;
+        top: calc(var(--header-height) + 1px);
+        z-index: 1;
+    }
+
+    .c-features-grid_cell.-sticky .c-features-grid_cell_ratio::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-color: var(--color-background);
+        border: 1px solid #282828;
+        border-radius: calc(var(--vw, 1vw) * 2);
+    }
+
+    /* "Démonstrations régulières" slides in from the side, like on desktop */
+    .c-features-grid_cell.-io {
+        transform: translate3d(-60%, 0, 0);
+    }
+
+    .c-features-grid_cell.-io.is-inview {
+        transform: none;
+    }
+}
+
+/* Header height follows the larger logo (used by pinned elements) */
+:root {
+    --header-height: calc(2.75rem + 2 * var(--grid-margin));
+}
+
+@media (max-width: 699px) {
+    :root {
+        --header-height: calc(2.5rem + 2 * var(--grid-margin));
+    }
+}
+
+.c-header {
+    align-items: center;
+}
+
+/* Phone heroes: the location/eyebrow line sits under the text, never beside the buttons */
+@media (max-width: 699px) {
+    .c-hero_description_container {
+        grid-template-columns: 1fr;
+        row-gap: var(--spacing-xs);
+    }
+
+    .c-hero_description_container .c-hero_version {
+        position: static;
+        justify-content: flex-start;
+    }
+}
+
+/* Contact details stacked in the narrow side column */
+.c-contact_aside .c-list_item_inner {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.2rem;
+}

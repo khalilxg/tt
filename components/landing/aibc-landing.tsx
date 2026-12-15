@@ -42,7 +42,7 @@ function FeatureCell({
   extra?: Record<string, unknown>
 }) {
   return (
-    <div className={`c-features-grid_cell ${area}`} {...extra}>
+    <div className={`c-features-grid_cell ${area}`} data-scroll data-scroll-offset="10%" {...extra}>
       <div className="c-features-grid_cell_ratio">
         <div className="c-features-grid_cell_inner">
           <span className="c-features-grid_index c-text -label-small">{index}</span>
@@ -56,7 +56,7 @@ function FeatureCell({
 
 function LinkCell({ area, href, label, icon }: { area: string; href: string; label: string; icon: ReactNode }) {
   return (
-    <div className={`c-features-grid_cell ${area} -link`}>
+    <div className={`c-features-grid_cell ${area} -link`} data-scroll data-scroll-offset="10%">
       <div className="c-features-grid_cell_ratio">
         <a href={href} className="c-features-grid_link">
           <span className="u-screen-reader-text">{label}</span>
@@ -288,7 +288,7 @@ export default function AibcLanding() {
                     extra={{ "data-scroll": true, "data-scroll-offset": "60%", "data-scroll-repeat": true }}
                   />
                   <FeatureCell area="-scroll-to" index="05" {...h.method.items[4]} extra={{ "data-scroll": true }} />
-                  <div className="c-features-grid_cell -direction">
+                  <div className="c-features-grid_cell -direction" data-scroll data-scroll-offset="10%">
                     <div className="c-features-grid_cell_ratio">
                       <div className="c-features-grid_cell_inner">
                         <span className="c-features-grid_index c-text -label-small">06</span>
