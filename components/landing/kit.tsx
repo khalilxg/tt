@@ -8,7 +8,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react"
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { general, navHrefs } from "./content"
 import { useLocoApp } from "./use-loco-app"
 import { LangSwitch, useLang, useT } from "./i18n"
@@ -417,14 +417,28 @@ export function Steps({
   )
 }
 
-/** Image in a frame; the picture drifts inside it while scrolling. */
+const MEDIA_WIDTHS = [640, 1080, 1600, 2200]
+
+/** Smaller files for phones: photo CDNs that accept a width parameter get a srcset. */
+function responsiveSrc(src: string) {
+  if (!/images\.(unsplash|pexels)\.com/.test(src) || !/[?&]w=\d+/.test(src)) return { src }
+  const at = (w: number) => src.replace(/([?&]w=)\d+/, `$1${w}`)
+  return { src: at(1600), srcSet: MEDIA_WIDTHS.map((w) => `${at(w)} ${w}w`).join(", ") }
+}
+
+/**
+ * Image in a frame; the picture drifts inside it while scrolling (laptops).
+ * The picture is made taller than the frame by exactly its parallax travel
+ * (speed × screen height), so no gap ever shows at the edges.
+ */
 export function Media({
   src,
   alt,
   ratio = "4 / 3",
   caption,
-  speed = "-0.08",
+  speed = "-0.06",
   natural = false,
+  sizes = "(min-width: 1000px) 50vw, 100vw",
 }: {
   src: string
   alt: string
@@ -433,16 +447,39 @@ export function Media({
   speed?: string
   /** Show the photo in its own colours (no grey + red wash), e.g. for images that are already on-brand. */
   natural?: boolean
+  sizes?: string
 }) {
+  const ref = useRef<HTMLImageElement>(null)
+  const [state, setState] = useState<"loading" | "loaded" | "broken">("loading")
+
+  // Covers images that finished loading before React attached its handlers
+  useEffect(() => {
+    const img = ref.current
+    if (img?.complete) setState(img.naturalWidth ? "loaded" : "broken")
+  }, [])
+
+  const travel = Math.abs(parseFloat(speed)) || 0
+  const wide = /16 \/ 7|21 \/ 9/.test(ratio)
+  const img = responsiveSrc(src)
+
   return (
-    <figure className={`c-media ${natural ? "-natural" : ""}`} style={{ "--ratio": ratio } as CSSProperties} data-scroll data-scroll-offset="10%">
+    <figure
+      className={`c-media ${natural ? "-natural" : ""} ${state === "loaded" ? "-loaded" : ""} ${state === "broken" ? "-broken" : ""}`}
+      style={{ "--ratio": ratio, "--parallax": travel } as CSSProperties}
+      data-scroll
+      data-scroll-offset="10%"
+    >
       <div className="c-media_inner" data-scroll data-scroll-speed={speed}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={src}
+          ref={ref}
+          {...img}
+          sizes={img.srcSet ? (wide ? "100vw" : sizes) : undefined}
           alt={alt}
           loading="lazy"
-          onError={(e) => e.currentTarget.closest(".c-media")?.classList.add("-broken")}
+          decoding="async"
+          onLoad={() => setState("loaded")}
+          onError={() => setState("broken")}
         />
       </div>
       {caption && <figcaption className="c-media_caption c-text -body-regular">{caption}</figcaption>}
@@ -743,7 +780,7 @@ export function ShapesBand({
           <div className="c-tool_playground" style={{ "--container-ratio": "10/5" } as CSSProperties}>
             {["0.04", "0.2", "0.3", "0.15", "0.25"].map((speed, i) => (
               <div className={`c-tool_shape ${SHAPES[i]}`} key={i}>
-                <div className="c-tool_shape_inner" data-scroll data-scroll-speed={speed} data-scroll-enable-touch-speed>
+                <div className="c-tool_shape_inner" data-scroll data-scroll-speed={speed}>
                   <Icon icon={`parallax-0${i + 1}`} className="c-tool_shape_svg" />
                 </div>
               </div>

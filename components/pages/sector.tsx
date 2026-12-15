@@ -32,7 +32,7 @@ export default function SectorPage({ slug }: { slug: SectorSlug }) {
       />
 
       <Section theme="white" className="u-padding-top-xl u-padding-bottom-2xl">
-        <Media src={data.images[0]} alt={text.imageAlt} ratio="16 / 7" speed="-0.1" caption={text.title} />
+        <Media src={data.images[0]} alt={text.imageAlt} ratio="16 / 7" speed="-0.07" caption={text.title} />
         <div className="u-margin-top-xl">
           <Block label={s.challengesLabel} title={text.lead} half />
           <div className="u-margin-top-lg">
