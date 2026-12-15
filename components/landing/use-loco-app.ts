@@ -93,8 +93,10 @@ export function useLocoApp() {
       const onRandomize = (e: Event) => {
         const { target } = (e as CustomEvent).detail as { target: HTMLElement }
         target.querySelectorAll("p").forEach((word, i) => {
+          // Footer entries may be links: scramble the link text, keep the link
+          const el = word.querySelector("a") ?? word
           gsap.to(word, { opacity: 1, duration: 0, delay: 0.1 * i })
-          gsap.to(word, { scrambleText: word.innerHTML, duration: 1.5, delay: 0.1 * i })
+          gsap.to(el, { scrambleText: el.textContent ?? "", duration: 1.5, delay: 0.1 * i })
         })
       }
       window.addEventListener("randomize", onRandomize)

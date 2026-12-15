@@ -12,6 +12,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react"
 import { general, navHrefs } from "./content"
 import { useLocoApp } from "./use-loco-app"
 import { LangSwitch, useLang, useT } from "./i18n"
+import type { AppCategorySlug } from "./apps"
 
 const SPRITE = "/loco/sprite.svg"
 const year = new Date().getFullYear()
@@ -575,23 +576,37 @@ export function Header() {
   )
 }
 
-export function Footer({ thanks, words }: { thanks?: string; words?: string[][] }) {
+const FOOTER_COLUMNS: (AppCategorySlug | "server" | "all")[][] = [
+  ["erp", "ecommerce", "crm"],
+  ["ai", "automation", "analytics"],
+  ["collaboration", "learning", "websites"],
+  ["security", "server", "all"],
+]
+
+export function Footer({ thanks }: { thanks?: string }) {
   const t = useT()
   thanks = thanks ?? t.common.thanks
-  words = words ?? t.common.footerWords
   return (
     <footer className="u-relative c-footer o-container u-padding-top-sm" data-theme="red">
       <ThemeToggler />
 
-      <div aria-hidden className="c-footer_attributes o-grid -cols">
-        {words.map((col, i) => (
+      <nav className="c-footer_attributes o-grid -cols" aria-label={t.apps.catalog.label}>
+        {FOOTER_COLUMNS.map((col, i) => (
           <div data-scroll data-scroll-position="end" data-scroll-call="randomize" key={i}>
-            {col.map((w, j) => (
-              <p key={j}>{w}</p>
-            ))}
+            {col.map((slug) => {
+              const href = slug === "all" ? "/apps" : slug === "server" ? "/apps#serveur" : `/apps/${slug}`
+              const label = slug === "all" ? t.apps.category.ctaAll : slug === "server" ? t.apps.server.label : t.apps.cats[slug].title
+              return (
+                <p key={slug}>
+                  <Link className="u-hover-underline" href={href}>
+                    {label}
+                  </Link>
+                </p>
+              )
+            })}
           </div>
         ))}
-      </div>
+      </nav>
 
       <div className="o-grid -cols u-padding-top-lg">
         <p
@@ -633,7 +648,7 @@ export function Footer({ thanks, words }: { thanks?: string; words?: string[][] 
   )
 }
 
-type ShellProps = { children: ReactNode; footer?: { thanks?: string; words?: string[][] } }
+type ShellProps = { children: ReactNode; footer?: { thanks?: string } }
 
 /**
  * Wraps a page: loader, header, smooth scroll, footer.
