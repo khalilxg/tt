@@ -1316,3 +1316,103 @@ html.is-first-loaded .c-applist.is-inview .c-applist_item {
     flex-direction: column;
     row-gap: 0.2rem;
 }
+
+/* ==========================================================================
+   Sector pages
+   ========================================================================== */
+
+.c-projects {
+    display: grid;
+    gap: var(--grid-gutter);
+}
+
+@media (min-width: 1000px) {
+    .c-projects {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.c-projects_item {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.9rem;
+    padding: 1.1rem;
+    border: 1px solid #282828;
+    border-radius: 8px;
+    opacity: 0;
+    transform: translate3d(0, 2rem, 0);
+}
+
+html.is-first-loaded .c-projects_item {
+    transition: opacity var(--timing-slow) var(--ease-power3-out), transform var(--timing-slow) var(--ease-power3-out);
+    transition-delay: calc(var(--index, 0) * 0.1s);
+}
+
+html.is-first-loaded .c-projects.is-inview .c-projects_item {
+    opacity: 1;
+    transform: none;
+}
+
+.c-projects_index {
+    line-height: 0.8;
+    color: var(--color-accent);
+}
+
+.c-projects_title {
+    font-size: max(var(--font-size-h3), 1.3rem);
+}
+
+.c-projects_text {
+    opacity: 0.8;
+}
+
+.c-projects_apps {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.5rem;
+}
+
+.c-projects_apps > p {
+    opacity: 0.6;
+}
+
+.c-projects_item .c-button {
+    align-self: flex-start;
+}
+
+/* Tag chips can also be links */
+.c-chips a {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    font-size: var(--font-size-label-small);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    transition: background-color var(--timing-fast), color var(--timing-fast), border-color var(--timing-fast);
+}
+
+.c-chips a:hover {
+    color: var(--color-white);
+    background-color: var(--color-red);
+    border-color: var(--color-red);
+}
+
+/* A photo that fails to load leaves a clean brand-coloured frame */
+.c-media.-broken img {
+    visibility: hidden;
+}
+
+.c-media.-broken {
+    background-color: var(--color-red);
+}
+
+.c-media.-broken::after {
+    display: none;
+}
+
+.c-projects .c-projects_title {
+    font-size: max(var(--font-size-h3), 1.35rem);
+    line-height: 1.15;
+}

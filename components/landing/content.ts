@@ -9,12 +9,12 @@ export const navHrefs = ["/ai-solutions", "/cloud-solutions", "/custom-software"
 
 // Where each homepage "Secteurs" row links to, in the same order as `home.sectors.items`
 export const sectorUrls = [
-  "/case-studies",
-  "/case-studies",
-  "/case-studies",
-  "/custom-software",
-  "/custom-software",
-  "/cloud-solutions",
+  "/secteurs/finance",
+  "/secteurs/sante",
+  "/secteurs/e-commerce",
+  "/secteurs/industrie",
+  "/secteurs/commerce",
+  "/secteurs/services",
   "/apps",
   "/ai-solutions",
   "/consultation",
