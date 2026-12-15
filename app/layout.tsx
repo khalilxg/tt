@@ -4,10 +4,11 @@ import "./landing.css"
 import "./landing-pages.css"
 import { Inter } from "next/font/google"
 import localFont from "next/font/local"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 
 import { ThemeProvider } from "@/components/theme-provider"
 import { LangProvider } from "@/components/landing/i18n"
+import { pageMetadata, SITE_URL } from "@/components/landing/seo"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -25,14 +26,21 @@ const aibcSerif = localFont({
   display: "swap",
 })
 
+const home = pageMetadata("home")
+
 export const metadata: Metadata = {
+  ...home,
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "AIBC - Transformation Digitale & Solutions Innovantes",
     template: "%s | AIBC",
   },
-  description:
-    "AIBC vous accompagne dans votre transformation digitale : Cloud Privé, AI & Data, Solutions Web & Cloud, et Automatisation sécurisée.",
+  applicationName: "AIBC",
   generator: "v0.app",
+}
+
+export const viewport: Viewport = {
+  themeColor: "#ff3131",
 }
 
 export default function RootLayout({
@@ -43,8 +51,6 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${aibcDisplay.variable} ${aibcSerif.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/image.png" />
-        <link rel="apple-touch-icon" href="/image.png" />
         <link rel="alternate" hrefLang="fr" href="https://web.aibc.tn/?lang=fr" />
         <link rel="alternate" hrefLang="en" href="https://web.aibc.tn/?lang=en" />
         <link rel="alternate" hrefLang="de" href="https://web.aibc.tn/?lang=de" />

@@ -66,3 +66,10 @@ learning, websites, security). The catalogue lives in `components/landing/apps.t
 Coolify one-click template (`coolify` field = template name in `coollabsio/coolify/templates/compose`).
 The footer links and the contact form's app picker are built from the same list.
 `/consultation?pack=erp#formulaire` pre-selects a category's apps in the form; `?apps=Odoo,n8n` pre-selects single apps.
+
+### Icons and share previews
+
+- Browser/app icons: `app/favicon.ico`, `app/icon.png`, `app/apple-icon.png` (from the square logo), plus `app/manifest.ts`.
+- Each page has its own title, description and 1200×630 share image (`public/og/<page>.png`), wired through
+  `components/landing/seo.ts`. To regenerate after changing texts:
+  `node scripts/build-og-pages.mjs && python3 scripts/make-og-images.py` (needs `pip install pillow cairocffi fonttools brotli`).
