@@ -1416,3 +1416,219 @@ html.is-first-loaded .c-projects.is-inview .c-projects_item {
     font-size: max(var(--font-size-h3), 1.35rem);
     line-height: 1.15;
 }
+
+/* ==========================================================================
+   Phone layouts: each page keeps its own character below 700px too
+   ========================================================================== */
+
+@media (max-width: 699px) {
+    /* --- Hero "mirror": title up top under the header, buttons bottom-right --- */
+    .c-hero_main.-mirror {
+        grid-template-rows: auto 1fr auto;
+        padding-top: calc(var(--header-height) + var(--spacing-sm));
+    }
+
+    .c-hero_main.-mirror .c-hero_heading {
+        grid-row: 1 / 2;
+    }
+
+    .c-hero_main.-mirror .c-hero_title {
+        margin-block: 0 auto;
+    }
+
+    .c-hero_main.-mirror .c-hero_nav {
+        grid-row: 3 / 4;
+        justify-self: end;
+    }
+
+    .c-hero_main.-mirror .c-hero_links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .c-hero_main.-mirror .c-hero_description_container {
+        margin-top: var(--spacing-sm);
+        padding-left: 18%;
+    }
+
+    /* --- Hero "stack": extra-large title filling the screen, text and buttons below --- */
+    .c-hero_main.-stack {
+        grid-template-rows: 1fr auto;
+    }
+
+    .c-hero_main.-stack .c-hero_heading {
+        grid-row: 1 / 2;
+        justify-content: flex-end;
+    }
+
+    .c-hero_main.-stack .c-hero_title {
+        margin-block: auto 0;
+        font-size: min(20vw, 7.5rem);
+        line-height: 0.92;
+        letter-spacing: -0.04em;
+    }
+
+    .c-hero_main.-stack .c-hero_line {
+        display: block;
+    }
+
+    .c-hero_main.-stack .c-hero_nav {
+        grid-row: 2 / 3;
+    }
+
+    .c-hero_main.-stack .c-hero_description_container {
+        border-top: 1px solid currentColor;
+        padding-top: var(--spacing-xs);
+    }
+
+    /* --- Timeline: the heading becomes a slim bar pinned under the header --- */
+    .c-timeline {
+        gap: 0;
+    }
+
+    .c-timeline_aside {
+        position: sticky;
+        top: var(--header-height);
+        z-index: 3;
+        margin-inline: calc(-1 * var(--grid-margin));
+        padding: var(--spacing-xs) var(--grid-margin);
+        background-color: var(--color-background);
+        border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    }
+
+    .c-timeline_aside .c-heading.-h2 {
+        margin-top: 0.35rem;
+        font-size: 1.35rem;
+        line-height: 1.15;
+    }
+
+    .c-timeline_item {
+        padding-block: var(--spacing-sm);
+    }
+
+    .c-timeline_index {
+        font-size: 2.6rem;
+    }
+
+    /* --- Big numbered rows: number in its own column beside the text --- */
+    .c-rows_item {
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            "index title"
+            "index text";
+        column-gap: var(--spacing-sm);
+    }
+
+    .c-rows_index {
+        grid-area: index;
+        font-size: 3.2rem;
+    }
+
+    .c-rows_title {
+        grid-area: title;
+        align-self: end;
+    }
+
+    .c-rows_text {
+        grid-area: text;
+    }
+
+    /* --- Steps: a compact numbered list on phones --- */
+    .c-steps {
+        gap: 0;
+    }
+
+    .c-steps_item {
+        display: grid;
+        grid-template-columns: 2.5rem 1fr;
+        column-gap: var(--spacing-xs);
+        padding-block: var(--spacing-sm);
+    }
+
+    .c-steps_index {
+        grid-row: 1 / span 2;
+    }
+
+    .c-steps_index > span:last-child {
+        display: none;
+    }
+
+    /* --- Case cards: the photo bleeds to the screen edges --- */
+    .c-case .c-media {
+        margin-inline: calc(-1 * var(--grid-margin));
+        border-radius: 0;
+        aspect-ratio: 4 / 3;
+    }
+
+    /* --- Sector project cards: swipe sideways through them --- */
+    .c-projects {
+        grid-auto-flow: column;
+        grid-auto-columns: 84%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        margin-inline: calc(-1 * var(--grid-margin));
+        padding-inline: var(--grid-margin);
+        scroll-padding-inline: var(--grid-margin);
+        scrollbar-width: none;
+    }
+
+    .c-projects::-webkit-scrollbar {
+        display: none;
+    }
+
+    .c-projects_item {
+        scroll-snap-align: start;
+    }
+
+    /* --- App catalogue: two compact cards per row --- */
+    .c-catalog {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+    }
+
+    .c-catalog_link {
+        min-height: 12rem;
+        padding: 0.75rem;
+    }
+
+    .c-catalog_apps,
+    .c-catalog_short {
+        font-size: 0.8125rem;
+    }
+}
+
+/* --- Consultation: compact contact bar pinned while filling in the form (phones and tablets) --- */
+.c-contact_bar {
+    display: none;
+}
+
+@media (max-width: 999px) {
+    .c-contact_bar {
+        position: sticky;
+        top: var(--header-height);
+        z-index: 3;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--spacing-xs);
+        margin-inline: calc(-1 * var(--grid-margin));
+        padding: 0.65rem var(--grid-margin);
+        color: var(--color-white);
+        background-color: var(--color-red);
+    }
+
+    .c-contact_bar a {
+        white-space: nowrap;
+    }
+
+    .c-contact_aside .c-media {
+        display: none;
+    }
+}
+
+@media (max-width: 699px) {
+    .c-steps_title {
+        min-height: 0;
+    }
+}

@@ -25,6 +25,14 @@ export default function ConsultationPage() {
         <div className="c-header-theme-toggler" data-scroll data-scroll-repeat data-scroll-call="changeHeaderTheme" data-scroll-offset="100%,0" data-scroll-ignore-fold />
         <Rail text={p.rail} glyph="🔷" />
         <div className="o-container c-contact">
+          <div className="c-contact_bar c-text -body-regular">
+            <a className="u-hover-underline" href={`mailto:${general.email}`}>
+              {general.email}
+            </a>
+            <a className="u-hover-underline" href="#message">
+              {p.form.message.split("/")[0].trim()} ↓
+            </a>
+          </div>
           <aside className="c-contact_aside">
             <p className="c-text -body-regular">
               <span className="u-glyph" aria-hidden="true">🔹</span> {p.direct}
