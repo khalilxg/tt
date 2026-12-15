@@ -16,6 +16,7 @@ const de: Dict = {
     writeUs: "Schreiben Sie uns:",
     ctaConsult: "Beratung anfragen",
     ctaWrite: "E-Mail senden",
+    follow: "Folgen Sie uns",
     learnMore: "Mehr erfahren",
     thanks: "Sprechen wir über Ihre digitale Transformation.",
     footerWords: [

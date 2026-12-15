@@ -9,7 +9,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
-import { general, navHrefs } from "./content"
+import { general, LINKEDIN_URL, navHrefs } from "./content"
 import { useLocoApp } from "./use-loco-app"
 import { LangSwitch, useLang, useT } from "./i18n"
 import type { AppCategorySlug } from "./apps"
@@ -612,6 +612,9 @@ export function Header() {
             {general.email}
           </a>
           <LangSwitch className="-large" tabIndex={open ? 0 : -1} />
+          <a className="c-menu_social c-text -body-regular" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1}>
+            LinkedIn ↗
+          </a>
         </div>
       </div>
     </>
@@ -673,6 +676,12 @@ export function Footer({ thanks }: { thanks?: string }) {
             </a>
             <br />
             {t.common.locations}
+          </p>
+          <p className="c-text -body-regular c-footer_social" data-scroll data-scroll-position="end" data-scroll-repeat>
+            {t.common.follow} :{" "}
+            <a className="u-hover-underline" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
           </p>
         </div>
         <nav className="c-hero_nav" aria-label="Contact">

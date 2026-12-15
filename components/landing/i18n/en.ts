@@ -16,6 +16,7 @@ const en: Dict = {
     writeUs: "Write to us:",
     ctaConsult: "Book a consultation",
     ctaWrite: "Email us",
+    follow: "Follow us",
     learnMore: "Learn more",
     thanks: "Let's talk about your digital transformation.",
     footerWords: [

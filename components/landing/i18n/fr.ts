@@ -15,6 +15,7 @@ const fr = {
     writeUs: "Écrivez-nous :",
     ctaConsult: "Demander une consultation",
     ctaWrite: "Nous écrire",
+    follow: "Suivez-nous",
     learnMore: "En savoir plus",
     thanks: "Parlons de votre transformation digitale.",
     footerWords: [

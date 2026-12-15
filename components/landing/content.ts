@@ -20,3 +20,6 @@ export const sectorUrls = [
   "/consultation",
   "/blog",
 ]
+
+// Official AIBC LinkedIn page
+export const LINKEDIN_URL = "https://www.linkedin.com/company/aibcflow/"
