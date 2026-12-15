@@ -1,6 +1,6 @@
 "use client"
 
-import { Block, Button, Lines, Media, PageHero, Rail, Rows, Section, ShapesBand, Shell, Timeline, ToolHead } from "@/components/landing/kit"
+import { Block, Button, Lines, Media, MorchedShowcase, PageHero, Rail, Rows, Section, ShapesBand, Shell, Timeline, ToolHead } from "@/components/landing/kit"
 import { useT } from "@/components/landing/i18n"
 
 const images = [
@@ -44,6 +44,10 @@ export default function AISolutionsPage() {
           ))}
         </div>
       </section>
+
+      <Section theme="white" className="u-padding-bottom-2xl">
+        <MorchedShowcase compact />
+      </Section>
 
       <ShapesBand kind="inview" index="End-to-End" label={p.approach.right} description={p.approach.title} title={`${p.approach.heading[0]} ${p.approach.heading[1]}`} />
 

@@ -15,6 +15,7 @@ const fr = {
     writeUs: "Écrivez-nous :",
     ctaConsult: "Demander une consultation",
     ctaWrite: "Nous écrire",
+    follow: "Suivez-nous",
     learnMore: "En savoir plus",
     thanks: "Parlons de votre transformation digitale.",
     footerWords: [
@@ -755,6 +756,26 @@ const fr = {
         ],
       },
     },
+  },
+  products: {
+    label: "Nos produits",
+    heading: ["Nos", "produits"],
+    left: "Fait par AIBC",
+    right: "IA juridique",
+    name: "Morched",
+    tagline: "L'assistant juridique intelligent pour le droit tunisien",
+    taglineAr: "المعرفة القانونية التونسية، في متناولكم خلال ثوانٍ.",
+    description:
+      "Morched est un outil pédagogique propulsé par l'IA pour étudier et rechercher le droit tunisien : des réponses claires, appuyées sur des textes juridiques tunisiens et sur des sources citées.",
+    features: [
+      { title: "Plus de 5\u00a0000 textes juridiques", text: "Une base de textes juridiques tunisiens interrogée en quelques secondes." },
+      { title: "Sources citées", text: "Chaque explication renvoie aux textes sur lesquels elle s'appuie." },
+      { title: "Instance privée pour entreprises", text: "Une version dédiée, déployée chez vous et à vos couleurs (marque blanche)." },
+    ],
+    disclaimer: "Outil éducatif : Morched ne remplace pas un avocat.",
+    cta: "Découvrir Morched",
+    facebook: "Morched sur Facebook",
+    aiNote: "Notre produit d'IA en production : un assistant juridique pour le droit tunisien, conçu et exploité par AIBC.",
   },
 }
 

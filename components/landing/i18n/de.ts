@@ -16,6 +16,7 @@ const de: Dict = {
     writeUs: "Schreiben Sie uns:",
     ctaConsult: "Beratung anfragen",
     ctaWrite: "E-Mail senden",
+    follow: "Folgen Sie uns",
     learnMore: "Mehr erfahren",
     thanks: "Sprechen wir über Ihre digitale Transformation.",
     footerWords: [
@@ -705,6 +706,26 @@ const de: Dict = {
         ],
       },
     },
+  },
+  products: {
+    label: "Unsere Produkte",
+    heading: ["Unsere", "Produkte"],
+    left: "Von AIBC",
+    right: "Juristische KI",
+    name: "Morched",
+    tagline: "Der intelligente Rechtsassistent für tunesisches Recht",
+    taglineAr: "المعرفة القانونية التونسية، في متناولكم خلال ثوانٍ.",
+    description:
+      "Morched ist ein KI-gestütztes Lernwerkzeug zum Studieren und Recherchieren des tunesischen Rechts: klare Antworten auf Grundlage tunesischer Rechtstexte, mit zitierten Quellen.",
+    features: [
+      { title: "Mehr als 5.000 Rechtstexte", text: "Eine Sammlung tunesischer Rechtstexte, in Sekunden durchsucht." },
+      { title: "Zitierte Quellen", text: "Jede Erklärung verweist auf die Texte, auf die sie sich stützt." },
+      { title: "Private Instanz für Unternehmen", text: "Eine eigene Version, bei Ihnen bereitgestellt und in Ihrem Branding (White Label)." },
+    ],
+    disclaimer: "Lernwerkzeug: Morched ersetzt keinen Anwalt.",
+    cta: "Morched entdecken",
+    facebook: "Morched auf Facebook",
+    aiNote: "Unser KI-Produkt im Einsatz: ein Rechtsassistent für tunesisches Recht, entwickelt und betrieben von AIBC.",
   },
 }
 

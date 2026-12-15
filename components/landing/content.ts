@@ -20,3 +20,10 @@ export const sectorUrls = [
   "/consultation",
   "/blog",
 ]
+
+// Official profiles and AIBC products
+export const links = {
+  linkedin: "https://www.linkedin.com/company/aibcflow/",
+  morched: "https://legale.morched.tn",
+  morchedFacebook: "https://www.facebook.com/legale.morched.tn/",
+}

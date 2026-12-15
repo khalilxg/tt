@@ -9,7 +9,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
-import { general, navHrefs } from "./content"
+import { general, links, navHrefs } from "./content"
 import { useLocoApp } from "./use-loco-app"
 import { LangSwitch, useLang, useT } from "./i18n"
 import type { AppCategorySlug } from "./apps"
@@ -79,8 +79,9 @@ export function Button({
     )
   }
   const external = href.startsWith("mailto:") || href.startsWith("http")
+  const newTab = href.startsWith("http")
   return external ? (
-    <a className={cls} href={href}>
+    <a className={cls} href={href} {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
       <ButtonInner label={label} icon={icon} />
     </a>
   ) : (
@@ -612,6 +613,14 @@ export function Header() {
             {general.email}
           </a>
           <LangSwitch className="-large" tabIndex={open ? 0 : -1} />
+          <div className="c-menu_social c-text -body-regular">
+            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1}>
+              LinkedIn ↗
+            </a>
+            <a href={links.morched} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1}>
+              Morched ↗
+            </a>
+          </div>
         </div>
       </div>
     </>
@@ -673,6 +682,18 @@ export function Footer({ thanks }: { thanks?: string }) {
             </a>
             <br />
             {t.common.locations}
+          </p>
+          <p className="c-text -body-regular c-footer_social" data-scroll data-scroll-position="end" data-scroll-repeat>
+            <span className="c-footer_social_label">{t.common.follow}</span>
+            <a className="u-hover-underline" href={links.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+            <a className="u-hover-underline" href={links.morched} target="_blank" rel="noopener noreferrer">
+              legale.morched.tn ↗
+            </a>
+            <a className="u-hover-underline" href={links.morchedFacebook} target="_blank" rel="noopener noreferrer">
+              {t.products.facebook} ↗
+            </a>
           </p>
         </div>
         <nav className="c-hero_nav" aria-label="Contact">
@@ -830,5 +851,54 @@ export function Timeline({ label, title, items }: { label: string; title: string
         ))}
       </ol>
     </div>
+  )
+}
+
+/** AIBC's own product, Morched (legale.morched.tn). `compact` = one block for inner pages. */
+export function MorchedShowcase({ compact = false }: { compact?: boolean }) {
+  const t = useT()
+  const p = t.products
+  const actions = (
+    <ul className="c-hero_links c-morched_actions">
+      <li className="c-hero_links_item">
+        <Button label={p.cta} href={links.morched} icon="arrow-external" />
+      </li>
+      <li className="c-hero_links_item">
+        <Button label={p.facebook} href={links.morchedFacebook} icon="arrow-external" stroke />
+      </li>
+    </ul>
+  )
+  if (compact) {
+    return (
+      <Block label={p.label} title={`${p.name} · ${p.tagline}`} paragraphs={[p.aiNote]}>
+        {actions}
+      </Block>
+    )
+  }
+  return (
+    <section className="u-relative u-padding-bottom-2xl c-morched" data-theme="red" id="produits">
+      <ThemeToggler />
+      <div className="o-container">
+        <SectionHeading title={[p.heading[0], p.heading[1]]} left={p.left} right={p.right} />
+        <div className="c-morched_grid">
+          <div className="c-morched_main">
+            <p className="c-text -body-regular">
+              <Glyph /> legale.morched.tn
+            </p>
+            <h3 className="c-morched_name c-heading -h1">{p.name}</h3>
+            <p className="c-heading -h3 c-morched_tagline">{p.tagline}</p>
+            <p className="c-morched_ar" lang="ar" dir="rtl">
+              {p.taglineAr}
+            </p>
+          </div>
+          <div className="c-morched_side">
+            <p className="c-text -body-medium">{p.description}</p>
+            <Rows items={p.features} />
+            <p className="c-text -body-regular c-morched_disclaimer">{p.disclaimer}</p>
+            {actions}
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }

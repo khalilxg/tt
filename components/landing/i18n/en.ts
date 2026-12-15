@@ -16,6 +16,7 @@ const en: Dict = {
     writeUs: "Write to us:",
     ctaConsult: "Book a consultation",
     ctaWrite: "Email us",
+    follow: "Follow us",
     learnMore: "Learn more",
     thanks: "Let's talk about your digital transformation.",
     footerWords: [
@@ -704,6 +705,26 @@ const en: Dict = {
         ],
       },
     },
+  },
+  products: {
+    label: "Our products",
+    heading: ["Our", "products"],
+    left: "Made by AIBC",
+    right: "Legal AI",
+    name: "Morched",
+    tagline: "The intelligent legal assistant for Tunisian law",
+    taglineAr: "المعرفة القانونية التونسية، في متناولكم خلال ثوانٍ.",
+    description:
+      "Morched is an AI-powered educational tool for studying and researching Tunisian law: clear answers grounded in Tunisian legal texts, with cited sources.",
+    features: [
+      { title: "More than 5,000 legal texts", text: "A library of Tunisian legal texts, searched in seconds." },
+      { title: "Cited sources", text: "Every explanation points to the texts it relies on." },
+      { title: "Private instance for companies", text: "A dedicated version, deployed on your side and in your brand (white label)." },
+    ],
+    disclaimer: "Educational tool: Morched is not a substitute for a lawyer.",
+    cta: "Discover Morched",
+    facebook: "Morched on Facebook",
+    aiNote: "Our AI product in production: a legal assistant for Tunisian law, built and operated by AIBC.",
   },
 }
 

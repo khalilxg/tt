@@ -9,6 +9,7 @@ import type { Metadata, Viewport } from "next"
 import { ThemeProvider } from "@/components/theme-provider"
 import { LangProvider } from "@/components/landing/i18n"
 import { pageMetadata, SITE_URL } from "@/components/landing/seo"
+import { links } from "@/components/landing/content"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -51,6 +52,27 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${aibcDisplay.variable} ${aibcSerif.variable}`} suppressHydrationWarning>
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "AIBC",
+              url: SITE_URL,
+              logo: `${SITE_URL}/icon.png`,
+              email: "contact@aibc.tn",
+              sameAs: [links.linkedin, links.morchedFacebook],
+              owns: {
+                "@type": "SoftwareApplication",
+                name: "Morched",
+                url: links.morched,
+                applicationCategory: "EducationalApplication",
+                description: "Assistant juridique intelligent pour le droit tunisien.",
+              },
+            }),
+          }}
+        />
         <link rel="alternate" hrefLang="fr" href="https://web.aibc.tn/?lang=fr" />
         <link rel="alternate" hrefLang="en" href="https://web.aibc.tn/?lang=en" />
         <link rel="alternate" hrefLang="de" href="https://web.aibc.tn/?lang=de" />

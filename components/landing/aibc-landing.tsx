@@ -10,7 +10,7 @@
 import type { CSSProperties, ReactNode } from "react"
 import { sectorUrls } from "./content"
 import { useT } from "./i18n"
-import { Button, FadeText, HeroTitle, Icon, List, Mark, SectionHeading, Shell, ThemeToggler } from "./kit"
+import { Button, FadeText, HeroTitle, Icon, List, Mark, MorchedShowcase, SectionHeading, Shell, ThemeToggler } from "./kit"
 
 function HeroLinks() {
   const t = useT()
@@ -308,6 +308,9 @@ export default function AibcLanding() {
               </div>
             </div>
           </section>
+
+          {/* ---------------- Nos produits: Morched (red) ---------------- */}
+          <MorchedShowcase />
 
           {/* ---------------- Secteurs (white) ---------------- */}
           <section className="u-relative u-padding-bottom-2xl" data-theme="white" id="secteurs">
