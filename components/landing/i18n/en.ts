@@ -463,7 +463,7 @@ const en: Dict = {
       steps: [
         { title: "You choose", text: "Select the applications your business needs from the catalogue or in the contact form." },
         { title: "We scope", text: "A conversation to size the server and define users, access, your domain and any data to migrate." },
-        { title: "We deploy", text: "Dedicated server, one-click app installs through Coolify, DNS, SSL certificates, firewall and backups configured." },
+        { title: "We deploy", text: "Dedicated server, one-click app installs, DNS, SSL certificates, firewall and backups configured." },
         { title: "We operate", text: "Our engineers and AI agents monitor, update, back up and support you day to day." },
       ],
     },
@@ -486,7 +486,7 @@ const en: Dict = {
     catalog: {
       label: "Catalogue",
       title: "Proven open-source applications, ready to deploy",
-      text: "Every application in the catalogue is available as a one-click deployment on our Coolify platform. Your data stays on your server, with no vendor lock-in.",
+      text: "Every application in the catalogue is available as a one-click deployment on our platform. Your data stays on your server, with no vendor lock-in.",
       appsCount: "applications",
       open: "See category",
     },

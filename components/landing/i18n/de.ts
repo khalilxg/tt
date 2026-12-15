@@ -464,7 +464,7 @@ const de: Dict = {
       steps: [
         { title: "Sie wählen", text: "Wählen Sie die Anwendungen, die Ihr Unternehmen braucht, im Katalog oder im Kontaktformular." },
         { title: "Wir klären", text: "Ein Gespräch, um den Server zu dimensionieren und Nutzer, Zugänge, Domain und zu übernehmende Daten festzulegen." },
-        { title: "Wir stellen bereit", text: "Dedizierter Server, Apps per Klick über Coolify installiert, DNS, SSL-Zertifikate, Firewall und Backups eingerichtet." },
+        { title: "Wir stellen bereit", text: "Dedizierter Server, Apps per Klick installiert, DNS, SSL-Zertifikate, Firewall und Backups eingerichtet." },
         { title: "Wir betreiben", text: "Unsere Ingenieure und KI-Agenten überwachen, aktualisieren, sichern und unterstützen Sie im Alltag." },
       ],
     },
@@ -487,7 +487,7 @@ const de: Dict = {
     catalog: {
       label: "Katalog",
       title: "Bewährte Open-Source-Anwendungen, sofort einsatzbereit",
-      text: "Jede Anwendung im Katalog lässt sich auf unserer Coolify-Plattform mit einem Klick bereitstellen. Ihre Daten bleiben auf Ihrem Server, ohne Herstellerbindung.",
+      text: "Jede Anwendung im Katalog lässt sich auf unserer Plattform mit einem Klick bereitstellen. Ihre Daten bleiben auf Ihrem Server, ohne Herstellerbindung.",
       appsCount: "Anwendungen",
       open: "Kategorie ansehen",
     },

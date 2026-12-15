@@ -60,10 +60,10 @@ Links can force a language with `?lang=en`, `?lang=de` or `?lang=fr`.
 ### Apps on demand (`/apps`)
 
 `/apps` presents the on-demand app offer: clients pick apps, AIBC delivers a dedicated server with the apps installed
-(one-click Coolify templates), domain/DNS, SSL, firewall, backups and 24/7 operation by engineers and AI agents.
+(one-click templates), domain/DNS, SSL, firewall, backups and 24/7 operation by engineers and AI agents.
 Each category has its own page at `/apps/<category>` (erp, ecommerce, crm, ai, automation, collaboration, analytics,
 learning, websites, security). The catalogue lives in `components/landing/apps.ts`; every app listed there has a
-Coolify one-click template (`coolify` field = template name in `coollabsio/coolify/templates/compose`).
+one-click deployment template (`template` field = template name on the deployment platform).
 The footer links and the contact form's app picker are built from the same list.
 `/consultation?pack=erp#formulaire` pre-selects a category's apps in the form; `?apps=Odoo,n8n` pre-selects single apps.
 
