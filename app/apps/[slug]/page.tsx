@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import AppCategoryPage from "@/components/pages/app-category"
 import { appCategories, categoryBySlug, type AppCategorySlug } from "@/components/landing/apps"
-import fr from "@/components/landing/i18n/fr"
+import { pageMetadata } from "@/components/landing/seo"
 
 export function generateStaticParams() {
   return appCategories.map((c) => ({ slug: c.slug }))
@@ -14,12 +14,7 @@ type Props = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const cat = fr.apps.cats[slug as AppCategorySlug]
-  if (!cat) return {}
-  return {
-    title: `${cat.title} · Apps`,
-    description: `${cat.description} ${categoryBySlug[slug as AppCategorySlug].apps.map((a) => a.name).join(", ")}.`,
-  }
+  return pageMetadata(`apps-${slug}`)
 }
 
 export default async function Page({ params }: Props) {

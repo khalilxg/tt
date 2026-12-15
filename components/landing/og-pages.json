@@ -1,0 +1,286 @@
+[
+  {
+    "key": "home",
+    "path": "/",
+    "theme": "red",
+    "lines": [
+      "AIBC®",
+      "Digital"
+    ],
+    "title": "AIBC - Transformation Digitale & Solutions Innovantes",
+    "eyebrow": "Transformation digitale",
+    "description": "AIBC accompagne votre transformation digitale : Cloud privé, IA & Data, solutions web et automatisation. Sécurisé, sur mesure, et compréhensible par vos équipes."
+  },
+  {
+    "key": "ai-solutions",
+    "path": "/ai-solutions",
+    "theme": "red",
+    "lines": [
+      "IA &",
+      "Data"
+    ],
+    "title": "IA & Data",
+    "eyebrow": "L'Intelligence Artificielle au Service de votre Performance",
+    "description": "AIBC déploie des solutions d'IA de bout en bout, de la stratégie à l'implémentation, pour automatiser vos processus et sécuriser vos actifs."
+  },
+  {
+    "key": "cloud-solutions",
+    "path": "/cloud-solutions",
+    "theme": "black",
+    "lines": [
+      "Cloud",
+      "Privé"
+    ],
+    "title": "Cloud Privé & Infrastructure Sécurisée",
+    "eyebrow": "Sécurité & Performance",
+    "description": "Reprenez le contrôle de vos données avec notre infrastructure locale privée ou sécurisez votre environnement cloud existant grâce à notre expertise."
+  },
+  {
+    "key": "custom-software",
+    "path": "/custom-software",
+    "theme": "white",
+    "lines": [
+      "Web &",
+      "Cloud"
+    ],
+    "title": "Solutions Web & Cloud Sur Mesure",
+    "eyebrow": "Sur mesure",
+    "description": "Conception et déploiement de plateformes performantes, accessibles et évolutives pour propulser votre business vers de nouveaux sommets."
+  },
+  {
+    "key": "case-studies",
+    "path": "/case-studies",
+    "theme": "red",
+    "lines": [
+      "Études",
+      "de cas"
+    ],
+    "title": "Études de cas",
+    "eyebrow": "Scénarios de transformation",
+    "description": "Ces scénarios illustratifs présentent des enjeux fréquents en transformation numérique. Ils ne constituent pas des références client ni des résultats mesurés : chaque mission…"
+  },
+  {
+    "key": "blog",
+    "path": "/blog",
+    "theme": "black",
+    "lines": [
+      "Blog &",
+      "Insights"
+    ],
+    "title": "Blog & Insights",
+    "eyebrow": "Articles",
+    "description": "Expertise, tendances et retours d'expérience sur la transformation digitale sécurisée."
+  },
+  {
+    "key": "consultation",
+    "path": "/consultation",
+    "theme": "white",
+    "lines": [
+      "Prendre",
+      "contact"
+    ],
+    "title": "Consultation Digitale",
+    "eyebrow": "Planifiez votre Consultation Digitale",
+    "description": "Discutons de vos projets d'IA, de Cloud ou d'Automatisation. Notre équipe est à votre écoute pour comprendre vos contraintes, préciser les options possibles et identifier une…"
+  },
+  {
+    "key": "apps",
+    "path": "/apps",
+    "theme": "black",
+    "lines": [
+      "Apps",
+      "à la demande"
+    ],
+    "title": "Apps à la demande",
+    "eyebrow": "Vos applications, sur votre propre serveur",
+    "description": "ERP, e-commerce, CRM, IA, automatisation… Choisissez vos applications : nous livrons un serveur dédié complet, avec les apps installées, le domaine, la sécurité, les…"
+  },
+  {
+    "key": "apps-erp",
+    "path": "/apps/erp",
+    "theme": "red",
+    "lines": [
+      "ERP &",
+      "gestion"
+    ],
+    "title": "ERP & gestion · Apps",
+    "eyebrow": "Apps à la demande · Comptabilité, ventes, stocks, RH, facturation.",
+    "description": "Pilotez toute votre activité depuis un seul système : ventes, achats, stocks, comptabilité, RH et facturation, hébergés sur votre serveur."
+  },
+  {
+    "key": "apps-ecommerce",
+    "path": "/apps/ecommerce",
+    "theme": "black",
+    "lines": [
+      "E-",
+      "commerce"
+    ],
+    "title": "E-commerce · Apps",
+    "eyebrow": "Apps à la demande · Boutique en ligne, billetterie, réservations, paiements.",
+    "description": "Lancez votre boutique, vendez des billets ou des rendez-vous et encaissez en ligne, sur une infrastructure qui vous appartient."
+  },
+  {
+    "key": "apps-crm",
+    "path": "/apps/crm",
+    "theme": "white",
+    "lines": [
+      "CRM &",
+      "clients"
+    ],
+    "title": "CRM & relation client · Apps",
+    "eyebrow": "Apps à la demande · Prospects, support client, e-mailing.",
+    "description": "Suivez vos prospects, répondez à vos clients sur tous les canaux et envoyez vos campagnes, sans payer par utilisateur à un éditeur."
+  },
+  {
+    "key": "apps-ai",
+    "path": "/apps/ai",
+    "theme": "red",
+    "lines": [
+      "IA &",
+      "agents"
+    ],
+    "title": "IA & agents · Apps",
+    "eyebrow": "Apps à la demande · Assistants, agents, modèles privés.",
+    "description": "Créez vos assistants et agents IA, branchés sur vos documents, avec des modèles hébergés en privé quand la confidentialité l'exige."
+  },
+  {
+    "key": "apps-automation",
+    "path": "/apps/automation",
+    "theme": "black",
+    "lines": [
+      "Automa-",
+      "tisation"
+    ],
+    "title": "Automatisation · Apps",
+    "eyebrow": "Apps à la demande · Workflows, documents, signatures.",
+    "description": "Connectez vos outils et automatisez les tâches répétitives : workflows, traitement de documents et signatures électroniques."
+  },
+  {
+    "key": "apps-collaboration",
+    "path": "/apps/collaboration",
+    "theme": "white",
+    "lines": [
+      "Collabo-",
+      "ration"
+    ],
+    "title": "Collaboration · Apps",
+    "eyebrow": "Apps à la demande · Fichiers, messagerie, visio, projets.",
+    "description": "Fichiers, messagerie d'équipe, visioconférence, gestion de projets et documentation, dans un espace de travail privé."
+  },
+  {
+    "key": "apps-analytics",
+    "path": "/apps/analytics",
+    "theme": "red",
+    "lines": [
+      "Data &",
+      "BI"
+    ],
+    "title": "Data & BI · Apps",
+    "eyebrow": "Apps à la demande · Tableaux de bord, statistiques, bases de données.",
+    "description": "Transformez vos données en tableaux de bord, mesurez l'audience de vos sites et donnez à vos équipes des bases de données simples à utiliser."
+  },
+  {
+    "key": "apps-learning",
+    "path": "/apps/learning",
+    "theme": "black",
+    "lines": [
+      "Forma-",
+      "tion"
+    ],
+    "title": "Formation & savoir · Apps",
+    "eyebrow": "Apps à la demande · E-learning, wiki, enquêtes.",
+    "description": "Formez vos équipes et vos clients, centralisez votre savoir interne et collectez des retours, sur votre propre plateforme."
+  },
+  {
+    "key": "apps-websites",
+    "path": "/apps/websites",
+    "theme": "white",
+    "lines": [
+      "Sites &",
+      "contenu"
+    ],
+    "title": "Sites & contenu · Apps",
+    "eyebrow": "Apps à la demande · Sites, blogs, CMS, formulaires.",
+    "description": "Sites vitrines, blogs, contenus pour vos applications et formulaires, gérés depuis des outils éprouvés et hébergés chez vous."
+  },
+  {
+    "key": "apps-security",
+    "path": "/apps/security",
+    "theme": "red",
+    "lines": [
+      "Sécu-",
+      "rité"
+    ],
+    "title": "Sécurité & accès · Apps",
+    "eyebrow": "Apps à la demande · Mots de passe, SSO, supervision, sauvegardes.",
+    "description": "Gérez les mots de passe et les accès de vos équipes, centralisez l'authentification et surveillez vos services en continu."
+  },
+  {
+    "key": "secteurs-finance",
+    "path": "/secteurs/finance",
+    "theme": "black",
+    "lines": [
+      "Services",
+      "financiers"
+    ],
+    "title": "Services financiers",
+    "eyebrow": "Confidentialité, traçabilité et contrôle",
+    "description": "Banques, assurances, microfinance et cabinets : des outils sur mesure, hébergés sur une infrastructure que vous contrôlez, pour servir vos clients sans exposer leurs données."
+  },
+  {
+    "key": "secteurs-sante",
+    "path": "/secteurs/sante",
+    "theme": "white",
+    "lines": [
+      "Santé"
+    ],
+    "title": "Santé",
+    "eyebrow": "Des outils administratifs fiables pour les équipes de soin",
+    "description": "Cliniques, cabinets, laboratoires et centres de santé : simplifiez l'administratif et la coordination, avec des données protégées et hébergées chez vous."
+  },
+  {
+    "key": "secteurs-e-commerce",
+    "path": "/secteurs/e-commerce",
+    "theme": "red",
+    "lines": [
+      "E-",
+      "commerce"
+    ],
+    "title": "E-commerce",
+    "eyebrow": "Vendre en ligne sur une plateforme qui vous appartient",
+    "description": "Boutique, support client et back-office : lancez et faites grandir votre activité en ligne sans commission de plateforme ni dépendance à un éditeur."
+  },
+  {
+    "key": "secteurs-industrie",
+    "path": "/secteurs/industrie",
+    "theme": "black",
+    "lines": [
+      "Industrie"
+    ],
+    "title": "Industrie",
+    "eyebrow": "Production, stocks et supervision sous contrôle",
+    "description": "Usines, ateliers et agro-industrie : reliez production, stocks et maintenance, et donnez aux équipes une vision claire de l'activité."
+  },
+  {
+    "key": "secteurs-commerce",
+    "path": "/secteurs/commerce",
+    "theme": "white",
+    "lines": [
+      "Commerce"
+    ],
+    "title": "Commerce",
+    "eyebrow": "Des outils de gestion simples pour vos points de vente",
+    "description": "Boutiques, réseaux de magasins et distribution : gérez ventes, factures et fidélité avec des outils clairs, hébergés sur votre serveur."
+  },
+  {
+    "key": "secteurs-services",
+    "path": "/secteurs/services",
+    "theme": "red",
+    "lines": [
+      "Services"
+    ],
+    "title": "Services",
+    "eyebrow": "Projets, équipes et clients dans un même espace",
+    "description": "Cabinets, agences, bureaux d'études et sociétés de services : pilotez projets, temps et relation client dans un espace de travail privé."
+  }
+]

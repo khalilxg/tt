@@ -1,11 +1,8 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/components/landing/seo"
 import AppsPage from "@/components/pages/apps"
 
-export const metadata: Metadata = {
-  title: "Apps à la demande",
-  description:
-    "ERP, e-commerce, CRM, IA, automatisation : choisissez vos applications, AIBC livre un serveur dédié complet, sécurisé et opéré.",
-}
+export const metadata: Metadata = pageMetadata("apps")
 
 export default function Page() {
   return <AppsPage />
