@@ -1698,3 +1698,12 @@ html.is-first-loaded .c-projects.is-inview .c-projects_item {
         transform: none !important;
     }
 }
+
+/* LinkedIn link: footer and phone menu */
+.c-footer_social {
+    margin-top: var(--spacing-xs);
+}
+
+.c-menu_social {
+    flex-basis: 100%;
+}
