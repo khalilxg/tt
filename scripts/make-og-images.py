@@ -3,7 +3,7 @@
 Run from the repo root:  node scripts/build-og-pages.mjs && python3 scripts/make-og-images.py
 Needs: pip install pillow cairocffi fonttools brotli
 Fonts are the site's own (app/fonts/*.woff2), converted to static TTF on the fly.
-Output: public/og/<key>.png
+Output: public/og/<key>.png (French), public/og/<lang>/<key>.png (English, German)
 """
 import hashlib, io, json, math, os, tempfile
 import cairocffi as cairo
@@ -106,8 +106,9 @@ def render(page):
     top = 528 - lh * len(lines)
     mh = int(size * 0.62); mw = int(mh * 0.45)
     my = top - mh - 18
-    d.rectangle((M, my, M + mw, my + mh), fill=t["box"])
-    d.rectangle((M + mw * 0.34, my + mh * 0.18, M + mw * 0.66, my + mh * 0.82), fill=BLUE)
+    if my > 140:  # only when there is room under the logo row
+        d.rectangle((M, my, M + mw, my + mh), fill=t["box"])
+        d.rectangle((M + mw * 0.34, my + mh * 0.18, M + mw * 0.66, my + mh * 0.82), fill=BLUE)
     for i, line in enumerate(lines):
         d.text((M - 4, top + i * lh), line, font=f_title, fill=fg)
 
@@ -121,12 +122,16 @@ def render(page):
     # bottom bar
     d.line((M, 560, W - M, 560), fill=fg + (110,), width=1)
     f_tag = font(400, 20)
-    d.text((M, 576), TAGS, font=f_tag, fill=fg)
+    d.text((M, 576), page.get("tags", TAGS), font=f_tag, fill=fg)
     lang = "FR · EN · DE"
     d.text((W - M - d.textlength(lang, font=f_tag), 576), lang, font=f_tag, fill=fg)
     return img.convert("RGB")
 
-os.makedirs("public/og", exist_ok=True)
+def out_path(page):
+    folder = "public/og" if page.get("lang", "fr") == "fr" else f"public/og/{page['lang']}"
+    os.makedirs(folder, exist_ok=True)
+    return f"{folder}/{page['key']}.png"
+
 for page in json.load(open("components/landing/og-pages.json")):
-    render(page).save(f"public/og/{page['key']}.png", optimize=False)
+    render(page).save(out_path(page), optimize=False)
 print("done")

@@ -10,7 +10,7 @@
 import type { CSSProperties, ReactNode } from "react"
 import { sectorUrls } from "./content"
 import { useT } from "./i18n"
-import { Button, FadeText, HeroTitle, Icon, List, Mark, SectionHeading, Shell, ThemeToggler } from "./kit"
+import { Button, FadeText, HeroTitle, Icon, Link, List, Mark, SectionHeading, Shell, ThemeToggler } from "./kit"
 
 function HeroLinks() {
   const t = useT()
@@ -58,13 +58,13 @@ function LinkCell({ area, href, label, icon }: { area: string; href: string; lab
   return (
     <div className={`c-features-grid_cell ${area} -link`} data-scroll data-scroll-offset="10%">
       <div className="c-features-grid_cell_ratio">
-        <a href={href} className="c-features-grid_link">
+        <Link href={href} className="c-features-grid_link">
           <span className="u-screen-reader-text">{label}</span>
           <span className="c-features-grid_icon-container">
             <Icon icon="arrow-external" className="c-features-grid_icon" />
             <Icon icon="arrow-external" className="c-features-grid_icon" />
           </span>
-        </a>
+        </Link>
         <div className="c-features-grid_cell_inner -logo">
           <span className="c-features-grid_title c-text -body-regular" aria-hidden="true">
             <span className="c-features-grid_title_label">{label}</span>

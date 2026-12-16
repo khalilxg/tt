@@ -1,13 +1,12 @@
 // Structured data (schema.org JSON-LD) read by Google for rich results:
 // site name + logo, breadcrumbs, organization details and services.
-import pages from "./og-pages.json"
 import { LINKEDIN_URL, general } from "./content"
-import { SITE_URL } from "./seo"
+import { SITE_URL, getPage, ogImage } from "./seo"
+import type { Lang } from "./i18n/paths"
 
 const ORG_ID = `${SITE_URL}/#organization`
 const SITE_ID = `${SITE_URL}/#website`
-type Page = (typeof pages)[number]
-const byKey = Object.fromEntries(pages.map((p) => [p.key, p])) as Record<string, Page>
+const LANG_TAG: Record<Lang, string> = { fr: "fr-FR", en: "en", de: "de-DE" }
 const abs = (path: string) => (path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`)
 
 /** Company + website: on every page. */
@@ -23,7 +22,7 @@ export const siteGraph = {
       url: `${SITE_URL}/`,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/icons/aibc-512.png`, width: 512, height: 512 },
       image: `${SITE_URL}/og/home.png`,
-      description: byKey.home.description,
+      description: getPage("home")!.description,
       email: general.email,
       address: { "@type": "PostalAddress", addressLocality: "Tunis", addressCountry: "TN" },
       areaServed: ["TN", "Worldwide"],
@@ -42,7 +41,7 @@ export const siteGraph = {
       name: "AIBC",
       alternateName: "AIBC Digital",
       url: `${SITE_URL}/`,
-      inLanguage: "fr-FR",
+      inLanguage: ["fr-FR", "en", "de-DE"],
       publisher: { "@id": ORG_ID },
     },
   ],
@@ -50,43 +49,62 @@ export const siteGraph = {
 
 const SERVICE_PAGES = new Set(["ai-solutions", "cloud-solutions", "custom-software", "apps", "consultation"])
 
-/** Per page: breadcrumb trail, plus a Service description on service pages. */
-export function pageGraph(key: string) {
-  const p = byKey[key]
+/** Per page: breadcrumb trail, plus Service (service pages) or Article (blog posts). */
+export function pageGraph(key: string, lang: Lang = "fr") {
+  const p = getPage(key, lang)
   if (!p || key === "home") return null
-  const crumbs: { name: string; url: string }[] = [{ name: "AIBC", url: abs("/") }]
-  if (key.startsWith("apps-")) crumbs.push({ name: byKey.apps.title, url: abs("/apps") })
-  crumbs.push({ name: p.title.replace(" · Apps", ""), url: abs(p.path) })
+  const home = getPage("home", lang)!
+  const crumbs: { name: string; url: string }[] = [{ name: "AIBC", url: abs(home.path) }]
+  if (key.startsWith("apps-")) crumbs.push({ name: getPage("apps", lang)!.name, url: abs(getPage("apps", lang)!.path) })
+  if (key.startsWith("blog-")) crumbs.push({ name: getPage("blog", lang)!.name, url: abs(getPage("blog", lang)!.path) })
+  crumbs.push({ name: p.name, url: abs(p.path) })
 
+  const url = abs(p.path)
   const graph: Record<string, unknown>[] = [
     {
       "@type": "WebPage",
-      "@id": `${abs(p.path)}#webpage`,
-      url: abs(p.path),
+      "@id": `${url}#webpage`,
+      url,
       name: p.title,
       description: p.description,
-      inLanguage: "fr-FR",
+      inLanguage: LANG_TAG[lang],
       isPartOf: { "@id": SITE_ID },
       about: { "@id": ORG_ID },
-      primaryImageOfPage: { "@type": "ImageObject", url: `${SITE_URL}/og/${p.key}.png`, width: 1200, height: 630 },
-      breadcrumb: { "@id": `${abs(p.path)}#breadcrumb` },
+      primaryImageOfPage: { "@type": "ImageObject", url: `${SITE_URL}${ogImage(p)}`, width: 1200, height: 630 },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
     },
     {
       "@type": "BreadcrumbList",
-      "@id": `${abs(p.path)}#breadcrumb`,
+      "@id": `${url}#breadcrumb`,
       itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })),
     },
   ]
   if (SERVICE_PAGES.has(key) || key.startsWith("apps-")) {
     graph.push({
       "@type": "Service",
-      name: p.title.replace(" · Apps", ""),
+      name: p.name,
       serviceType: p.eyebrow,
       description: p.description,
-      url: abs(p.path),
+      url,
       provider: { "@id": ORG_ID },
       areaServed: ["TN", "Worldwide"],
       availableLanguage: ["fr", "en", "de"],
+    })
+  }
+  if (p.article) {
+    const img = p.article.image.startsWith("http") ? p.article.image : `${SITE_URL}${p.article.image}`
+    graph.push({
+      "@type": "BlogPosting",
+      "@id": `${url}#article`,
+      headline: p.title,
+      description: p.description,
+      image: [img, `${SITE_URL}${ogImage(p)}`],
+      datePublished: p.article.date,
+      dateModified: p.article.date,
+      inLanguage: LANG_TAG[lang],
+      author: { "@id": ORG_ID },
+      publisher: { "@id": ORG_ID },
+      mainEntityOfPage: { "@id": `${url}#webpage` },
     })
   }
   return { "@context": "https://schema.org", "@graph": graph }

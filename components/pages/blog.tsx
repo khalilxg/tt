@@ -1,6 +1,7 @@
 "use client"
 
-import { Block, Button, Media, PageHero, Rail, Section, Shell } from "@/components/landing/kit"
+import { Block, Button, Link, Media, PageHero, Rail, Section, Shell } from "@/components/landing/kit"
+import { articleMeta } from "@/components/landing/articles"
 import { useT } from "@/components/landing/i18n"
 
 const postMeta = [
@@ -29,16 +30,21 @@ export default function BlogPage() {
             <div className="c-featured_meta">
               <span className="c-text -body-regular">{p.featured.index}</span>
               <div>
-                <h2 className="c-heading -h2">{p.featured.title}</h2>
+                <h2 className="c-heading -h2">
+                  <Link className="u-hover-underline" href={`/blog/${articleMeta[0].slug}`}>
+                    {p.featured.title}
+                  </Link>
+                </h2>
                 <p className="c-text -body-medium u-margin-top-sm">{p.featured.text}</p>
               </div>
-              <Button label={p.featured.cta} href="/consultation" stroke />
+              <Button label={p.read} href={`/blog/${articleMeta[0].slug}`} stroke />
             </div>
           </article>
 
           <div className="c-posts u-margin-top-2xl">
             {p.posts.map((post, i) => (
               <article className="c-post" key={i}>
+                <Link className="c-post_link" href={`/blog/${articleMeta[i + 1].slug}`}>
                 <span className="c-post_meta c-text -label-small">
                   <span>{post.date}</span>
                   <span>
@@ -48,6 +54,8 @@ export default function BlogPage() {
                 <Media src={postMeta[i].image} alt={post.title} ratio="4 / 5" caption={post.category} />
                 <h2 className="c-heading -h3">{post.title}</h2>
                 <p className="c-text -body-regular">{post.excerpt}</p>
+                <span className="c-text -body-regular u-hover-underline">{p.read} ↗</span>
+                </Link>
               </article>
             ))}
           </div>

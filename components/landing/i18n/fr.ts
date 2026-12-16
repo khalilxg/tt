@@ -16,6 +16,13 @@ const fr = {
     ctaConsult: "Demander une consultation",
     ctaWrite: "Nous écrire",
     follow: "Suivez-nous",
+    notFound: {
+      lines: ["Page", "introuvable"],
+      eyebrow: "Erreur 404",
+      text: "Cette page n'existe pas ou a été déplacée. Retrouvez nos services, nos apps à la demande ou contactez-nous.",
+      home: "Retour à l'accueil",
+      apps: "Voir les apps",
+    },
     learnMore: "En savoir plus",
     thanks: "Parlons de votre transformation digitale.",
     footerWords: [
@@ -361,6 +368,13 @@ const fr = {
       imageAlt: "Réseau de données autour de la Terre",
       cta: "En parler avec nous",
     },
+    read: "Lire l'article",
+    back: "Tous les articles",
+    related: "À lire aussi",
+    published: "Publié le",
+    by: "Par l'équipe AIBC",
+    questionLabel: "Une question ?",
+    questionTitle: "Parlons de votre contexte",
     readTime: "de lecture",
     posts: [
       {

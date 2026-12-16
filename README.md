@@ -53,9 +53,11 @@ Run locally: `pnpm install && pnpm dev`, then open http://localhost:3000.
 
 ### Languages (FR / EN / DE)
 
-The FR · EN · DE switch sits in the header (and at the bottom of the phone menu).
-A visitor's choice is remembered in their browser; first-time visitors get their browser language if it is English or German, French otherwise.
-Links can force a language with `?lang=en`, `?lang=de` or `?lang=fr`.
+The address decides the language: French at the root (`/apps`), English under `/en` (`/en/apps`), German under `/de`.
+Each version is rendered on the server, so search engines index all three. The FR · EN · DE switch (header and
+phone menu) moves to the same page in the other language; internal links keep the current language
+(`components/landing/kit.tsx` → `Link`). Routes for `/en` and `/de` live in `app/[lang]/` and reuse the same page components.
+Old `?lang=en` links redirect to the matching address.
 
 ### Apps on demand (`/apps`)
 
@@ -81,3 +83,12 @@ The footer links and the contact form's app picker are built from the same list.
   WebPage + breadcrumb trail on every inner page, Service on service and app-category pages
 - Google Search Console verification: add the environment variable `GOOGLE_SITE_VERIFICATION`
   (the code from Google's "HTML tag" method) in Vercel, then redeploy
+
+### Blog articles
+
+Articles live in `components/landing/articles.ts` (FR / EN / DE), served at `/blog/<slug>`, `/en/blog/<slug>`, `/de/blog/<slug>`.
+After adding or editing one, rebuild titles and share images: `node scripts/build-og-pages.mjs && python3 scripts/make-og-images.py`.
+
+### Visit statistics
+
+Vercel Analytics is included (`<Analytics />` in `app/layout.tsx`). Turn it on in the Vercel dashboard → project → Analytics.

@@ -1,12 +1,13 @@
 "use client"
 
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react"
+import { createContext, useCallback, useContext, useEffect, type ReactNode } from "react"
+import { usePathname, useRouter } from "next/navigation"
 import fr, { type Dict } from "./fr"
 import en from "./en"
 import de from "./de"
+import { LANGS, isLang, langFromPath, localizePath, type Lang } from "./paths"
 
-export const LANGS = ["fr", "en", "de"] as const
-export type Lang = (typeof LANGS)[number]
+export { LANGS, localizePath, type Lang }
 
 const dicts: Record<Lang, Dict> = { fr, en, de }
 const STORAGE_KEY = "aibc-lang"
@@ -14,48 +15,45 @@ const STORAGE_KEY = "aibc-lang"
 type Ctx = { lang: Lang; t: Dict; setLang: (l: Lang) => void }
 const LangContext = createContext<Ctx>({ lang: "fr", t: fr, setLang: () => {} })
 
-const isLang = (v: unknown): v is Lang => typeof v === "string" && (LANGS as readonly string[]).includes(v)
-
-/** Picks the language from ?lang=, then the visitor's saved choice, then the browser, else French. */
-function detect(): Lang {
-  try {
-    const q = new URLSearchParams(window.location.search).get("lang")
-    if (isLang(q)) return q
-    const saved = window.localStorage.getItem(STORAGE_KEY)
-    if (isLang(saved)) return saved
-  } catch {
-    /* storage unavailable */
-  }
-  for (const l of navigator.languages ?? [navigator.language]) {
-    const short = l?.slice(0, 2).toLowerCase()
-    if (isLang(short)) return short
-  }
-  return "fr"
-}
-
+/**
+ * The address decides the language ("/en/..." English, "/de/..." German, otherwise French),
+ * so each language is rendered on the server and search engines can index all three.
+ */
 export function LangProvider({ children }: { children: ReactNode }) {
-  // Server render and first paint are French; the detected language applies right after.
-  const [lang, setLangState] = useState<Lang>("fr")
+  const pathname = usePathname() || "/"
+  const router = useRouter()
+  const lang = langFromPath(pathname)
 
+  // Older links like "/?lang=en" move to the matching address
   useEffect(() => {
-    const l = detect()
-    if (l !== "fr") setLangState(l)
-  }, [])
+    const q = new URLSearchParams(window.location.search).get("lang")
+    if (isLang(q) && q !== lang) router.replace(localizePath(window.location.pathname, q))
+  }, [lang, router])
 
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
 
-  const setLang = useCallback((l: Lang) => {
-    setLangState(l)
-    try {
-      window.localStorage.setItem(STORAGE_KEY, l)
-    } catch {
-      /* storage unavailable */
-    }
-  }, [])
+  const setLang = useCallback(
+    (l: Lang) => {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, l)
+      } catch {
+        /* storage unavailable */
+      }
+      const { pathname: p, search, hash } = window.location
+      router.push(localizePath(p + search + hash, l))
+    },
+    [router],
+  )
 
   return <LangContext.Provider value={{ lang, t: dicts[lang], setLang }}>{children}</LangContext.Provider>
+}
+
+/** Turns "/apps" into the address for the current language ("/en/apps"). */
+export function useLocalize() {
+  const { lang } = useContext(LangContext)
+  return useCallback((href: string) => localizePath(href, lang), [lang])
 }
 
 export function useLang() {

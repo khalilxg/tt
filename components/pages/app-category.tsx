@@ -1,8 +1,7 @@
 "use client"
 
-import Link from "next/link"
 import type { CSSProperties } from "react"
-import { Block, Button, PageHero, Rail, Section, SectionHeading, Shell, Steps } from "@/components/landing/kit"
+import { Link, Block, Button, PageHero, Rail, Section, SectionHeading, Shell, Steps } from "@/components/landing/kit"
 import { appCategories, categoryBySlug, type AppCategorySlug } from "@/components/landing/apps"
 import { useT } from "@/components/landing/i18n"
 

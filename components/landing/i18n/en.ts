@@ -17,6 +17,13 @@ const en: Dict = {
     ctaConsult: "Book a consultation",
     ctaWrite: "Email us",
     follow: "Follow us",
+    notFound: {
+      lines: ["Page", "not found"],
+      eyebrow: "Error 404",
+      text: "This page doesn't exist or has moved. Explore our services and on-demand apps, or get in touch.",
+      home: "Back to home",
+      apps: "See the apps",
+    },
     learnMore: "Learn more",
     thanks: "Let's talk about your digital transformation.",
     footerWords: [
@@ -361,6 +368,13 @@ const en: Dict = {
       imageAlt: "Data network around the Earth",
       cta: "Discuss it with us",
     },
+    read: "Read the article",
+    back: "All articles",
+    related: "Read next",
+    published: "Published",
+    by: "By the AIBC team",
+    questionLabel: "A question?",
+    questionTitle: "Let's talk about your context",
     readTime: "read",
     posts: [
       {

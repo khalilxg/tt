@@ -10,6 +10,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { LangProvider } from "@/components/landing/i18n"
 import { pageMetadata, SITE_URL } from "@/components/landing/seo"
 import { JsonLd, siteGraph } from "@/components/landing/structured-data"
+import { Analytics } from "@vercel/analytics/react"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -56,10 +57,14 @@ export default function RootLayout({
     <html lang="fr" className={`${aibcDisplay.variable} ${aibcSerif.variable}`} suppressHydrationWarning>
       <head>
         <JsonLd data={siteGraph} />
+        {/* Photos come from these servers: open the connection early */}
+        <link rel="preconnect" href="https://images.unsplash.com" />
+        <link rel="preconnect" href="https://images.pexels.com" />
       </head>
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <LangProvider>{children}</LangProvider>
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>
