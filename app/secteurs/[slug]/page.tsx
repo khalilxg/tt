@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import SectorPage from "@/components/pages/sector"
 import { sectorBySlug, sectors, type SectorSlug } from "@/components/landing/sectors"
 import { pageMetadata } from "@/components/landing/seo"
+import { JsonLd, pageGraph } from "@/components/landing/structured-data"
 
 export function generateStaticParams() {
   return sectors.map((s) => ({ slug: s.slug }))
@@ -20,5 +21,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { slug } = await params
   if (!(slug in sectorBySlug)) notFound()
-  return <SectorPage slug={slug as SectorSlug} />
+  return (
+    <>
+      <JsonLd data={pageGraph(`secteurs-${slug}`)} />
+      <SectorPage slug={slug as SectorSlug} />
+    </>
+  )
 }

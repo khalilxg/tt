@@ -9,6 +9,7 @@ import type { Metadata, Viewport } from "next"
 import { ThemeProvider } from "@/components/theme-provider"
 import { LangProvider } from "@/components/landing/i18n"
 import { pageMetadata, SITE_URL } from "@/components/landing/seo"
+import { JsonLd, siteGraph } from "@/components/landing/structured-data"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -36,6 +37,9 @@ export const metadata: Metadata = {
     template: "%s | AIBC",
   },
   applicationName: "AIBC",
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  // Google Search Console: set GOOGLE_SITE_VERIFICATION in Vercel to the code Google gives you
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
   generator: "v0.app",
 }
 
@@ -51,9 +55,7 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${aibcDisplay.variable} ${aibcSerif.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="alternate" hrefLang="fr" href="https://web.aibc.tn/?lang=fr" />
-        <link rel="alternate" hrefLang="en" href="https://web.aibc.tn/?lang=en" />
-        <link rel="alternate" hrefLang="de" href="https://web.aibc.tn/?lang=de" />
+        <JsonLd data={siteGraph} />
       </head>
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>

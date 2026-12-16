@@ -203,6 +203,15 @@ export function List({
   )
 }
 
+/** Joins hero lines into one readable title: "IA &" + "Data" -> "IA & Data", "Automa-" + "tisation" -> "Automatisation". */
+export function joinTitle(lines: string[]) {
+  return lines.reduce((acc, line) => {
+    if (!acc) return line
+    if (acc.endsWith("-")) return acc.length <= 2 ? acc + line : acc.slice(0, -1) + line
+    return `${acc} ${line}`
+  }, "")
+}
+
 export function HeroTitle({
   lines = ["AIBC®", "Digital"],
   footer = false,
@@ -221,8 +230,10 @@ export function HeroTitle({
           <Mark className="-title" />
         </span>
       </span>
+      {/* Readable title for search engines and screen readers ("IA & Data", "Automatisation") */}
+      <span className="u-screen-reader-text">{joinTitle(lines)}</span>
       {lines.map((line, i) => (
-        <span className="c-hero_line" style={{ "--index": i + 1 } as CSSProperties} key={i}>
+        <span className="c-hero_line" style={{ "--index": i + 1 } as CSSProperties} key={i} aria-hidden="true">
           <span className={`c-hero_word ${mod}`}>{line}</span>
         </span>
       ))}

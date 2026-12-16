@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import AppCategoryPage from "@/components/pages/app-category"
 import { appCategories, categoryBySlug, type AppCategorySlug } from "@/components/landing/apps"
 import { pageMetadata } from "@/components/landing/seo"
+import { JsonLd, pageGraph } from "@/components/landing/structured-data"
 
 export function generateStaticParams() {
   return appCategories.map((c) => ({ slug: c.slug }))
@@ -20,5 +21,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { slug } = await params
   if (!(slug in categoryBySlug)) notFound()
-  return <AppCategoryPage slug={slug as AppCategorySlug} />
+  return (
+    <>
+      <JsonLd data={pageGraph(`apps-${slug}`)} />
+      <AppCategoryPage slug={slug as AppCategorySlug} />
+    </>
+  )
 }
