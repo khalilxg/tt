@@ -3,6 +3,7 @@
 import { LINKEDIN_URL, general } from "./content"
 import { SITE_URL, getPage, ogImage } from "./seo"
 import type { Lang } from "./i18n/paths"
+import { solutions, type SolutionSlug } from "./solutions"
 
 const ORG_ID = `${SITE_URL}/#organization`
 const SITE_ID = `${SITE_URL}/#website`
@@ -79,7 +80,7 @@ export function pageGraph(key: string, lang: Lang = "fr") {
       itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })),
     },
   ]
-  if (SERVICE_PAGES.has(key) || key.startsWith("apps-")) {
+  if (SERVICE_PAGES.has(key) || key.startsWith("apps-") || key.startsWith("solutions-")) {
     graph.push({
       "@type": "Service",
       name: p.name,
@@ -90,6 +91,16 @@ export function pageGraph(key: string, lang: Lang = "fr") {
       areaServed: ["TN", "Worldwide"],
       availableLanguage: ["fr", "en", "de"],
     })
+  }
+  if (key.startsWith("solutions-")) {
+    const so = solutions[lang][key.slice("solutions-".length) as SolutionSlug]
+    if (so)
+      graph.push({
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        inLanguage: LANG_TAG[lang],
+        mainEntity: so.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      })
   }
   if (p.article) {
     const img = p.article.image.startsWith("http") ? p.article.image : `${SITE_URL}${p.article.image}`

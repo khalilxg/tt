@@ -12,6 +12,17 @@ import { sectorUrls } from "./content"
 import { useT } from "./i18n"
 import { Button, FadeText, HeroTitle, Icon, Link, List, Mark, SectionHeading, Shell, ThemeToggler } from "./kit"
 
+// Homepage services -> their pages, in the same order as `home.services`
+const SERVICE_URLS = [
+  "/ai-solutions",
+  "/solutions/hebergement-cloud",
+  "/solutions/creation-site-web",
+  "/solutions/transformation-digitale",
+  "/solutions/developpement-application",
+  "/apps/analytics",
+  "/apps",
+]
+
 function HeroLinks() {
   const t = useT()
   return (
@@ -125,7 +136,7 @@ export default function AibcLanding() {
             </div>
 
             <div className="o-container">
-              <List items={h.services} modifier="-perks" />
+              <List items={h.services.map((it, i) => ({ ...it, url: SERVICE_URLS[i] }))} modifier="-perks" link />
 
               <div className="o-grid -gutters -col-4@from-medium u-margin-top-xl u-margin-bottom-3xl">
                 <div className="o-grid_item u-gc-2/5@from-medium">

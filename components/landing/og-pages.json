@@ -356,6 +356,95 @@
     "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
   },
   {
+    "key": "solutions-creation-site-web",
+    "lang": "fr",
+    "path": "/solutions/creation-site-web",
+    "theme": "white",
+    "lines": [
+      "Sites",
+      "web"
+    ],
+    "title": "Création de site web en Tunisie",
+    "name": "Création de site web",
+    "eyebrow": "Solutions · Sites vitrines, sites d'entreprise et plateformes sur mesure, rapides, sécurisés et faciles à mettre à jour.",
+    "description": "Sites vitrines, sites d'entreprise et plateformes sur mesure, rapides, sécurisés et faciles à mettre à jour. AIBC conçoit et développe des sites web pour les…",
+    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+  },
+  {
+    "key": "solutions-developpement-application",
+    "lang": "fr",
+    "path": "/solutions/developpement-application",
+    "theme": "red",
+    "lines": [
+      "Appli-",
+      "cations"
+    ],
+    "title": "Développement d'applications web et mobiles en Tunisie",
+    "name": "Développement d'applications",
+    "eyebrow": "Solutions · Applications web, mobiles et outils métier développés sur mesure pour automatiser votre activité.",
+    "description": "Applications web, mobiles et outils métier développés sur mesure pour automatiser votre activité. Vous avez un processus à digitaliser, un service à proposer en…",
+    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+  },
+  {
+    "key": "solutions-hebergement-cloud",
+    "lang": "fr",
+    "path": "/solutions/hebergement-cloud",
+    "theme": "black",
+    "lines": [
+      "Héberge-",
+      "ment cloud"
+    ],
+    "title": "Hébergement cloud privé en Tunisie",
+    "name": "Hébergement cloud",
+    "eyebrow": "Solutions · Serveurs dédiés et cloud privé sécurisés pour vos sites, applications et données.",
+    "description": "Serveurs dédiés et cloud privé sécurisés pour vos sites, applications et données. AIBC héberge vos sites, applications et données sur une infrastructure privée…",
+    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+  },
+  {
+    "key": "solutions-erp",
+    "lang": "fr",
+    "path": "/solutions/erp",
+    "theme": "white",
+    "lines": [
+      "ERP"
+    ],
+    "title": "ERP pour entreprises en Tunisie : Odoo, Dolibarr et sur mesure",
+    "name": "ERP pour entreprises",
+    "eyebrow": "Solutions · Ventes, achats, stocks, comptabilité et RH réunis dans un seul système, hébergé sur votre serveur.",
+    "description": "Ventes, achats, stocks, comptabilité et RH réunis dans un seul système, hébergé sur votre serveur. Un ERP centralise la gestion de votre entreprise. AIBC…",
+    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+  },
+  {
+    "key": "solutions-boutique-en-ligne",
+    "lang": "fr",
+    "path": "/solutions/boutique-en-ligne",
+    "theme": "red",
+    "lines": [
+      "Boutique",
+      "en ligne"
+    ],
+    "title": "Créer une boutique en ligne en Tunisie",
+    "name": "Boutique en ligne",
+    "eyebrow": "Solutions · Une boutique e-commerce complète, avec paiement, gestion des stocks et marketing, sur une plateforme qui vous appartient.",
+    "description": "Une boutique e-commerce complète, avec paiement, gestion des stocks et marketing, sur une plateforme qui vous appartient. AIBC crée des boutiques en ligne pour…",
+    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+  },
+  {
+    "key": "solutions-transformation-digitale",
+    "lang": "fr",
+    "path": "/solutions/transformation-digitale",
+    "theme": "black",
+    "lines": [
+      "Transfor-",
+      "mation"
+    ],
+    "title": "Agence de transformation digitale en Tunisie",
+    "name": "Transformation digitale",
+    "eyebrow": "Solutions · Un partenaire pour moderniser vos outils, automatiser vos processus et exploiter vos données, étape par étape.",
+    "description": "Un partenaire pour moderniser vos outils, automatiser vos processus et exploiter vos données, étape par étape. AIBC accompagne les entreprises, en Tunisie et à…",
+    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+  },
+  {
     "key": "blog-ia-generative-cloud-prive",
     "lang": "fr",
     "path": "/blog/ia-generative-cloud-prive",
@@ -795,6 +884,95 @@
     "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
   },
   {
+    "key": "solutions-creation-site-web",
+    "lang": "en",
+    "path": "/en/solutions/creation-site-web",
+    "theme": "white",
+    "lines": [
+      "Web-",
+      "sites"
+    ],
+    "title": "Website development in Tunisia",
+    "name": "Website development",
+    "eyebrow": "Solutions · Corporate websites and custom platforms that are fast, secure and easy to update.",
+    "description": "Corporate websites and custom platforms that are fast, secure and easy to update. AIBC designs and builds websites for companies in Tunisia and abroad, from…",
+    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+  },
+  {
+    "key": "solutions-developpement-application",
+    "lang": "en",
+    "path": "/en/solutions/developpement-application",
+    "theme": "red",
+    "lines": [
+      "App",
+      "development"
+    ],
+    "title": "Web and mobile app development in Tunisia",
+    "name": "App development",
+    "eyebrow": "Solutions · Custom web apps, mobile apps and business tools that automate your operations.",
+    "description": "Custom web apps, mobile apps and business tools that automate your operations. Need to digitise a process, offer a service online or build an internal tool?…",
+    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+  },
+  {
+    "key": "solutions-hebergement-cloud",
+    "lang": "en",
+    "path": "/en/solutions/hebergement-cloud",
+    "theme": "black",
+    "lines": [
+      "Cloud",
+      "hosting"
+    ],
+    "title": "Private cloud hosting in Tunisia",
+    "name": "Cloud hosting",
+    "eyebrow": "Solutions · Secure dedicated servers and private cloud for your websites, applications and data.",
+    "description": "Secure dedicated servers and private cloud for your websites, applications and data. AIBC hosts your websites, applications and data on secure private…",
+    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+  },
+  {
+    "key": "solutions-erp",
+    "lang": "en",
+    "path": "/en/solutions/erp",
+    "theme": "white",
+    "lines": [
+      "ERP"
+    ],
+    "title": "ERP for companies in Tunisia: Odoo, Dolibarr and custom",
+    "name": "ERP for companies",
+    "eyebrow": "Solutions · Sales, purchasing, inventory, accounting and HR in one system, hosted on your server.",
+    "description": "Sales, purchasing, inventory, accounting and HR in one system, hosted on your server. An ERP centralises how your company runs. AIBC installs, configures and…",
+    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+  },
+  {
+    "key": "solutions-boutique-en-ligne",
+    "lang": "en",
+    "path": "/en/solutions/boutique-en-ligne",
+    "theme": "red",
+    "lines": [
+      "Online",
+      "store"
+    ],
+    "title": "Build an online store in Tunisia",
+    "name": "Online store",
+    "eyebrow": "Solutions · A complete e-commerce store with payments, inventory and marketing, on a platform you own.",
+    "description": "A complete e-commerce store with payments, inventory and marketing, on a platform you own. AIBC builds online stores for retailers and brands in Tunisia and…",
+    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+  },
+  {
+    "key": "solutions-transformation-digitale",
+    "lang": "en",
+    "path": "/en/solutions/transformation-digitale",
+    "theme": "black",
+    "lines": [
+      "Digital",
+      "transformation"
+    ],
+    "title": "Digital transformation partner in Tunisia",
+    "name": "Digital transformation",
+    "eyebrow": "Solutions · A partner to modernise your tools, automate your processes and use your data, step by step.",
+    "description": "A partner to modernise your tools, automate your processes and use your data, step by step. AIBC supports companies in Tunisia and internationally through their…",
+    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+  },
+  {
     "key": "blog-ia-generative-cloud-prive",
     "lang": "en",
     "path": "/en/blog/ia-generative-cloud-prive",
@@ -1231,6 +1409,95 @@
     "name": "Dienstleistungen",
     "eyebrow": "Projekte, Teams und Kunden an einem Ort",
     "description": "Kanzleien, Agenturen, Ingenieurbüros und Dienstleister: Steuern Sie Projekte, Zeit und Kundenbeziehungen in einem privaten Arbeitsbereich.",
+    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+  },
+  {
+    "key": "solutions-creation-site-web",
+    "lang": "de",
+    "path": "/de/solutions/creation-site-web",
+    "theme": "white",
+    "lines": [
+      "Web-",
+      "sites"
+    ],
+    "title": "Webentwicklung in Tunesien",
+    "name": "Webentwicklung",
+    "eyebrow": "Lösungen · Unternehmenswebsites und individuelle Plattformen: schnell, sicher und einfach zu pflegen.",
+    "description": "Unternehmenswebsites und individuelle Plattformen: schnell, sicher und einfach zu pflegen. AIBC konzipiert und entwickelt Websites für Unternehmen in Tunesien…",
+    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+  },
+  {
+    "key": "solutions-developpement-application",
+    "lang": "de",
+    "path": "/de/solutions/developpement-application",
+    "theme": "red",
+    "lines": [
+      "App-Ent-",
+      "wicklung"
+    ],
+    "title": "Web- und App-Entwicklung in Tunesien",
+    "name": "App-Entwicklung",
+    "eyebrow": "Lösungen · Individuelle Web-Apps, mobile Apps und Fachanwendungen, die Ihre Abläufe automatisieren.",
+    "description": "Individuelle Web-Apps, mobile Apps und Fachanwendungen, die Ihre Abläufe automatisieren. Sie möchten einen Prozess digitalisieren, einen Dienst online anbieten…",
+    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+  },
+  {
+    "key": "solutions-hebergement-cloud",
+    "lang": "de",
+    "path": "/de/solutions/hebergement-cloud",
+    "theme": "black",
+    "lines": [
+      "Cloud-",
+      "Hosting"
+    ],
+    "title": "Private-Cloud-Hosting in Tunesien",
+    "name": "Cloud-Hosting",
+    "eyebrow": "Lösungen · Sichere dedizierte Server und Private Cloud für Ihre Websites, Anwendungen und Daten.",
+    "description": "Sichere dedizierte Server und Private Cloud für Ihre Websites, Anwendungen und Daten. AIBC hostet Ihre Websites, Anwendungen und Daten auf einer sicheren…",
+    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+  },
+  {
+    "key": "solutions-erp",
+    "lang": "de",
+    "path": "/de/solutions/erp",
+    "theme": "white",
+    "lines": [
+      "ERP"
+    ],
+    "title": "ERP für Unternehmen in Tunesien: Odoo, Dolibarr und individuell",
+    "name": "ERP für Unternehmen",
+    "eyebrow": "Lösungen · Vertrieb, Einkauf, Lager, Buchhaltung und HR in einem System, gehostet auf Ihrem Server.",
+    "description": "Vertrieb, Einkauf, Lager, Buchhaltung und HR in einem System, gehostet auf Ihrem Server. Ein ERP bündelt die Steuerung Ihres Unternehmens. AIBC installiert…",
+    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+  },
+  {
+    "key": "solutions-boutique-en-ligne",
+    "lang": "de",
+    "path": "/de/solutions/boutique-en-ligne",
+    "theme": "red",
+    "lines": [
+      "Online-",
+      "shop"
+    ],
+    "title": "Onlineshop erstellen in Tunesien",
+    "name": "Onlineshop",
+    "eyebrow": "Lösungen · Ein vollständiger Onlineshop mit Zahlung, Lagerverwaltung und Marketing, auf einer Plattform, die Ihnen gehört.",
+    "description": "Ein vollständiger Onlineshop mit Zahlung, Lagerverwaltung und Marketing, auf einer Plattform, die Ihnen gehört. AIBC erstellt Onlineshops für Händler und Marken…",
+    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+  },
+  {
+    "key": "solutions-transformation-digitale",
+    "lang": "de",
+    "path": "/de/solutions/transformation-digitale",
+    "theme": "black",
+    "lines": [
+      "Digitale",
+      "Transformation"
+    ],
+    "title": "Partner für digitale Transformation in Tunesien",
+    "name": "Digitale Transformation",
+    "eyebrow": "Lösungen · Ein Partner, der Ihre Tools modernisiert, Prozesse automatisiert und Ihre Daten nutzbar macht, Schritt für Schritt.",
+    "description": "Ein Partner, der Ihre Tools modernisiert, Prozesse automatisiert und Ihre Daten nutzbar macht, Schritt für Schritt. AIBC begleitet Unternehmen in Tunesien und…",
     "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
   },
   {

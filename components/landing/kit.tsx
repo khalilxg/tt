@@ -14,6 +14,7 @@ import { general, LINKEDIN_URL, navHrefs } from "./content"
 import { useLocoApp } from "./use-loco-app"
 import { LangSwitch, useLang, useLocalize, useT } from "./i18n"
 import type { AppCategorySlug } from "./apps"
+import { solutionLabels, solutionMeta, solutions } from "./solutions"
 
 const SPRITE = "/loco/sprite.svg"
 
@@ -223,14 +224,17 @@ export function HeroTitle({
   lines = ["AIBC®", "Digital"],
   footer = false,
   as: Tag = "h1",
+  seoTitle,
 }: {
   lines?: string[]
   footer?: boolean
   as?: "h1" | "p"
+  /** Full title read by search engines and screen readers instead of the visual lines */
+  seoTitle?: string
 }) {
   const mod = footer ? "-footer" : "-hero"
   const extra = footer ? { "data-scroll": true, "data-scroll-position": "end", "data-scroll-repeat": true } : {}
-  const split = lines.slice(0, -1).some((l) => l.endsWith("-"))
+  const split = !!seoTitle || lines.slice(0, -1).some((l) => l.endsWith("-"))
   return (
     <Tag className="c-hero_title c-heading -h1" {...extra}>
       <span className="c-hero_line" style={{ "--index": 0 } as CSSProperties}>
@@ -239,7 +243,7 @@ export function HeroTitle({
         </span>
       </span>
       {/* Words split over two lines ("Automa-" / "tisation") get one readable copy for search engines and screen readers */}
-      {split && <span className="u-screen-reader-text">{joinTitle(lines)}</span>}
+      {split && <span className="u-screen-reader-text">{seoTitle ?? joinTitle(lines)}</span>}
       {lines.map((line, i) => (
         <span className="c-hero_line" style={{ "--index": i + 1 } as CSSProperties} key={i} aria-hidden={split || undefined}>
           {i > 0 && !split && " "}
@@ -324,7 +328,9 @@ export function PageHero({
   description,
   actions,
   variant = "split",
+  seoTitle,
 }: {
+  seoTitle?: string
   variant?: "split" | "mirror" | "stack"
   lines: string[]
   eyebrow: string
@@ -339,7 +345,7 @@ export function PageHero({
         <div className="c-hero_sticky">
           <div className={`c-hero_main -${variant}`}>
             <div className="c-hero_heading">
-              <HeroTitle lines={lines} />
+              <HeroTitle lines={lines} seoTitle={seoTitle} />
               <div className="c-hero_description_container fadeInText -red">
                 <div className="c-page-lead">
                   {lead && <p className="c-text -body-medium">{lead}</p>}
@@ -651,6 +657,7 @@ const FOOTER_COLUMNS: (AppCategorySlug | "server" | "all")[][] = [
 
 export function Footer({ thanks }: { thanks?: string }) {
   const t = useT()
+  const { lang } = useLang()
   thanks = thanks ?? t.common.thanks
   return (
     <footer className="u-relative c-footer o-container u-padding-top-sm" data-theme="red">
@@ -698,6 +705,14 @@ export function Footer({ thanks }: { thanks?: string }) {
             <br />
             {t.common.locations}
           </p>
+          <nav className="c-text -body-regular c-footer_solutions" aria-label={solutionLabels[lang].section}>
+            <span className="c-footer_solutions_label">{solutionLabels[lang].section} :</span>
+            {solutionMeta.map((m) => (
+              <Link key={m.slug} className="u-hover-underline" href={`/solutions/${m.slug}`}>
+                {solutions[lang][m.slug].name}
+              </Link>
+            ))}
+          </nav>
           <p className="c-text -body-regular c-footer_social" data-scroll data-scroll-position="end" data-scroll-repeat>
             {t.common.follow} :{" "}
             <a className="u-hover-underline" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
