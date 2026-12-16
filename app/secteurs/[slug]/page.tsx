@@ -1,15 +1,15 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import SectorPage from "@/components/pages/sector"
-import { sectorBySlug, sectors, type SectorSlug } from "@/components/landing/sectors"
 import { pageMetadata } from "@/components/landing/seo"
 import { JsonLd, pageGraph } from "@/components/landing/structured-data"
-
-export function generateStaticParams() {
-  return sectors.map((s) => ({ slug: s.slug }))
-}
+import { sectors, type SectorSlug as SlugType } from "@/components/landing/sectors"
 
 export const dynamicParams = false
+const SLUGS: readonly string[] = sectors.map((s) => s.slug)
+export function generateStaticParams() {
+  return SLUGS.map((slug) => ({ slug }))
+}
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -20,11 +20,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Page({ params }: Props) {
   const { slug } = await params
-  if (!(slug in sectorBySlug)) notFound()
+  if (!SLUGS.includes(slug)) notFound()
   return (
     <>
       <JsonLd data={pageGraph(`secteurs-${slug}`)} />
-      <SectorPage slug={slug as SectorSlug} />
+      <SectorPage slug={slug as SlugType} />
     </>
   )
 }

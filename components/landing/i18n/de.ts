@@ -17,6 +17,13 @@ const de: Dict = {
     ctaConsult: "Beratung anfragen",
     ctaWrite: "E-Mail senden",
     follow: "Folgen Sie uns",
+    notFound: {
+      lines: ["Seite nicht", "gefunden"],
+      eyebrow: "Fehler 404",
+      text: "Diese Seite existiert nicht oder wurde verschoben. Entdecken Sie unsere Leistungen und Apps auf Abruf oder kontaktieren Sie uns.",
+      home: "Zur Startseite",
+      apps: "Apps ansehen",
+    },
     learnMore: "Mehr erfahren",
     thanks: "Sprechen wir über Ihre digitale Transformation.",
     footerWords: [
@@ -361,6 +368,13 @@ const de: Dict = {
       imageAlt: "Datennetz rund um die Erde",
       cta: "Mit uns darüber sprechen",
     },
+    read: "Artikel lesen",
+    back: "Alle Artikel",
+    related: "Weiterlesen",
+    published: "Veröffentlicht am",
+    by: "Vom AIBC-Team",
+    questionLabel: "Eine Frage?",
+    questionTitle: "Sprechen wir über Ihren Kontext",
     readTime: "Lesezeit",
     posts: [
       {

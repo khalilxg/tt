@@ -6,15 +6,22 @@
  * (packages/landing in github.com/locomotivemtl/locomotive-scroll, MIT, © Locomotive Inc.).
  */
 
-import Link from "next/link"
+import type React from "react"
+import NextLink from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { general, LINKEDIN_URL, navHrefs } from "./content"
 import { useLocoApp } from "./use-loco-app"
-import { LangSwitch, useLang, useT } from "./i18n"
+import { LangSwitch, useLang, useLocalize, useT } from "./i18n"
 import type { AppCategorySlug } from "./apps"
 
 const SPRITE = "/loco/sprite.svg"
+
+/** next/link that keeps visitors in their language ("/apps" -> "/en/apps" on English pages). */
+export function Link({ href, ...props }: React.ComponentProps<typeof NextLink>) {
+  const localize = useLocalize()
+  return <NextLink href={typeof href === "string" ? localize(href) : href} {...props} />
+}
 const year = new Date().getFullYear()
 
 export type Theme = "red" | "white" | "black"
@@ -223,6 +230,7 @@ export function HeroTitle({
 }) {
   const mod = footer ? "-footer" : "-hero"
   const extra = footer ? { "data-scroll": true, "data-scroll-position": "end", "data-scroll-repeat": true } : {}
+  const split = lines.slice(0, -1).some((l) => l.endsWith("-"))
   return (
     <Tag className="c-hero_title c-heading -h1" {...extra}>
       <span className="c-hero_line" style={{ "--index": 0 } as CSSProperties}>
@@ -230,10 +238,11 @@ export function HeroTitle({
           <Mark className="-title" />
         </span>
       </span>
-      {/* Readable title for search engines and screen readers ("IA & Data", "Automatisation") */}
-      <span className="u-screen-reader-text">{joinTitle(lines)}</span>
+      {/* Words split over two lines ("Automa-" / "tisation") get one readable copy for search engines and screen readers */}
+      {split && <span className="u-screen-reader-text">{joinTitle(lines)}</span>}
       {lines.map((line, i) => (
-        <span className="c-hero_line" style={{ "--index": i + 1 } as CSSProperties} key={i} aria-hidden="true">
+        <span className="c-hero_line" style={{ "--index": i + 1 } as CSSProperties} key={i} aria-hidden={split || undefined}>
+          {i > 0 && !split && " "}
           <span className={`c-hero_word ${mod}`}>{line}</span>
         </span>
       ))}
@@ -557,7 +566,8 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey)
   }, [])
 
-  const current = (href: string) => (pathname === href ? "page" : undefined)
+  const localize = useLocalize()
+  const current = (href: string) => (pathname === localize(href) ? "page" : undefined)
 
   return (
     <>
@@ -723,8 +733,9 @@ export function Shell(props: ShellProps) {
 
 function ShellInner({ children, footer }: ShellProps) {
   useLocoApp()
+  const { lang } = useLang()
   return (
-    <div className="loco">
+    <div className="loco" lang={lang}>
       <div className="c-preloader" />
       <Header />
       <main>

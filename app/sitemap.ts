@@ -1,15 +1,23 @@
 import type { MetadataRoute } from "next"
 import pages from "@/components/landing/og-pages.json"
-import { SITE_URL } from "@/components/landing/seo"
+import { SITE_URL, languageAlternates, ogImage, type OgPage } from "@/components/landing/seo"
 
-// Every page, so search engines find the apps and sector pages too.
+const abs = (path: string) => (path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`)
+
+// Every page in every language, each listing its other-language versions.
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
-  return pages.map((p) => ({
-    url: p.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${p.path}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: p.path === "/" ? 1 : p.path.split("/").length > 2 ? 0.6 : 0.8,
-    images: [`${SITE_URL}/og/${p.key}.png`],
-  }))
+  return (pages as OgPage[]).map((p) => {
+    const depth = p.path.replace(/^\/(en|de)(?=\/|$)/, "").split("/").filter(Boolean).length
+    return {
+      url: abs(p.path),
+      lastModified: p.article ? new Date(p.article.date) : now,
+      changeFrequency: p.article ? "yearly" : "monthly",
+      priority: depth === 0 ? 1 : depth === 1 ? 0.8 : 0.6,
+      alternates: {
+        languages: Object.fromEntries(Object.entries(languageAlternates(p.key)).map(([l, path]) => [l, abs(path)])),
+      },
+      images: [`${SITE_URL}${ogImage(p)}`],
+    }
+  })
 }
