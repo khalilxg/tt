@@ -1777,3 +1777,60 @@ html.is-first-loaded .c-projects.is-inview .c-projects_item {
 .c-article_section p {
     line-height: 1.55;
 }
+
+/* ==========================================================================
+   Solution pages: FAQ + footer links
+   ========================================================================== */
+
+.c-faq_item {
+    border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.c-faq_item:last-child {
+    border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.c-faq_q {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--spacing-sm);
+    padding-block: var(--spacing-sm);
+    font-size: max(var(--font-size-h3), 1.3rem);
+    line-height: 1.2;
+    cursor: pointer;
+    list-style: none;
+}
+
+.c-faq_q::-webkit-details-marker {
+    display: none;
+}
+
+.c-faq_q::after {
+    content: "+";
+    flex-shrink: 0;
+    color: var(--color-accent);
+    transition: transform var(--timing-normal) var(--ease-power3-out);
+}
+
+.c-faq_item[open] .c-faq_q::after {
+    transform: rotate(45deg);
+}
+
+.c-faq_a {
+    max-width: 44rem;
+    padding-bottom: var(--spacing-sm);
+    opacity: 0.85;
+}
+
+.c-footer_solutions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin-top: var(--spacing-xs);
+}
+
+.c-footer_solutions_label {
+    flex-basis: 100%;
+    opacity: 0.7;
+}

@@ -17,6 +17,7 @@ const dicts = {
   de: load("components/landing/i18n/de.ts").default,
 }
 const { articleMeta, articles } = load("components/landing/articles.ts")
+const { solutionMeta, solutions, solutionLabels } = load("components/landing/solutions.ts")
 
 // Search-friendly page titles (the site adds " | AIBC")
 const TITLES = {
@@ -96,6 +97,10 @@ for (const [lang, t] of Object.entries(dicts)) {
   Object.entries(t.sectors.items).forEach(([slug, s], i) =>
     add(`secteurs-${slug}`, `/secteurs/${slug}`, themes[(i + 1) % 3], s.lines, T.sector(s.title), s.title, s.lead, s.description),
   )
+  solutionMeta.forEach((m, i) => {
+    const so = solutions[lang][m.slug]
+    add(`solutions-${m.slug}`, `/solutions/${m.slug}`, themes[(i + 2) % 3], so.lines, so.title, so.name, `${solutionLabels[lang].section} · ${so.lead}`, `${so.lead} ${so.intro}`)
+  })
   articleMeta.forEach((m, i) => {
     const a = articles[lang][m.slug]
     add(`blog-${m.slug}`, `/blog/${m.slug}`, themes[i % 3], wrapLines(a.title), a.title, a.title, `${nav[5]} · ${a.category}`, a.lead)
