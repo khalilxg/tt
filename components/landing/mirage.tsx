@@ -1,7 +1,8 @@
 "use client"
 
 /*
- * Mirage: a minimal desert oasis at sundown (mesas, palms around a blue pool, a cactus). Hot air makes them shimmer, and a squashed, wavering upside-down reflection
+ * Mirage: a minimal desert oasis at sundown (mesas, palms around a blue pool, a cactus) where the
+ * setting sun is the web itself: a slowly turning wireframe globe. Hot air makes them shimmer, and a squashed, wavering upside-down reflection
  * appears below the horizon, the way a desert mirage does.
  *
  * The scene is drawn once into a 2D canvas, then a small WebGL shader distorts it every frame.
@@ -53,25 +54,57 @@ void main(){
   gl_FragColor=c; // premultiplied
 }`
 
-function drawScene(ctx: CanvasRenderingContext2D, w: number, h: number, horizon: number) {
+function drawScene(ctx: CanvasRenderingContext2D, w: number, h: number, horizon: number, rot = 0) {
   ctx.clearRect(0, 0, w, h)
   const gy = h * (1 - horizon) // canvas y of the horizon (canvas y grows downward)
   const u = Math.min(w, h)
   const X = (f: number) => w * f
   const Y = (f: number) => gy - u * f // height above the horizon
 
-  // low sun
+  // the setting "sun" is the web: a wireframe globe that turns slowly
   const sx = X(0.6)
   const sy = Y(0.17)
-  const sr = u * 0.27
-  const g = ctx.createRadialGradient(sx, sy, sr * 0.2, sx, sy, sr)
-  g.addColorStop(0, "rgba(255,255,255,0.95)")
-  g.addColorStop(0.78, "rgba(255,240,236,0.85)")
-  g.addColorStop(1, "rgba(255,255,255,0)")
-  ctx.fillStyle = g
+  const sr = u * 0.23
+  const glow = ctx.createRadialGradient(sx, sy, sr * 0.9, sx, sy, sr * 1.35)
+  glow.addColorStop(0, "rgba(255,255,255,0.35)")
+  glow.addColorStop(1, "rgba(255,255,255,0)")
+  ctx.fillStyle = glow
+  ctx.beginPath()
+  ctx.arc(sx, sy, sr * 1.35, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.fillStyle = "rgba(255,255,255,0.93)"
   ctx.beginPath()
   ctx.arc(sx, sy, sr, 0, Math.PI * 2)
   ctx.fill()
+  ctx.save()
+  ctx.beginPath()
+  ctx.arc(sx, sy, sr, 0, Math.PI * 2)
+  ctx.clip()
+  ctx.strokeStyle = "rgba(255,49,49,0.9)" // the sky's red runs through the globe
+  ctx.lineWidth = Math.max(1, u * 0.005)
+  // parallels (seen from the equator they are straight lines)
+  for (const lat of [-60, -30, 0, 30, 60]) {
+    const y = sy + sr * Math.sin((lat * Math.PI) / 180)
+    ctx.beginPath()
+    ctx.moveTo(sx - sr, y)
+    ctx.lineTo(sx + sr, y)
+    ctx.stroke()
+  }
+  // meridians every 30°, front half only, turning with `rot`
+  for (let k = 0; k < 12; k++) {
+    const lon = (k * Math.PI) / 6 + rot
+    if (Math.cos(lon) <= 0) continue
+    const rx = sr * Math.abs(Math.sin(lon))
+    ctx.beginPath()
+    if (Math.sin(lon) >= 0) ctx.ellipse(sx, sy, Math.max(rx, 0.5), sr, 0, -Math.PI / 2, Math.PI / 2)
+    else ctx.ellipse(sx, sy, Math.max(rx, 0.5), sr, 0, Math.PI / 2, (3 * Math.PI) / 2)
+    ctx.stroke()
+  }
+  ctx.restore()
+  ctx.lineWidth = Math.max(1, u * 0.006)
+  ctx.beginPath()
+  ctx.arc(sx, sy, sr, 0, Math.PI * 2)
+  ctx.stroke()
 
   // flat-topped mesas: far layer pale, near layer deep red
   const mesa = (pts: [number, number][], color: string) => {
@@ -237,7 +270,12 @@ export function Mirage({ className = "" }: { className?: string }) {
     let raf = 0
     let visible = true
     const start = performance.now()
+    let tick = 0
     const frame = (now: number) => {
+      if (!reduce && tick++ % 2 === 0) {
+        drawScene(sctx, w, h, HORIZON, ((now - start) / 1000) * 0.22)
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, scene)
+      }
       px += (targetX - px) * 0.05
       heat += (targetHeat - heat) * 0.04
       gl.uniform1f(uT, (now - start) / 1000)
