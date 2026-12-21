@@ -35,6 +35,21 @@ const de: Dict = {
   },
 
   home: {
+    showcase: {
+      rotate: ["Souveräne Private Cloud.", "Apps mit einem Klick.", "KI für Ihre Daten.", "Individuelle Software, betrieben."],
+      storyLabel: "Szenario im Fokus",
+      storyNote: "Illustratives Szenario, keine Kundenreferenz",
+      approach: "Unser Ansatz",
+      storyCta: "Szenarien ansehen",
+      insightsLabel: "Perspektiven",
+      insightsTitle: "Was wir beobachten",
+      insightsCta: "Alle Artikel",
+      minutes: "Min. Lesezeit",
+      techLabel: "Technologien, die wir einsetzen",
+      statLead: "fertige Apps",
+      statText: "mit einem Klick auf Ihrem dedizierten Server: abgesichert, mit Backups und betrieben von unseren Teams und KI-Agenten.",
+      statCta: "Katalog entdecken",
+    },
     heroLines: ["AIBC®", "Digital"],
     description:
       "AIBC begleitet Ihre digitale Transformation: Private Cloud, KI & Daten, Weblösungen und Automatisierung. Sicher, maßgeschneidert und für Ihre Teams verständlich.",
