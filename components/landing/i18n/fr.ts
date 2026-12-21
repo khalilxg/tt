@@ -35,6 +35,21 @@ const fr = {
 
   home: {
     showcase: {
+      feed: {
+        label: "Fil d'actualité",
+        title: "Les nouvelles d'AIBC",
+        name: "AIBC Digital",
+        bio: "Conseil IT, cloud privé, sécurité et apps à la demande. Nous livrons le logiciel, le matériel et le suivi.",
+        where: "Tunisie · International",
+        stats: { apps: "apps", solutions: "solutions", articles: "articles", langs: "langues" },
+        follow: "Suivre sur LinkedIn",
+        write: "Écrire",
+        read: "Lire",
+        share: "Partager",
+        reply: "Répondre",
+        article: "a publié un article",
+        all: "Voir tout le fil",
+      },
       products: {
         label: "Produits AIBC",
         title: "Logiciel et matériel, livrés ensemble",

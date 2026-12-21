@@ -36,6 +36,21 @@ const de: Dict = {
 
   home: {
     showcase: {
+      feed: {
+        label: "Neuigkeiten",
+        title: "Neues von AIBC",
+        name: "AIBC Digital",
+        bio: "IT-Beratung, Private Cloud, Sicherheit und Apps auf Abruf. Wir liefern Software, Hardware und Betreuung.",
+        where: "Tunesien · International",
+        stats: { apps: "Apps", solutions: "Lösungen", articles: "Artikel", langs: "Sprachen" },
+        follow: "Auf LinkedIn folgen",
+        write: "Schreiben",
+        read: "Lesen",
+        share: "Teilen",
+        reply: "Antworten",
+        article: "hat einen Artikel veröffentlicht",
+        all: "Alle Neuigkeiten",
+      },
       products: {
         label: "AIBC-Produkte",
         title: "Software und Hardware, gemeinsam geliefert",

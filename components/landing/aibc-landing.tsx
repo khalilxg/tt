@@ -10,7 +10,7 @@
 import type { CSSProperties, ReactNode } from "react"
 import { sectorUrls } from "./content"
 import { useT } from "./i18n"
-import { FeaturedStory, HeroRotator, Insights, ProductsAndSecurity, TechAndFigure } from "./showcase"
+import { FeaturedStory, Feed, HeroRotator, ProductsAndSecurity, TechAndFigure } from "./showcase"
 import { Button, FadeText, HeroTitle, Icon, Link, List, Mark, SectionHeading, Shell, ThemeToggler } from "./kit"
 
 // Display order of `home.services`: consulting, cloud and security first; AI comes in last, gently
@@ -355,8 +355,8 @@ export default function AibcLanding() {
             </div>
           </section>
 
-          {/* ---------------- Insights (black) + technologies and figure (white) ---------------- */}
-          <Insights />
+          {/* ---------------- News feed, Mastodon-style (sand) + technologies and figure (white) ---------------- */}
+          <Feed />
           <TechAndFigure />
 
     </Shell>

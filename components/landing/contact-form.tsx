@@ -25,6 +25,8 @@ export function ContactForm() {
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search)
+    const replyTo = q.get("subject")
+    if (replyTo) setData((d) => ({ ...d, subject: `Re: ${replyTo.slice(0, 140)}` }))
     const pack = q.get("pack")
     const picked = new Set<string>()
     if (pack === "server") setServer(true)

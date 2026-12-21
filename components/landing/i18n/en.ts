@@ -36,6 +36,21 @@ const en: Dict = {
 
   home: {
     showcase: {
+      feed: {
+        label: "News feed",
+        title: "News from AIBC",
+        name: "AIBC Digital",
+        bio: "IT consulting, private cloud, security and apps on demand. We deliver the software, the hardware and the follow-up.",
+        where: "Tunisia · International",
+        stats: { apps: "apps", solutions: "solutions", articles: "articles", langs: "languages" },
+        follow: "Follow on LinkedIn",
+        write: "Write to us",
+        read: "Read",
+        share: "Share",
+        reply: "Reply",
+        article: "published an article",
+        all: "See the whole feed",
+      },
       products: {
         label: "AIBC products",
         title: "Software and hardware, delivered together",
