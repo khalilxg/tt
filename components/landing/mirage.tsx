@@ -1,8 +1,7 @@
 "use client"
 
 /*
- * Mirage: the AIBC mark (black monolith with its blue stripe) and a pale sun stand on a
- * horizon. Hot air makes them shimmer, and a squashed, wavering upside-down reflection
+ * Mirage: a minimal desert oasis at sundown (mesas, palms around a blue pool, a cactus). Hot air makes them shimmer, and a squashed, wavering upside-down reflection
  * appears below the horizon, the way a desert mirage does.
  *
  * The scene is drawn once into a 2D canvas, then a small WebGL shader distorts it every frame.
@@ -58,30 +57,94 @@ function drawScene(ctx: CanvasRenderingContext2D, w: number, h: number, horizon:
   ctx.clearRect(0, 0, w, h)
   const gy = h * (1 - horizon) // canvas y of the horizon (canvas y grows downward)
   const u = Math.min(w, h)
+  const X = (f: number) => w * f
+  const Y = (f: number) => gy - u * f // height above the horizon
 
-  // pale sun behind the mark
-  const sx = w * 0.62
-  const sy = gy - u * 0.34
-  const sr = u * 0.2
+  // low sun
+  const sx = X(0.6)
+  const sy = Y(0.17)
+  const sr = u * 0.27
   const g = ctx.createRadialGradient(sx, sy, sr * 0.2, sx, sy, sr)
   g.addColorStop(0, "rgba(255,255,255,0.95)")
-  g.addColorStop(0.72, "rgba(255,255,255,0.85)")
+  g.addColorStop(0.78, "rgba(255,240,236,0.85)")
   g.addColorStop(1, "rgba(255,255,255,0)")
   ctx.fillStyle = g
   ctx.beginPath()
   ctx.arc(sx, sy, sr, 0, Math.PI * 2)
   ctx.fill()
 
-  // the AIBC mark as a monolith standing on the horizon (proportions of the logo mark, 76 × 170)
-  const mh = u * 0.52
-  const mw = (mh * 76) / 170
-  const mx = w * 0.4 - mw / 2
-  ctx.fillStyle = "#000"
-  ctx.fillRect(mx, gy - mh, mw, mh)
-  ctx.fillStyle = "#38B6FF"
-  ctx.fillRect(mx + (mw * 26) / 76, gy - mh + (mh * 30) / 170, (mw * 24) / 76, (mh * 110) / 170)
+  // flat-topped mesas: far layer pale, near layer deep red
+  const mesa = (pts: [number, number][], color: string) => {
+    ctx.fillStyle = color
+    ctx.beginPath()
+    ctx.moveTo(X(pts[0][0]), gy)
+    for (const [x, y] of pts) ctx.lineTo(X(x), Y(y))
+    ctx.lineTo(X(pts[pts.length - 1][0]), gy)
+    ctx.closePath()
+    ctx.fill()
+  }
+  mesa([[0.02, 0], [0.07, 0.13], [0.2, 0.135], [0.25, 0.06], [0.33, 0.06], [0.36, 0]], "rgba(150,10,22,0.45)")
+  mesa([[0.68, 0], [0.73, 0.1], [0.86, 0.1], [0.89, 0.17], [0.95, 0.17], [1.0, 0]], "rgba(150,10,22,0.45)")
+  mesa([[0.12, 0], [0.16, 0.075], [0.27, 0.075], [0.31, 0]], "rgba(120,0,14,0.8)")
+  mesa([[0.78, 0], [0.81, 0.05], [0.9, 0.05], [0.94, 0]], "rgba(120,0,14,0.8)")
 
-  // horizon line
+  // the oasis pool (logo blue), a thin lens on the horizon
+  ctx.fillStyle = "#38B6FF"
+  ctx.beginPath()
+  ctx.ellipse(X(0.5), gy + 1, u * 0.13, u * 0.012, 0, Math.PI, 0)
+  ctx.fill()
+
+  // palms
+  ctx.fillStyle = "#000"
+  ctx.strokeStyle = "#000"
+  ctx.lineCap = "round"
+  const palm = (bx: number, height: number, lean: number, scale: number) => {
+    const x0 = X(bx)
+    const top = { x: x0 + u * lean, y: Y(height) }
+    ctx.lineWidth = u * 0.011 * scale
+    ctx.beginPath()
+    ctx.moveTo(x0, gy)
+    ctx.quadraticCurveTo(x0 + u * lean * 0.15, gy - u * height * 0.55, top.x, top.y)
+    ctx.stroke()
+    // fronds: curved leaves arching outward and down
+    const L = u * 0.085 * scale
+    for (const [ang, len, droop] of [
+      [-2.9, 1, 0.55], [-2.35, 0.85, 0.35], [-1.6, 0.6, 0.1], [-0.8, 0.85, 0.35], [-0.25, 1, 0.55], [-3.4, 0.7, 0.6], [0.2, 0.7, 0.6],
+    ] as [number, number, number][]) {
+      const ex = top.x + Math.cos(ang) * L * len
+      const ey = top.y + Math.sin(ang) * L * len * 0.6 + L * droop
+      const cx = top.x + Math.cos(ang) * L * len * 0.5
+      const cy = top.y + Math.sin(ang) * L * len * 0.9 - L * 0.12
+      ctx.beginPath()
+      ctx.moveTo(top.x, top.y)
+      ctx.quadraticCurveTo(cx, cy - L * 0.07, ex, ey)
+      ctx.quadraticCurveTo(cx, cy + L * 0.05, top.x, top.y + L * 0.03)
+      ctx.fill()
+    }
+  }
+  palm(0.41, 0.22, -0.035, 1)
+  palm(0.455, 0.15, 0.02, 0.8)
+  palm(0.585, 0.19, 0.04, 0.92)
+
+  // one saguaro on the right
+  const cx = X(0.73)
+  const cw = u * 0.022
+  ctx.lineWidth = cw
+  ctx.beginPath()
+  ctx.moveTo(cx, gy)
+  ctx.lineTo(cx, Y(0.16))
+  ctx.stroke()
+  ctx.lineWidth = cw * 0.75
+  ctx.beginPath()
+  ctx.moveTo(cx, Y(0.06))
+  ctx.lineTo(cx - u * 0.035, Y(0.06))
+  ctx.lineTo(cx - u * 0.035, Y(0.115))
+  ctx.moveTo(cx, Y(0.085))
+  ctx.lineTo(cx + u * 0.03, Y(0.085))
+  ctx.lineTo(cx + u * 0.03, Y(0.13))
+  ctx.stroke()
+
+  // ground line
   ctx.fillStyle = "rgba(0,0,0,0.85)"
   ctx.fillRect(0, gy - 1, w, 2)
 }
