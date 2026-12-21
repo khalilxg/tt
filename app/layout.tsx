@@ -2,6 +2,7 @@ import type React from "react"
 import "@/styles/globals.css"
 import "./landing.css"
 import "./landing-pages.css"
+import "./theme-ngo.css"
 import { Inter } from "next/font/google"
 import localFont from "next/font/local"
 import type { Metadata, Viewport } from "next"
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#ff3131",
+  themeColor: "#f2e7da",
 }
 
 export default function RootLayout({

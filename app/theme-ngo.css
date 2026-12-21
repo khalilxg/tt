@@ -1,0 +1,273 @@
+/* ==========================================================================
+   NGO theme: warm, human, photo-led, calm.
+   Loaded after landing.css and landing-pages.css; it only overrides.
+   Cream and sand backgrounds, dark ink text, AIBC red as the accent
+   (a slightly deeper red where white text sits on it, for readable contrast),
+   rounded cards and pill buttons, photos in their own colours, little motion.
+   ========================================================================== */
+
+:root {
+    --ngo-cream: #fbf6ef;
+    --ngo-sand: #f2e7da;
+    --ngo-ink: #2a2320;
+    --ngo-red: #d7262d; /* white text on it: about 5:1 */
+    --ngo-clay: #b8232a; /* footer: white text about 6:1 */
+    --ngo-radius: 22px;
+    --ngo-radius-sm: 14px;
+
+    --color-selection-text: var(--ngo-cream);
+    --color-selection-background: var(--ngo-red);
+}
+
+/* ---------------------------------------------------------------- section themes */
+
+:where(.loco) [data-theme="white"] {
+    --color-text: var(--ngo-ink);
+    --color-background: var(--ngo-cream);
+}
+
+:where(.loco) [data-theme="red"] {
+    --color-text: var(--ngo-ink);
+    --color-background: var(--ngo-sand);
+}
+
+:where(.loco) [data-theme="black"] {
+    --color-text: var(--ngo-cream);
+    --color-background: var(--ngo-ink);
+}
+
+:where(.loco) .c-footer[data-theme="red"] {
+    --color-text: #fff;
+    --color-background: var(--ngo-clay);
+}
+
+/* header follows the section underneath */
+[data-header-theme="red"] .c-header {
+    --color-header-text: var(--ngo-ink);
+    --color-header-background: var(--ngo-sand);
+}
+
+[data-header-theme="white"] .c-header {
+    --color-header-text: var(--ngo-ink);
+    --color-header-background: var(--ngo-cream);
+}
+
+[data-header-theme="black"] .c-header {
+    --color-header-text: var(--ngo-cream);
+    --color-header-background: var(--ngo-ink);
+}
+
+/* the mark and small labels carry the brand red */
+:where(.loco) .c-aibc-mark,
+[data-theme] .c-aibc-mark {
+    color: var(--ngo-red);
+}
+
+:where(.loco) [data-theme="black"] .c-aibc-mark {
+    color: #ff5a5f;
+}
+
+:where(.loco) :is([data-theme="white"], [data-theme="red"]) :is(.c-text.-label-small, .c-story_fact dt, .c-faq_q::after) {
+    color: var(--ngo-red);
+}
+
+:where(.loco) .c-figure_number,
+:where(.loco) .c-tech_item::after,
+:where(.loco) .c-insights_card:hover .c-insights_title {
+    color: var(--ngo-red);
+}
+
+/* ---------------------------------------------------------------- buttons: pills, red */
+
+:where(.loco) .c-button {
+    --button-color-text: #fff;
+    --button-color-background: var(--ngo-red);
+    --button-color-stroke: var(--ngo-red);
+    --button-hover-color-text: #fff;
+    --button-hover-color-background: var(--ngo-ink);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+:where(.loco) [data-theme="black"] .c-button {
+    --button-hover-color-text: var(--ngo-ink);
+    --button-hover-color-background: var(--ngo-cream);
+}
+
+/* outlined buttons stay outlined, in the text colour */
+:where(.loco) .c-button.-stroke {
+    --button-color-text: var(--color-text);
+    --button-color-background: transparent;
+    --button-color-stroke: var(--color-text);
+    --button-hover-color-text: var(--color-background);
+    --button-hover-color-background: var(--color-text);
+}
+
+:where(.loco) .c-lang_btn,
+:where(.loco) .c-picker_chip,
+:where(.loco) .c-story_tags li,
+:where(.loco) .c-chips > * {
+    border-radius: 999px;
+}
+
+/* ---------------------------------------------------------------- photos and cards */
+
+:where(.loco) .c-media {
+    border-radius: var(--ngo-radius);
+}
+
+/* photos keep their own colours: no grey, no red wash */
+:where(.loco) .c-media img {
+    filter: none;
+}
+
+:where(.loco) .c-media::after {
+    display: none;
+}
+
+/* no parallax inside photos: calm and no gaps */
+:where(.loco) .c-media_inner[data-scroll-speed] {
+    transform: none !important;
+    top: 0;
+    height: 100%;
+}
+
+:where(.loco) :is(.c-catalog_item, .c-projects_item, .c-applist_item, .c-post, .c-steps_item, .c-timeline_item, .c-rows_item, .c-faq_item, .c-story_fact, .c-features-grid_cell_inner, .c-form_field input, .c-form_field textarea, .c-form_field select, .c-picker) {
+    border-radius: var(--ngo-radius-sm);
+}
+
+:where(.loco) .c-insights_media,
+:where(.loco) .c-hero_photo {
+    border-radius: var(--ngo-radius);
+    overflow: hidden;
+}
+
+/* soft cards on the light sections */
+:where(.loco) [data-theme="white"] :is(.c-catalog_item, .c-projects_item, .c-post) {
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(42, 35, 32, 0.05), 0 8px 24px rgba(42, 35, 32, 0.06);
+    border-color: transparent;
+}
+
+/* FAQ as separate rounded cards */
+:where(.loco) .c-faq_item {
+    border: 0;
+    background: color-mix(in srgb, var(--color-text) 5%, transparent);
+    padding-inline: var(--spacing-sm);
+    margin-bottom: 0.6rem;
+}
+
+:where(.loco) .c-faq_item:last-child {
+    border: 0;
+}
+
+/* ---------------------------------------------------------------- calmer motion */
+
+:where(.loco) .c-tech_track {
+    animation-duration: 90s;
+}
+
+:where(.loco) .c-rotator_dot {
+    animation: none;
+    background: var(--ngo-red);
+}
+
+/* ---------------------------------------------------------------- photo hero */
+
+.c-hero_photo {
+    position: absolute;
+    z-index: 1;
+    margin: 0;
+}
+
+.c-hero_photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.c-hero_photo figcaption {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    padding: 0.45em 0.9em;
+    border-radius: 999px;
+    background: rgba(251, 246, 239, 0.92);
+    color: var(--ngo-ink);
+}
+
+@media (min-width: 700px) {
+    .c-hero_photo {
+        left: var(--grid-margin, 1.25rem);
+        top: calc(var(--header-height, 5rem) + 3svh);
+        width: calc(50% - var(--grid-gutter) - var(--grid-margin, 1.25rem));
+        height: 52svh;
+    }
+}
+
+@media (max-width: 699px) {
+    .c-hero_photo {
+        left: var(--grid-margin, 1rem);
+        right: var(--grid-margin, 1rem);
+        top: 8svh;
+        height: 24svh;
+    }
+}
+
+/* a gentle fade for the rotating line (no scramble) */
+.c-rotator_text {
+    transition: opacity 0.5s ease;
+}
+
+.c-rotator_text.is-out {
+    opacity: 0;
+}
+
+/* ---------------------------------------------------------------- deeper brand red everywhere it is used as a fill */
+
+:root {
+    --color-red: var(--ngo-red);
+}
+
+/* expertise panels: warm clay cards with rounded corners instead of full-bleed red */
+:where(.loco) .c-tool:not(.-flat) {
+    background-color: var(--ngo-clay);
+    color: #fff;
+    border-radius: var(--ngo-radius);
+    margin-inline: var(--grid-margin, 1rem);
+    margin-bottom: var(--spacing-md);
+}
+
+/* fade-in paragraphs: ink on light, cream on dark, white in the footer */
+:where(.loco) .fadeInText.-red,
+:where(.loco) .fadeInText.-white {
+    --color-cta-fadein: rgba(42, 35, 32, 0.28);
+    --color: var(--ngo-ink);
+}
+
+:where(.loco) .fadeInText.-black {
+    --color-cta-fadein: rgba(251, 246, 239, 0.3);
+    --color: var(--ngo-cream);
+}
+
+:where(.loco) .c-footer .fadeInText {
+    --color-cta-fadein: rgba(255, 255, 255, 0.45);
+    --color: #fff;
+}
+
+/* calm and readable from the start: no scroll-driven fade on paragraphs */
+:where(.loco) .fadeInText:is(.-red, .-white, .-black) {
+    --color-cta-fadein: var(--color);
+}
+
+/* faint helper text: readable on cream and sand */
+:where(.loco) :is([data-theme="white"], [data-theme="red"]) :is(.u-opacity-70, .c-article_by, .c-picker_label) {
+    opacity: 1;
+    color: color-mix(in srgb, var(--ngo-ink) 78%, transparent);
+}
+
+/* app names in the logo blue: a lighter blue on the dark sections */
+:where(.loco) [data-theme="black"] .c-catalog_apps {
+    color: #7ccfff;
+}
