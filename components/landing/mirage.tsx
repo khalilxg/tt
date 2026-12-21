@@ -1,7 +1,7 @@
 "use client"
 
 /*
- * Mirage: the AIBC mark (black monolith with its blue stripe) and a pale sun stand on a
+ * Mirage: a small distant skyline (the AIBC mark is one of its towers) and a big pale sun on a
  * horizon. Hot air makes them shimmer, and a squashed, wavering upside-down reflection
  * appears below the horizon, the way a desert mirage does.
  *
@@ -59,23 +59,37 @@ function drawScene(ctx: CanvasRenderingContext2D, w: number, h: number, horizon:
   const gy = h * (1 - horizon) // canvas y of the horizon (canvas y grows downward)
   const u = Math.min(w, h)
 
-  // pale sun behind the mark
-  const sx = w * 0.62
-  const sy = gy - u * 0.34
-  const sr = u * 0.2
+  // big pale sun, low on the horizon
+  const sx = w * 0.56
+  const sy = gy - u * 0.2
+  const sr = u * 0.3
   const g = ctx.createRadialGradient(sx, sy, sr * 0.2, sx, sy, sr)
   g.addColorStop(0, "rgba(255,255,255,0.95)")
-  g.addColorStop(0.72, "rgba(255,255,255,0.85)")
+  g.addColorStop(0.75, "rgba(255,255,255,0.8)")
   g.addColorStop(1, "rgba(255,255,255,0)")
   ctx.fillStyle = g
   ctx.beginPath()
   ctx.arc(sx, sy, sr, 0, Math.PI * 2)
   ctx.fill()
 
-  // the AIBC mark as a monolith standing on the horizon (proportions of the logo mark, 76 × 170)
-  const mh = u * 0.52
+  // a small, distant skyline of slim towers; the AIBC mark (76 × 170, blue stripe) is one of them
+  const towers: [number, number, number][] = [
+    // x (share of width), height (share of u), width (share of u)
+    [0.2, 0.1, 0.035],
+    [0.25, 0.16, 0.03],
+    [0.3, 0.08, 0.05],
+    [0.47, 0.13, 0.04],
+    [0.52, 0.07, 0.06],
+    [0.66, 0.11, 0.035],
+    [0.71, 0.18, 0.028],
+    [0.76, 0.09, 0.045],
+  ]
+  ctx.fillStyle = "#000"
+  for (const [x, th, tw] of towers) ctx.fillRect(w * x, gy - u * th, u * tw, u * th)
+
+  const mh = u * 0.24
   const mw = (mh * 76) / 170
-  const mx = w * 0.4 - mw / 2
+  const mx = w * 0.385
   ctx.fillStyle = "#000"
   ctx.fillRect(mx, gy - mh, mw, mh)
   ctx.fillStyle = "#38B6FF"
