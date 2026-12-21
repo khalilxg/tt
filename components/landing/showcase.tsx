@@ -6,7 +6,7 @@
  * Locomotive look: same type, same red / black / white, same scroll behaviour.
  */
 
-import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { useEffect, useState, type CSSProperties } from "react"
 import { appCategories } from "./apps"
 import { articleMeta, articles } from "./articles"
 import { useLang } from "./i18n"
@@ -21,7 +21,6 @@ export const APP_COUNT = new Set(appCategories.flatMap((c) => c.apps.map((a) => 
 export function HeroRotator() {
   const { t } = useLang()
   const items = t.home.showcase.rotate
-  const ref = useRef<HTMLSpanElement>(null)
   const [i, setI] = useState(0)
 
   useEffect(() => {
@@ -30,27 +29,25 @@ export function HeroRotator() {
     return () => window.clearInterval(id)
   }, [items.length])
 
+  // soft fade between lines (no scramble: calmer, always readable)
+  const [shown, setShown] = useState(0)
+  const [out, setOut] = useState(false)
   useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    let cancelled = false
-    ;(async () => {
-      const [{ default: gsap }, { ScrambleTextPlugin }] = await Promise.all([import("gsap"), import("gsap/ScrambleTextPlugin")])
-      if (cancelled) return
-      gsap.registerPlugin(ScrambleTextPlugin)
-      gsap.to(el, { scrambleText: { text: items[i], chars: "lowerCase", speed: 0.5, revealDelay: 0.2 }, duration: 1.1, ease: "none" })
-    })()
-    return () => {
-      cancelled = true
-    }
-  }, [i, items])
+    if (i === shown) return
+    setOut(true)
+    const id = window.setTimeout(() => {
+      setShown(i)
+      setOut(false)
+    }, 500)
+    return () => window.clearTimeout(id)
+  }, [i, shown])
 
   return (
     <p className="c-rotator c-text -body-medium">
       <span className="u-screen-reader-text">{items.join(" ")}</span>
       <span className="c-rotator_dot" aria-hidden="true" />
-      <span className="c-rotator_text" ref={ref} aria-hidden="true">
-        {items[0]}
+      <span className={`c-rotator_text${out ? " is-out" : ""}`} aria-hidden="true">
+        {items[shown]}
       </span>
     </p>
   )

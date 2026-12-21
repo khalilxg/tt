@@ -10,7 +10,6 @@
 import type { CSSProperties, ReactNode } from "react"
 import { sectorUrls } from "./content"
 import { useT } from "./i18n"
-import { Mirage } from "./mirage"
 import { FeaturedStory, HeroRotator, Insights, TechAndFigure } from "./showcase"
 import { Button, FadeText, HeroTitle, Icon, Link, List, Mark, SectionHeading, Shell, ThemeToggler } from "./kit"
 
@@ -103,7 +102,9 @@ export default function AibcLanding() {
             <ThemeToggler hero />
             <div className="c-hero">
               <div className="c-hero_sticky">
-                <Mirage className="c-hero_mirage" />
+                <figure className="c-hero_photo">
+                  <img src="/teamred-hd.jpg" alt="" width={1476} height={830} fetchPriority="high" />
+                </figure>
                 <div className="c-hero_main">
                   <div className="c-hero_heading">
                     <HeroTitle />
