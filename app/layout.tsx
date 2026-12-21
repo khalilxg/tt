@@ -3,6 +3,7 @@ import "@/styles/globals.css"
 import "./landing.css"
 import "./landing-pages.css"
 import "./theme-ngo.css"
+import "./theme-foundation.css"
 import { Inter } from "next/font/google"
 import localFont from "next/font/local"
 import type { Metadata, Viewport } from "next"
@@ -25,6 +26,17 @@ const aibcDisplay = localFont({
 const aibcSerif = localFont({
   src: "./fonts/BricolageGrotesque-Variable.woff2",
   variable: "--font-aibc-serif",
+  weight: "200 800",
+  display: "swap",
+})
+
+// Editorial serif for headlines (Newsreader, SIL OFL)
+const aibcEditorial = localFont({
+  src: [
+    { path: "./fonts/Newsreader-Variable.woff2", style: "normal" },
+    { path: "./fonts/Newsreader-Italic-Variable.woff2", style: "italic" },
+  ],
+  variable: "--font-aibc-editorial",
   weight: "200 800",
   display: "swap",
 })
@@ -55,7 +67,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="fr" className={`${aibcDisplay.variable} ${aibcSerif.variable}`} suppressHydrationWarning>
+    <html lang="fr" className={`${aibcDisplay.variable} ${aibcSerif.variable} ${aibcEditorial.variable}`} suppressHydrationWarning>
       <head>
         <JsonLd data={siteGraph} />
         {/* Photos come from these servers: open the connection early */}

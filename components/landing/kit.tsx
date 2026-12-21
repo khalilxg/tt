@@ -603,13 +603,11 @@ export function Header() {
             {t.common.menu}
           </button>
         </div>
-        <div className="c-header_col">
-          <Link className="c-text -body-regular u-hover-underline" href="/consultation" aria-current={current("/consultation")}>
-            <span data-module-hover-shuffle>{t.common.consultation}</span>
-            <span className="u-external-icon">↗</span>
-          </Link>
+        <div className="c-header_col -end">
           <LangSwitch className="u-hidden-md" />
-          <p className="u-hidden-md">©{year}</p>
+          <Link className="f-btn -primary -small" href={`/consultation?subject=${encodeURIComponent(t.common.partner)}#formulaire`}>
+            {t.common.partner}
+          </Link>
         </div>
       </header>
 
@@ -659,78 +657,77 @@ const FOOTER_COLUMNS: (AppCategorySlug | "server" | "all")[][] = [
 export function Footer({ thanks }: { thanks?: string }) {
   const t = useT()
   const { lang } = useLang()
+  const F = t.common.footer
   thanks = thanks ?? t.common.thanks
+  const partner = `/consultation?subject=${encodeURIComponent(t.common.partner)}#formulaire`
+  const appLinks = FOOTER_COLUMNS.flat().map((slug) => ({
+    href: slug === "all" ? "/apps" : slug === "server" ? "/apps#serveur" : `/apps/${slug}`,
+    label: slug === "all" ? t.apps.category.ctaAll : slug === "server" ? t.apps.server.label : t.apps.cats[slug].title,
+  }))
   return (
-    <footer className="u-relative c-footer o-container u-padding-top-sm" data-theme="red">
+    <footer className="u-relative c-footer f-footer" data-theme="red">
       <ThemeToggler />
-
-      <nav className="c-footer_attributes o-grid -cols" aria-label={t.apps.catalog.label}>
-        {FOOTER_COLUMNS.map((col, i) => (
-          <div data-scroll data-scroll-position="end" data-scroll-call="randomize" key={i}>
-            {col.map((slug) => {
-              const href = slug === "all" ? "/apps" : slug === "server" ? "/apps#serveur" : `/apps/${slug}`
-              const label = slug === "all" ? t.apps.category.ctaAll : slug === "server" ? t.apps.server.label : t.apps.cats[slug].title
-              return (
-                <p key={slug}>
-                  <Link className="u-hover-underline" href={href}>
-                    {label}
-                  </Link>
-                </p>
-              )
-            })}
-          </div>
-        ))}
-      </nav>
-
-      <div className="o-grid -cols u-padding-top-lg">
-        <p
-          data-module-mask-lines
-          data-scroll
-          data-scroll-event-progress="progressEvent"
-          data-scroll-position="start, end"
-          data-scroll-offset="100px, 75%"
-          className="c-footer_thanks c-hero_title c-heading -h1"
-        >
-          {thanks}
-        </p>
+      <div className="o-container f-footer_band">
+        <p className="f-eyebrow">{thanks}</p>
+        <p className="f-footer_title">{F.bandTitle}</p>
+        <div className="f-actions">
+          <Link className="f-btn -light" href={partner}>
+            {t.common.partner}
+          </Link>
+          <Link className="f-btn -outline-light" href="/consultation#formulaire">
+            {t.common.ctaConsult}
+          </Link>
+        </div>
       </div>
 
-      <div className="c-hero_main -footer u-padding-bottom-lg">
-        <div className="c-hero_heading">
-          <HeroTitle footer as="p" />
-          <p className="c-text -body-regular c-footer_website" data-scroll data-scroll-position="end" data-scroll-repeat>
-            {t.common.writeUs}{" "}
-            <a className="u-hover-underline" href={`mailto:${general.email}`} data-module-hover-shuffle>
-              {general.email}
-            </a>
-            <br />
-            {t.common.locations}
-          </p>
-          <nav className="c-text -body-regular c-footer_solutions" aria-label={solutionLabels[lang].section}>
-            <span className="c-footer_solutions_label">{solutionLabels[lang].section} :</span>
+      <div className="f-footer_cols" data-theme="black">
+        <div className="o-container f-footer_grid">
+          <div className="f-footer_brand">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/aibc-logo-square.png" alt="AIBC" width={56} height={56} loading="lazy" />
+            <p>{F.mission}</p>
+          </div>
+          <nav aria-label={F.solutions}>
+            <p className="f-footer_head">{F.solutions}</p>
             {solutionMeta.map((m) => (
-              <Link key={m.slug} className="u-hover-underline" href={`/solutions/${m.slug}`}>
+              <Link key={m.slug} href={`/solutions/${m.slug}`}>
                 {solutions[lang][m.slug].name}
               </Link>
             ))}
           </nav>
-          <p className="c-text -body-regular c-footer_social" data-scroll data-scroll-position="end" data-scroll-repeat>
-            {t.common.follow} :{" "}
-            <a className="u-hover-underline" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+          <nav aria-label={F.apps}>
+            <p className="f-footer_head">{F.apps}</p>
+            {appLinks.map((l) => (
+              <Link key={l.href} href={l.href}>
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+          <nav aria-label={F.company}>
+            <p className="f-footer_head">{F.company}</p>
+            {navHrefs.map((href, i) => (
+              <Link key={href} href={href}>
+                {t.common.nav[i]}
+              </Link>
+            ))}
+            <Link href="/consultation">{t.common.consultation}</Link>
+          </nav>
+          <div>
+            <p className="f-footer_head">{F.contact}</p>
+            <a href={`mailto:${general.email}`}>{general.email}</a>
+            <p>{t.common.locations}</p>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
               LinkedIn ↗
             </a>
-          </p>
+            <LangSwitch />
+          </div>
         </div>
-        <nav className="c-hero_nav" aria-label="Contact">
-          <ul className="c-hero_links">
-            <li className="c-hero_links_item">
-              <Button label={t.common.ctaConsult} icon="arrow-right" href="/consultation" />
-            </li>
-            <li className="c-hero_links_item">
-              <Button label={t.common.ctaWrite} icon="mail" href={`mailto:${general.email}`} stroke />
-            </li>
-          </ul>
-        </nav>
+        <div className="o-container f-footer_legal">
+          <p>
+            © {year} AIBC. {F.rights}
+          </p>
+          <p>web.aibc.tn</p>
+        </div>
       </div>
     </footer>
   )

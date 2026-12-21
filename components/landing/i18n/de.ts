@@ -5,6 +5,16 @@ const de: Dict = {
   langName: "Deutsch",
 
   common: {
+    partner: "Partner werden",
+    footer: {
+      bandTitle: "Gestalten wir gemeinsam eine nachhaltige digitale Transformation.",
+      mission: "AIBC berät Institutionen und Unternehmen und liefert und betreibt anschließend ihre digitalen Systeme.",
+      solutions: "Lösungen",
+      apps: "Anwendungen",
+      company: "AIBC",
+      contact: "Kontakt",
+      rights: "Alle Rechte vorbehalten.",
+    },
     tagline: "Digitale Transformation",
     locations: "Tunesien · International",
     nav: ["Private Cloud", "Web & Cloud", "Apps", "KI & Daten", "Fallstudien", "Blog"],
@@ -35,6 +45,34 @@ const de: Dict = {
   },
 
   home: {
+    foundation: {
+      eyebrow: "Digitale Beratung und Services",
+      title: "Sichere, souveräne digitale Infrastruktur für jede Organisation.",
+      dek: "Von Tunesien aus berät AIBC Institutionen und Unternehmen und liefert und betreibt anschließend ihre Systeme: Private Cloud, Anwendungen, Sicherheit und Hardware. Ein Partner, vom ersten Gespräch bis zum Betrieb.",
+      discover: "Unsere Arbeit entdecken",
+      caption: "Von Tunis aus, für Organisationen in Tunesien und international.",
+      missionLabel: "Unsere Mission",
+      mission: "Wir sind überzeugt: Jede Organisation, gleich welcher Größe, verdient verlässliche digitale Werkzeuge, geschützte Daten und die Kontrolle über ihre eigene Infrastruktur.",
+      missionSign: "Das AIBC-Team",
+      areasLabel: "Unsere Handlungsfelder",
+      areasTitle: "Wo wir wirken",
+      more: "Mehr erfahren",
+      areas: [
+        { title: "Beratung und Transformation", text: "Eine Bestandsaufnahme, eine bewertete Roadmap und Begleitung bei jedem Schritt." },
+        { title: "Private Cloud und Hosting", text: "Ihre Websites, Anwendungen und Daten auf dedizierter Infrastruktur, gesichert und überwacht." },
+        { title: "Anwendungen und ERP", text: "ERP, E-Commerce, CRM und Fachanwendungen, auf Ihrem Server geliefert und von unseren Teams betrieben." },
+        { title: "Sicherheit und Verschlüsselung", text: "Verschlüsselte Verbindungen, kontrollierte Zugriffe, getestete Backups und laufende Überwachung." },
+      ],
+      impactLabel: "In Zahlen",
+      impactTitle: "Unsere Arbeit, einfach erklärt",
+      impact: [
+        "Anwendungen, bereit für Ihren Server",
+        "Komplettlösungen, von der Website bis zum ERP",
+        "Arbeitssprachen: Französisch, Englisch, Deutsch",
+        "Ansprechpartner, von der Beratung bis zum Betrieb",
+      ],
+      storyLabel: "Fallstudie",
+    },
     showcase: {
       feed: {
         label: "Neuigkeiten",
