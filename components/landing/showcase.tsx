@@ -1,0 +1,191 @@
+"use client"
+
+/*
+ * Homepage sections inspired by large digital-agency homepages (rotating hero messages, a
+ * featured story, insights, a technologies band and one figure), drawn in AIBC's
+ * Locomotive look: same type, same red / black / white, same scroll behaviour.
+ */
+
+import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { appCategories } from "./apps"
+import { articleMeta, articles } from "./articles"
+import { useLang } from "./i18n"
+import { Button, Link, Media, ThemeToggler } from "./kit"
+import { sectors } from "./sectors"
+
+/** Unique apps in the catalogue (an app can sit in several categories). */
+export const APP_COUNT = new Set(appCategories.flatMap((c) => c.apps.map((a) => a.name))).size
+
+/* ---------------------------------------------------------------- rotating hero line */
+
+export function HeroRotator() {
+  const { t } = useLang()
+  const items = t.home.showcase.rotate
+  const ref = useRef<HTMLSpanElement>(null)
+  const [i, setI] = useState(0)
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const id = window.setInterval(() => setI((v) => (v + 1) % items.length), 3200)
+    return () => window.clearInterval(id)
+  }, [items.length])
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    let cancelled = false
+    ;(async () => {
+      const [{ default: gsap }, { ScrambleTextPlugin }] = await Promise.all([import("gsap"), import("gsap/ScrambleTextPlugin")])
+      if (cancelled) return
+      gsap.registerPlugin(ScrambleTextPlugin)
+      gsap.to(el, { scrambleText: { text: items[i], chars: "lowerCase", speed: 0.5, revealDelay: 0.2 }, duration: 1.1, ease: "none" })
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [i, items])
+
+  return (
+    <p className="c-rotator c-text -body-medium">
+      <span className="u-screen-reader-text">{items.join(" ")}</span>
+      <span className="c-rotator_dot" aria-hidden="true" />
+      <span className="c-rotator_text" ref={ref} aria-hidden="true">
+        {items[0]}
+      </span>
+    </p>
+  )
+}
+
+/* ---------------------------------------------------------------- featured story */
+
+export function FeaturedStory() {
+  const { t } = useLang()
+  const s = t.home.showcase
+  const study = t.cases.studies[0]
+  const finance = sectors.find((x) => x.slug === "finance")!
+  return (
+    <section className="u-relative o-container c-story u-padding-top-xl u-padding-bottom-2xl" data-theme="black">
+      <ThemeToggler offset="100%" />
+      <div className="c-story_grid">
+        <div className="c-story_text">
+          <p className="c-text -label-small c-story_label">
+            <span className="u-glyph" aria-hidden="true">🔹</span> {s.storyLabel}
+          </p>
+          <h2 className="c-heading -h2 c-story_title" data-scroll data-scroll-offset="10%">
+            {study.title}
+          </h2>
+          <p className="c-text -body-regular c-story_note">{s.storyNote} · {study.client.split(":").pop()?.trim()}</p>
+          <dl className="c-story_facts">
+            <div className="c-story_fact" data-scroll data-scroll-offset="10%">
+              <dt className="c-text -label-small">{t.cases.challenge}</dt>
+              <dd className="c-text -body-medium">{study.challenge}</dd>
+            </div>
+            <div className="c-story_fact" data-scroll data-scroll-offset="10%">
+              <dt className="c-text -label-small">{s.approach}</dt>
+              <dd className="c-text -body-medium">{study.result}</dd>
+            </div>
+          </dl>
+          <ul className="c-story_tags">
+            {study.tags.map((tag) => (
+              <li className="c-text -label-small" key={tag}>
+                {tag}
+              </li>
+            ))}
+          </ul>
+          <div className="u-margin-top-md">
+            <Button label={s.storyCta} href="/case-studies" icon="arrow-right" stroke />
+          </div>
+        </div>
+        <div className="c-story_media">
+          <Media src={finance.images[1]} alt="" ratio="4 / 5" sizes="(min-width: 1000px) 45vw, 100vw" />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------------- insights */
+
+export function Insights() {
+  const { lang, t } = useLang()
+  const s = t.home.showcase
+  const locale = lang === "fr" ? "fr-FR" : lang === "de" ? "de-DE" : "en-GB"
+  return (
+    <section className="u-relative o-container c-insights u-padding-top-xl u-padding-bottom-2xl" data-theme="black">
+      <ThemeToggler offset="100%" />
+      <div className="c-insights_head">
+        <p className="c-text -label-small">
+          <span className="u-glyph" aria-hidden="true">🔹</span> {s.insightsLabel}
+        </p>
+        <h2 className="c-heading -h2">{s.insightsTitle}</h2>
+        <Link className="c-text -body-regular u-hover-underline c-insights_all" href="/blog">
+          {s.insightsCta} ↗
+        </Link>
+      </div>
+      <ul className="c-insights_list">
+        {articleMeta.slice(0, 3).map((m, i) => {
+          const a = articles[lang][m.slug]
+          return (
+            <li className="c-insights_item" style={{ "--index": i } as CSSProperties} key={m.slug} data-scroll data-scroll-offset="10%">
+              <Link className="c-insights_card" href={`/blog/${m.slug}`}>
+                <span className="c-insights_media">
+                  <Media src={m.image} alt="" ratio="4 / 3" speed="0" sizes="(min-width: 1000px) 30vw, 100vw" />
+                </span>
+                <span className="c-text -label-small c-insights_meta">
+                  {a.category} · {new Date(m.date).toLocaleDateString(locale, { year: "numeric", month: "short" })} · {m.minutes} {s.minutes}
+                </span>
+                <span className="c-heading -h3 c-insights_title">{a.title}</span>
+                <span className="c-text -body-regular c-insights_lead">{a.lead}</span>
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------------- technologies + figure */
+
+const TECH = [
+  "Next.js", "React", "Node.js", "Flutter", "Odoo", "Dolibarr", "WordPress", "WooCommerce", "Nextcloud",
+  "PostgreSQL", "Docker", "Kubernetes", "Proxmox", "AWS", "Azure", "Google Cloud", "n8n", "Python",
+]
+
+export function TechAndFigure() {
+  const { t } = useLang()
+  const s = t.home.showcase
+  return (
+    <section className="u-relative c-tech u-padding-top-xl u-padding-bottom-2xl" data-theme="white">
+      <ThemeToggler offset="100%" />
+      <div className="o-container">
+        <p className="c-text -label-small">
+          <span className="u-glyph" aria-hidden="true">🔹</span> {s.techLabel}
+        </p>
+      </div>
+      <div className="c-tech_band" aria-label={s.techLabel}>
+        {[0, 1].map((k) => (
+          <ul className="c-tech_track" key={k} aria-hidden={k === 1 ? true : undefined}>
+            {TECH.map((name) => (
+              <li className="c-heading -h3 c-tech_item" key={name}>
+                {name}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+      <div className="o-container c-figure">
+        <p className="c-figure_number" data-scroll data-scroll-offset="10%">
+          {APP_COUNT}
+        </p>
+        <div className="c-figure_text">
+          <p className="c-heading -h3">{s.statLead}</p>
+          <p className="c-text -body-medium u-margin-top-2xs">{s.statText}</p>
+          <div className="u-margin-top-md">
+            <Button label={s.statCta} href="/apps" icon="arrow-right" />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

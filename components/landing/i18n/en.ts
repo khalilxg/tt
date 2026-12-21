@@ -35,6 +35,21 @@ const en: Dict = {
   },
 
   home: {
+    showcase: {
+      rotate: ["Sovereign private cloud.", "Apps delivered in one click.", "AI applied to your data.", "Custom software, operated."],
+      storyLabel: "Featured scenario",
+      storyNote: "Illustrative scenario, not a client reference",
+      approach: "Our approach",
+      storyCta: "See the scenarios",
+      insightsLabel: "Perspectives",
+      insightsTitle: "What we are seeing",
+      insightsCta: "All articles",
+      minutes: "min read",
+      techLabel: "Technologies we deploy",
+      statLead: "ready-made apps",
+      statText: "deployable in one click on your dedicated server: secured, backed up and operated by our teams and AI agents.",
+      statCta: "Explore the catalogue",
+    },
     heroLines: ["AIBC®", "Digital"],
     description:
       "AIBC drives your digital transformation: private cloud, AI & data, web solutions and automation. Secure, tailored, and clear to your teams.",

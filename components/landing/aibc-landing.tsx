@@ -10,6 +10,8 @@
 import type { CSSProperties, ReactNode } from "react"
 import { sectorUrls } from "./content"
 import { useT } from "./i18n"
+import { Mirage } from "./mirage"
+import { FeaturedStory, HeroRotator, Insights, TechAndFigure } from "./showcase"
 import { Button, FadeText, HeroTitle, Icon, Link, List, Mark, SectionHeading, Shell, ThemeToggler } from "./kit"
 
 // Homepage services -> their pages, in the same order as `home.services`
@@ -101,6 +103,7 @@ export default function AibcLanding() {
             <ThemeToggler hero />
             <div className="c-hero">
               <div className="c-hero_sticky">
+                <Mirage className="c-hero_mirage" />
                 <div className="c-hero_main">
                   <div className="c-hero_heading">
                     <HeroTitle />
@@ -112,6 +115,7 @@ export default function AibcLanding() {
                         <span className="u-glyph" aria-hidden="true">🔹</span>
                         <span>{t.common.locations}</span>
                       </p>
+                      <HeroRotator />
                     </div>
                   </div>
                   <HeroLinks />
@@ -169,6 +173,9 @@ export default function AibcLanding() {
               </div>
             </div>
           </section>
+
+          {/* ---------------- Featured story (black) ---------------- */}
+          <FeaturedStory />
 
           {/* ---------------- Expertises (red) ---------------- */}
           <section className="u-relative u-clipped u-padding-bottom-2xl" data-theme="red">
@@ -340,6 +347,10 @@ export default function AibcLanding() {
               <List items={h.sectors.items.map((it, i) => ({ ...it, url: sectorUrls[i] }))} modifier="-showcase" link />
             </div>
           </section>
+
+          {/* ---------------- Insights (black) + technologies and figure (white) ---------------- */}
+          <Insights />
+          <TechAndFigure />
 
     </Shell>
   )

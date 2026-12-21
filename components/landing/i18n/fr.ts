@@ -34,6 +34,21 @@ const fr = {
   },
 
   home: {
+    showcase: {
+      rotate: ["Cloud privé souverain.", "Apps livrées en un clic.", "IA appliquée à vos données.", "Logiciels sur mesure, opérés."],
+      storyLabel: "Scénario à la une",
+      storyNote: "Scénario illustratif, sans référence client",
+      approach: "Notre approche",
+      storyCta: "Voir les scénarios",
+      insightsLabel: "Perspectives",
+      insightsTitle: "Ce que nous observons",
+      insightsCta: "Tous les articles",
+      minutes: "min de lecture",
+      techLabel: "Technologies que nous déployons",
+      statLead: "applications prêtes",
+      statText: "à déployer en un clic sur votre serveur dédié : sécurisées, sauvegardées et opérées par nos équipes et nos agents IA.",
+      statCta: "Explorer le catalogue",
+    },
     heroLines: ["AIBC®", "Digital"],
     description:
       "AIBC accompagne votre transformation digitale : Cloud privé, IA & Data, solutions web et automatisation. Sécurisé, sur mesure, et compréhensible par vos équipes.",
