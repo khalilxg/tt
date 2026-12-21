@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import AibcLanding from "@/components/landing/aibc-landing"
+import AibcLanding from "@/components/landing/foundation-home"
 import { pageMetadata } from "@/components/landing/seo"
 import { JsonLd, pageGraph } from "@/components/landing/structured-data"
 import { PREFIXED_LANGS, type Lang } from "@/components/landing/i18n/paths"

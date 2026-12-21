@@ -1,0 +1,653 @@
+/* ==========================================================================
+   Foundation-editorial layer (after theme-ngo.css).
+   Serif headlines everywhere, generous whitespace, a single red call to action,
+   code-drawn illustrations in rounded frames, a calm editorial footer.
+   ========================================================================== */
+
+:root {
+    --f-serif: var(--font-aibc-editorial), "Newsreader", Georgia, "Times New Roman", serif;
+    --f-sans: var(--font-aibc-display), "Inter Tight", system-ui, sans-serif;
+    --f-max: 76rem;
+}
+
+/* ---------------------------------------------------------------- serif headlines across the site */
+
+:where(.loco) :is(.c-heading, .c-hero_title, .c-heading-serif, .c-sticky-heading_title, .c-rail_item, .c-figure_number, .c-tool_title, .c-steps_title, .c-case_title, .c-article_title, .c-faq_q) {
+    font-family: var(--f-serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+}
+
+:where(.loco) .c-hero_title {
+    line-height: 0.95;
+}
+
+/* ---------------------------------------------------------------- shared pieces */
+
+.f-eyebrow {
+    font-family: var(--f-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ngo-red);
+}
+
+[data-theme="black"] .f-eyebrow,
+.f-footer .f-eyebrow {
+    color: #ff8a8e;
+}
+
+.f-display {
+    font-family: var(--f-serif);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 6.2vw, 5.8rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    max-width: 17ch;
+    margin-top: 1.25rem;
+    text-wrap: balance;
+}
+
+.f-h2 {
+    font-family: var(--f-serif);
+    font-weight: 400;
+    font-size: clamp(2rem, 4.2vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    max-width: 20ch;
+    text-wrap: balance;
+}
+
+.f-h3 {
+    font-family: var(--f-serif);
+    font-weight: 500;
+    font-size: clamp(1.4rem, 2vw, 1.75rem);
+    line-height: 1.15;
+}
+
+.f-dek {
+    max-width: 40rem;
+    margin-top: 1.5rem;
+    font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+    line-height: 1.5;
+    opacity: 0.88;
+}
+
+.f-body {
+    max-width: 38rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.f-label {
+    margin-top: 1.5rem;
+    margin-bottom: 0.35rem;
+    font-family: var(--f-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ngo-red);
+}
+
+.f-note {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    font-style: italic;
+    font-family: var(--f-serif);
+    opacity: 0.75;
+}
+
+.f-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 2rem;
+}
+
+.f-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.1rem;
+    padding: 0.8em 1.6em;
+    border-radius: 999px;
+    font-family: var(--f-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.f-btn:hover {
+    transform: translateY(-1px);
+}
+
+.f-btn.-primary {
+    background: var(--ngo-red);
+    color: #fff;
+}
+
+.f-btn.-primary:hover {
+    background: var(--ngo-ink);
+}
+
+.f-btn.-small {
+    min-height: 2.5rem;
+    padding: 0.55em 1.2em;
+    font-size: 0.9rem;
+}
+
+.f-btn.-light {
+    background: var(--ngo-cream);
+    color: var(--ngo-ink);
+}
+
+.f-btn.-light:hover {
+    background: #fff;
+}
+
+.f-btn.-outline-light {
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    color: #fff;
+}
+
+.f-btn.-outline-light:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.f-link {
+    font-family: var(--f-sans);
+    font-weight: 600;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
+    text-decoration-color: var(--ngo-red);
+}
+
+.f-link:hover {
+    color: var(--ngo-red);
+}
+
+.f-section-head {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.f-narrow {
+    max-width: 58rem;
+}
+
+/* ---------------------------------------------------------------- header */
+
+:where(.loco) .c-header_col.-end {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1rem;
+}
+
+@media (max-width: 699px) {
+    :where(.loco) .c-header .f-btn.-small {
+        min-height: 2.1rem;
+        padding: 0.4em 0.9em;
+        font-size: 0.8rem;
+    }
+}
+
+/* ---------------------------------------------------------------- hero */
+
+.f-hero {
+    padding-top: calc(var(--header-height, 4rem) + clamp(3rem, 9vh, 7rem));
+    padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+@media (max-width: 699px) {
+    .f-hero {
+        padding-top: 6.5rem;
+    }
+}
+
+.f-map {
+    margin-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+.f-map_frame {
+    border-radius: var(--ngo-radius);
+    background: var(--ngo-sand);
+    overflow: hidden;
+    aspect-ratio: 16 / 8;
+}
+
+@media (max-width: 699px) {
+    .f-map_frame {
+        aspect-ratio: 4 / 3;
+    }
+}
+
+.f-map_frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 38% 45%;
+}
+
+.f-caption {
+    margin-top: 0.85rem;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 1rem;
+    opacity: 0.75;
+}
+
+/* ---------------------------------------------------------------- mission */
+
+.f-mission {
+    padding-block: clamp(4rem, 10vw, 8rem);
+}
+
+.f-quote {
+    margin-top: 1.5rem;
+}
+
+.f-quote p {
+    font-family: var(--f-serif);
+    font-weight: 400;
+    font-size: clamp(1.7rem, 3.6vw, 3rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+}
+
+.f-quote p::before {
+    content: "« ";
+    color: var(--ngo-red);
+}
+
+.f-quote p::after {
+    content: " »";
+    color: var(--ngo-red);
+}
+
+:lang(en) .f-quote p::before,
+:lang(de) .f-quote p::before {
+    content: "“";
+}
+
+:lang(en) .f-quote p::after,
+:lang(de) .f-quote p::after {
+    content: "”";
+}
+
+.f-quote footer {
+    margin-top: 1.5rem;
+    font-family: var(--f-sans);
+    font-weight: 600;
+}
+
+.f-quote footer::before {
+    content: "— ";
+}
+
+/* ---------------------------------------------------------------- areas of work */
+
+.f-areas,
+.f-story,
+.f-sectors {
+    padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+.f-cards {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+@media (min-width: 700px) {
+    .f-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    .f-cards {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.f-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: var(--ngo-radius);
+    background: #fff;
+    color: var(--ngo-ink);
+    text-decoration: none;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(42, 35, 32, 0.05), 0 10px 30px rgba(42, 35, 32, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.f-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 2px 4px rgba(42, 35, 32, 0.06), 0 18px 40px rgba(42, 35, 32, 0.1);
+}
+
+.f-card_img {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--ngo-sand);
+}
+
+.f-card_img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.f-card:hover .f-card_img img {
+    transform: scale(1.03);
+}
+
+.f-card_body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+    padding: 1.4rem 1.4rem 1.6rem;
+}
+
+.f-card_text {
+    line-height: 1.5;
+    opacity: 0.85;
+}
+
+.f-card_more {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-weight: 600;
+    color: var(--ngo-red);
+}
+
+/* ---------------------------------------------------------------- figures */
+
+.f-impact {
+    padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+.f-figures {
+    display: grid;
+    gap: 2rem;
+}
+
+@media (min-width: 700px) {
+    .f-figures {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1100px) {
+    .f-figures {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.f-figure {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(251, 246, 239, 0.25);
+}
+
+.f-figure dd {
+    font-family: var(--f-serif);
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 0.9;
+    color: #ff8a8e;
+}
+
+.f-figure dt {
+    max-width: 18rem;
+    font-size: 1.05rem;
+    line-height: 1.45;
+    opacity: 0.85;
+}
+
+/* ---------------------------------------------------------------- case study */
+
+.f-story_grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+}
+
+@media (min-width: 900px) {
+    .f-story_grid {
+        grid-template-columns: 1.05fr 1fr;
+    }
+}
+
+.f-story_img {
+    border-radius: var(--ngo-radius);
+    overflow: hidden;
+    background: var(--ngo-sand);
+}
+
+.f-story_img img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.f-story_text .f-h2 {
+    margin-top: 1rem;
+}
+
+.f-story_text .f-link {
+    display: inline-block;
+    margin-top: 2rem;
+}
+
+/* products/security, sectors and feed headings get the editorial rhythm too */
+:where(.loco) .c-products,
+:where(.loco) .c-feed {
+    padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+/* ---------------------------------------------------------------- footer */
+
+.f-footer {
+    padding: 0;
+}
+
+.f-footer_band {
+    padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+.f-footer_title {
+    max-width: 20ch;
+    margin-top: 1.25rem;
+    font-family: var(--f-serif);
+    font-size: clamp(2.2rem, 5vw, 4.4rem);
+    line-height: 1.03;
+    letter-spacing: -0.015em;
+    color: #fff;
+    text-wrap: balance;
+}
+
+.f-footer_cols {
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+    padding-bottom: 2rem;
+    background: var(--ngo-ink);
+    color: var(--ngo-cream);
+}
+
+.f-footer_grid {
+    display: grid;
+    gap: 2.5rem 2rem;
+}
+
+@media (min-width: 700px) {
+    .f-footer_grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1100px) {
+    .f-footer_grid {
+        grid-template-columns: 1.4fr 1fr 1fr 1fr 1.1fr;
+    }
+}
+
+.f-footer_grid > * {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+}
+
+.f-footer_grid a {
+    color: rgba(251, 246, 239, 0.82);
+    text-decoration: none;
+}
+
+.f-footer_grid a:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.f-footer_brand img {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+}
+
+.f-footer_brand p {
+    max-width: 22rem;
+    margin-top: 0.5rem;
+    font-family: var(--f-serif);
+    font-size: 1.2rem;
+    line-height: 1.4;
+}
+
+.f-footer_head {
+    margin-bottom: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ff8a8e;
+}
+
+.f-footer_legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(251, 246, 239, 0.18);
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .f-card,
+    .f-card_img img,
+    .f-btn {
+        transition: none;
+    }
+}
+
+/* ---------------------------------------------------------------- sectors */
+
+.f-sector-grid {
+    display: grid;
+    border-top: 1px solid color-mix(in srgb, var(--ngo-ink) 18%, transparent);
+}
+
+@media (min-width: 700px) {
+    .f-sector-grid {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 2.5rem;
+    }
+}
+
+@media (min-width: 1100px) {
+    .f-sector-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.f-sector {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem 1rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--ngo-ink) 18%, transparent);
+    color: inherit;
+    text-decoration: none;
+}
+
+.f-sector_desc {
+    grid-column: 1;
+    opacity: 0.75;
+}
+
+.f-sector_arrow {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    color: var(--ngo-red);
+    font-size: 1.4rem;
+    transition: transform 0.25s ease;
+}
+
+.f-sector:hover .f-h3 {
+    color: var(--ngo-red);
+}
+
+.f-sector:hover .f-sector_arrow {
+    transform: translateX(4px);
+}
+
+/* hero: text and map side by side on wide screens */
+.f-hero_grid {
+    display: grid;
+    gap: 0;
+}
+
+@media (min-width: 1100px) {
+    .f-hero_grid {
+        grid-template-columns: 1.15fr 1fr;
+        align-items: center;
+        column-gap: clamp(2rem, 4vw, 4rem);
+    }
+
+    .f-hero_grid .f-map {
+        margin-top: 0;
+    }
+
+    .f-hero_grid .f-map_frame {
+        aspect-ratio: 1 / 1;
+    }
+
+    .f-hero_grid .f-map_frame img {
+        object-position: 36% 40%;
+    }
+
+    .f-hero .f-display {
+        font-size: clamp(2.6rem, 4.6vw, 5rem);
+    }
+}

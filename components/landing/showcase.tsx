@@ -330,15 +330,20 @@ export function Feed() {
           <div className="c-profile_body">
             <img className="c-profile_avatar" src="/aibc-logo-square.png" alt="AIBC" width={84} height={84} loading="lazy" />
             <div className="c-profile_actions">
-              <a className="c-profile_btn -primary" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+              <Link className="c-profile_btn -primary" href={`/consultation?subject=${encodeURIComponent(f.follow)}#formulaire`}>
                 {f.follow}
-              </a>
+              </Link>
               <Link className="c-profile_btn" href="/consultation#formulaire">
                 {f.write}
               </Link>
             </div>
             <h3 className="c-profile_name">{f.name}</h3>
-            <p className="c-profile_handle">web.aibc.tn</p>
+            <p className="c-profile_handle">
+              web.aibc.tn ·{" "}
+              <a className="c-profile_li" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                LinkedIn ↗
+              </a>
+            </p>
             <p className="c-text -body-regular c-profile_bio">{f.bio}</p>
             <p className="c-text -body-regular c-profile_where">📍 {f.where}</p>
             <dl className="c-profile_stats">

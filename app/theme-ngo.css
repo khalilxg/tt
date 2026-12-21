@@ -767,3 +767,13 @@
     font-size: 1.05rem;
     line-height: 1.45;
 }
+
+.c-profile_li {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.c-profile_li:hover {
+    color: var(--ngo-red);
+}
