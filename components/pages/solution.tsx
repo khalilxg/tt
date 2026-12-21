@@ -4,6 +4,7 @@ import type { CSSProperties } from "react"
 import { Block, Button, Link, PageHero, Rail, Rows, Section, Shell, Timeline } from "@/components/landing/kit"
 import { solutionLabels, solutionMeta, solutions, type SolutionSlug } from "@/components/landing/solutions"
 import { useLang } from "@/components/landing/i18n"
+import { ShareOnLinkedIn } from "@/components/landing/showcase"
 
 const VARIANTS = ["mirror", "stack", "split"] as const
 
@@ -86,8 +87,9 @@ export default function SolutionPage({ slug }: { slug: SolutionSlug }) {
                 </li>
               ))}
           </ul>
-          <div className="u-margin-top-lg">
+          <div className="u-margin-top-lg c-products_actions">
             <Button label={L.cta} href={quote} />
+            <ShareOnLinkedIn />
           </div>
         </div>
       </Section>

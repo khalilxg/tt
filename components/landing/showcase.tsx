@@ -12,6 +12,8 @@ import { articleMeta, articles } from "./articles"
 import { useLang } from "./i18n"
 import { Button, Link, Media, ThemeToggler } from "./kit"
 import { sectors } from "./sectors"
+import { LINKEDIN_URL } from "./content"
+import { solutionMeta } from "./solutions"
 
 /** Unique apps in the catalogue (an app can sit in several categories). */
 export const APP_COUNT = new Set(appCategories.flatMap((c) => c.apps.map((a) => a.name))).size
@@ -182,6 +184,230 @@ export function TechAndFigure() {
             <Button label={s.statCta} href="/apps" icon="arrow-right" />
           </div>
         </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------------- AIBC products + security */
+
+export function ProductsAndSecurity() {
+  const { t } = useLang()
+  const p = t.home.showcase.products
+  const sec = t.home.showcase.security
+  return (
+    <section className="u-relative o-container c-products u-padding-top-xl u-padding-bottom-2xl" data-theme="white">
+      <ThemeToggler offset="100%" />
+      <div className="c-products_head">
+        <p className="c-text -label-small">
+          <span className="u-glyph" aria-hidden="true">🔹</span> {p.label}
+        </p>
+        <h2 className="c-heading -h2">{p.title}</h2>
+        <p className="c-text -body-medium c-products_intro">{p.intro}</p>
+      </div>
+      <ul className="c-products_list">
+        {p.items.map((it, i) => (
+          <li className="c-products_card" key={it.title} style={{ "--index": i } as CSSProperties}>
+            <span className="c-text -label-small c-products_index">{String(i + 1).padStart(2, "0")}</span>
+            <h3 className="c-heading -h3">{it.title}</h3>
+            <p className="c-text -body-regular">{it.text}</p>
+          </li>
+        ))}
+      </ul>
+      <div className="c-products_actions">
+        <Button label={p.cta} href="/consultation" icon="arrow-right" />
+        <Button label={p.catalog} href="/apps" icon="doc" stroke />
+      </div>
+
+      <div className="c-security" aria-labelledby="aibc-security-title">
+        <div className="c-security_head">
+          <p className="c-text -label-small">
+            <span className="u-glyph" aria-hidden="true">🔒</span> {sec.label}
+          </p>
+          <h2 className="c-heading -h2" id="aibc-security-title">{sec.title}</h2>
+        </div>
+        <ul className="c-security_list">
+          {sec.items.map((it) => (
+            <li className="c-security_item" key={it.title}>
+              <h3 className="c-heading -h3">{it.title}</h3>
+              <p className="c-text -body-regular">{it.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------------- LinkedIn */
+
+/** A quiet welcome for visitors who arrive from LinkedIn (referrer or utm_source); dismissible, remembered. */
+export function LinkedInWelcome() {
+  const { t } = useLang()
+  const l = t.home.showcase.linkedin
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem("aibc-li-closed")) return
+    } catch {}
+    const q = new URLSearchParams(window.location.search)
+    const fromLinkedIn = /(^|\.)linkedin\.com|lnkd\.in/.test(document.referrer) || /linkedin/i.test(q.get("utm_source") ?? "")
+    if (fromLinkedIn) setShow(true)
+  }, [])
+  if (!show) return null
+  const close = () => {
+    setShow(false)
+    try {
+      sessionStorage.setItem("aibc-li-closed", "1")
+    } catch {}
+  }
+  return (
+    <div className="c-li-welcome" role="region" aria-label="LinkedIn">
+      <span className="c-li-welcome_badge" aria-hidden="true">in</span>
+      <p className="c-text -body-regular">{l.welcome}</p>
+      <Link className="c-li-welcome_cta c-text -body-regular" href="/consultation#formulaire" onClick={close}>
+        {l.cta} →
+      </Link>
+      <button type="button" className="c-li-welcome_close" onClick={close} aria-label={l.close}>
+        ×
+      </button>
+    </div>
+  )
+}
+
+/** "Share on LinkedIn" for the current page (LinkedIn reads the page's share image and title). */
+export function ShareOnLinkedIn() {
+  const { t } = useLang()
+  const [url, setUrl] = useState("")
+  useEffect(() => setUrl(window.location.origin + window.location.pathname), [])
+  return (
+    <a
+      className="c-li-share c-text -body-regular"
+      href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url || "https://web.aibc.tn")}`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span className="c-li-welcome_badge" aria-hidden="true">in</span>
+      {t.home.showcase.linkedin.share}
+    </a>
+  )
+}
+
+/* ---------------------------------------------------------------- Mastodon-style profile + timeline */
+
+export function Feed() {
+  const { lang, t } = useLang()
+  const f = t.home.showcase.feed
+  const s = t.home.showcase
+  const locale = lang === "fr" ? "fr-FR" : lang === "de" ? "de-DE" : "en-GB"
+  const [origin, setOrigin] = useState("https://web.aibc.tn")
+  useEffect(() => setOrigin(window.location.origin), [])
+  const prefix = lang === "fr" ? "" : `/${lang}`
+  const posts = [...articleMeta].sort((a, b) => b.date.localeCompare(a.date))
+  const stats: [number, string][] = [
+    [APP_COUNT, f.stats.apps],
+    [solutionMeta.length, f.stats.solutions],
+    [articleMeta.length, f.stats.articles],
+    [3, f.stats.langs],
+  ]
+
+  return (
+    <section className="u-relative o-container c-feed u-padding-top-xl u-padding-bottom-2xl" data-theme="red">
+      <ThemeToggler offset="100%" />
+      <div className="c-feed_head">
+        <p className="c-text -label-small">
+          <span className="u-glyph" aria-hidden="true">🔹</span> {f.label}
+        </p>
+        <h2 className="c-heading -h2">{f.title}</h2>
+      </div>
+
+      <div className="c-feed_grid">
+        {/* profile card */}
+        <aside className="c-profile" aria-label={f.name}>
+          <div className="c-profile_banner" aria-hidden="true">
+            <img src="/teamred-hd.jpg" alt="" loading="lazy" />
+          </div>
+          <div className="c-profile_body">
+            <img className="c-profile_avatar" src="/aibc-logo-square.png" alt="AIBC" width={84} height={84} loading="lazy" />
+            <div className="c-profile_actions">
+              <a className="c-profile_btn -primary" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                {f.follow}
+              </a>
+              <Link className="c-profile_btn" href="/consultation#formulaire">
+                {f.write}
+              </Link>
+            </div>
+            <h3 className="c-profile_name">{f.name}</h3>
+            <p className="c-profile_handle">web.aibc.tn</p>
+            <p className="c-text -body-regular c-profile_bio">{f.bio}</p>
+            <p className="c-text -body-regular c-profile_where">📍 {f.where}</p>
+            <dl className="c-profile_stats">
+              {stats.map(([n, label]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{n}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </aside>
+
+        {/* timeline */}
+        <ol className="c-timeline-feed">
+          {posts.map((m) => {
+            const a = articles[lang][m.slug]
+            const url = `${origin}${prefix}/blog/${m.slug}`
+            return (
+              <li className="c-post-card" key={m.slug}>
+                <article>
+                  <header className="c-post-card_head">
+                    <img className="c-post-card_avatar" src="/aibc-logo-square.png" alt="" width={46} height={46} loading="lazy" />
+                    <div className="c-post-card_who">
+                      <strong>{f.name}</strong> <span className="c-post-card_handle">web.aibc.tn</span>
+                      <span className="c-post-card_what">{f.article}</span>
+                    </div>
+                    <time className="c-post-card_time" dateTime={m.date}>
+                      {new Date(m.date).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" })}
+                    </time>
+                  </header>
+                  <div className="c-post-card_body">
+                    <p className="c-text -body-medium">{a.lead}</p>
+                    <Link className="c-post-card_link" href={`/blog/${m.slug}`}>
+                      <span className="c-post-card_media">
+                        <Media src={m.image} alt="" ratio="16 / 8" speed="0" sizes="(min-width: 1000px) 40vw, 100vw" />
+                      </span>
+                      <span className="c-post-card_linktext">
+                        <span className="c-text -label-small">{a.category} · {m.minutes} {s.minutes}</span>
+                        <span className="c-post-card_title">{a.title}</span>
+                      </span>
+                    </Link>
+                  </div>
+                  <footer className="c-post-card_bar">
+                    <Link className="c-post-card_action" href={`/consultation?subject=${encodeURIComponent(a.title)}#formulaire`}>
+                      <span aria-hidden="true">↩</span> {f.reply}
+                    </Link>
+                    <a
+                      className="c-post-card_action"
+                      href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span aria-hidden="true">⇄</span> {f.share}
+                    </a>
+                    <Link className="c-post-card_action -read" href={`/blog/${m.slug}`}>
+                      {f.read} →
+                    </Link>
+                  </footer>
+                </article>
+              </li>
+            )
+          })}
+          <li className="c-feed_more">
+            <Link className="c-profile_btn" href="/blog">
+              {f.all}
+            </Link>
+          </li>
+        </ol>
       </div>
     </section>
   )

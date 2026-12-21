@@ -6,7 +6,7 @@ const fr = {
   common: {
     tagline: "Transformation digitale",
     locations: "Tunisie · International",
-    nav: ["IA & Data", "Cloud Privé", "Web & Cloud", "Apps", "Études de cas", "Blog"],
+    nav: ["Cloud Privé", "Web & Cloud", "Apps", "IA & Data", "Études de cas", "Blog"],
     home: "Accueil",
     consultation: "Consultation",
     menu: "Menu",
@@ -35,7 +35,50 @@ const fr = {
 
   home: {
     showcase: {
-      rotate: ["Cloud privé souverain.", "Apps livrées en un clic.", "IA appliquée à vos données.", "Logiciels sur mesure, opérés."],
+      feed: {
+        label: "Fil d'actualité",
+        title: "Les nouvelles d'AIBC",
+        name: "AIBC Digital",
+        bio: "Conseil IT, cloud privé, sécurité et apps à la demande. Nous livrons le logiciel, le matériel et le suivi.",
+        where: "Tunisie · International",
+        stats: { apps: "apps", solutions: "solutions", articles: "articles", langs: "langues" },
+        follow: "Suivre sur LinkedIn",
+        write: "Écrire",
+        read: "Lire",
+        share: "Partager",
+        reply: "Répondre",
+        article: "a publié un article",
+        all: "Voir tout le fil",
+      },
+      products: {
+        label: "Produits AIBC",
+        title: "Logiciel et matériel, livrés ensemble",
+        intro: "Sous la marque AIBC, nous livrons des solutions complètes : le logiciel, le matériel qui le fait tourner, l'installation et le suivi. Un seul interlocuteur, du conseil à l'exploitation.",
+        items: [
+          { title: "Serveurs dédiés AIBC", text: "Livrés, installés et configurés avec vos applications, dans vos locaux ou dans notre cloud privé." },
+          { title: "Réseau et sécurité", text: "Pare-feu, VPN, Wi-Fi d'entreprise et contrôle des accès, configurés et supervisés." },
+          { title: "Caméras et capteurs", text: "Équipements reliés à des logiciels d'analyse pour la surveillance et le suivi de vos sites." },
+        ],
+        cta: "Parler d'un projet",
+        catalog: "Voir le catalogue d'apps",
+      },
+      security: {
+        label: "Sécurité",
+        title: "Chiffré, à chaque étape",
+        items: [
+          { title: "Connexions chiffrées", text: "HTTPS sur tous les sites et toutes les applications que nous livrons." },
+          { title: "Données protégées", text: "Stockage et sauvegardes chiffrés, restaurations testées." },
+          { title: "Accès contrôlés", text: "Authentification forte et droits attribués par rôle." },
+          { title: "Supervision continue", text: "Surveillance, alertes et mises à jour de sécurité." },
+        ],
+      },
+      linkedin: {
+        welcome: "Bienvenue depuis LinkedIn. Parlons de votre projet, sans engagement.",
+        cta: "Prendre rendez-vous",
+        close: "Fermer",
+        share: "Partager sur LinkedIn",
+      },
+      rotate: ["Conseil et services IT.", "Cloud privé souverain.", "Vos opérations chiffrées et sécurisées.", "Apps livrées en un clic.", "Logiciels sur mesure, opérés."],
       storyLabel: "Scénario à la une",
       storyNote: "Scénario illustratif, sans référence client",
       approach: "Notre approche",
@@ -464,6 +507,12 @@ const fr = {
       doneText:
         "Votre messagerie s'est ouverte avec votre demande. Envoyez-la pour qu'elle nous parvienne. Merci de nous avoir contactés !",
       again: "Envoyer un autre message",
+      retryTitle: "Votre messagerie ne s'est pas ouverte ?",
+      gmail: "Envoyer avec Gmail",
+      outlook: "Envoyer avec Outlook",
+      mailApp: "Réessayer avec l'app e-mail",
+      copy: "Copier le message",
+      copied: "Message copié : collez-le dans un e-mail à contact@aibc.tn",
     },
     first: {
       label: "Un premier échange utile",

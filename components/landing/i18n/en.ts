@@ -7,7 +7,7 @@ const en: Dict = {
   common: {
     tagline: "Digital transformation",
     locations: "Tunisia · International",
-    nav: ["AI & Data", "Private Cloud", "Web & Cloud", "Apps", "Case studies", "Blog"],
+    nav: ["Private Cloud", "Web & Cloud", "Apps", "AI & Data", "Case studies", "Blog"],
     home: "Home",
     consultation: "Consultation",
     menu: "Menu",
@@ -36,7 +36,50 @@ const en: Dict = {
 
   home: {
     showcase: {
-      rotate: ["Sovereign private cloud.", "Apps delivered in one click.", "AI applied to your data.", "Custom software, operated."],
+      feed: {
+        label: "News feed",
+        title: "News from AIBC",
+        name: "AIBC Digital",
+        bio: "IT consulting, private cloud, security and apps on demand. We deliver the software, the hardware and the follow-up.",
+        where: "Tunisia · International",
+        stats: { apps: "apps", solutions: "solutions", articles: "articles", langs: "languages" },
+        follow: "Follow on LinkedIn",
+        write: "Write to us",
+        read: "Read",
+        share: "Share",
+        reply: "Reply",
+        article: "published an article",
+        all: "See the whole feed",
+      },
+      products: {
+        label: "AIBC products",
+        title: "Software and hardware, delivered together",
+        intro: "Under the AIBC brand we deliver complete solutions: the software, the hardware that runs it, installation and follow-up. One partner, from advice to operations.",
+        items: [
+          { title: "AIBC dedicated servers", text: "Delivered, installed and configured with your applications, on your premises or in our private cloud." },
+          { title: "Network and security", text: "Firewalls, VPN, business Wi-Fi and access control, configured and monitored." },
+          { title: "Cameras and sensors", text: "Equipment connected to analysis software to monitor and follow up your sites." },
+        ],
+        cta: "Discuss a project",
+        catalog: "See the app catalogue",
+      },
+      security: {
+        label: "Security",
+        title: "Encrypted, at every step",
+        items: [
+          { title: "Encrypted connections", text: "HTTPS on every site and application we deliver." },
+          { title: "Protected data", text: "Encrypted storage and backups, tested restores." },
+          { title: "Controlled access", text: "Strong authentication and role-based permissions." },
+          { title: "Continuous monitoring", text: "Monitoring, alerts and security updates." },
+        ],
+      },
+      linkedin: {
+        welcome: "Welcome from LinkedIn. Let's talk about your project, no commitment.",
+        cta: "Book a call",
+        close: "Close",
+        share: "Share on LinkedIn",
+      },
+      rotate: ["Consulting and IT services.", "Sovereign private cloud.", "Your operations encrypted and secured.", "Apps delivered in one click.", "Custom software, operated."],
       storyLabel: "Featured scenario",
       storyNote: "Illustrative scenario, not a client reference",
       approach: "Our approach",
@@ -463,6 +506,12 @@ const en: Dict = {
       doneTitle: "Message ready!",
       doneText: "Your email app has opened with your request. Send it so it reaches us. Thank you for getting in touch!",
       again: "Send another message",
+      retryTitle: "Your email app didn't open?",
+      gmail: "Send with Gmail",
+      outlook: "Send with Outlook",
+      mailApp: "Try the email app again",
+      copy: "Copy the message",
+      copied: "Message copied: paste it into an email to contact@aibc.tn",
     },
     first: {
       label: "A useful first conversation",

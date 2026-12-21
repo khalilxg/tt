@@ -4,6 +4,7 @@ import type { CSSProperties } from "react"
 import { Block, Button, Glyph, Link, Media, Section, Shell, ThemeToggler } from "@/components/landing/kit"
 import { articleMeta, articles, type ArticleSlug } from "@/components/landing/articles"
 import { useLang } from "@/components/landing/i18n"
+import { ShareOnLinkedIn } from "@/components/landing/showcase"
 
 const LOCALE = { fr: "fr-FR", en: "en-GB", de: "de-DE" } as const
 
@@ -34,6 +35,7 @@ export default function ArticlePage({ slug }: { slug: ArticleSlug }) {
           <p className="c-text -body-regular c-article_by">
             <Glyph /> {b.by}
           </p>
+          <ShareOnLinkedIn />
         </div>
         <div className="o-container">
           <Media src={meta.image} alt={a.title} ratio="16 / 7" speed="-0.05" />
@@ -49,6 +51,7 @@ export default function ArticlePage({ slug }: { slug: ArticleSlug }) {
               ))}
             </section>
           ))}
+          <ShareOnLinkedIn />
         </div>
       </section>
 
