@@ -271,3 +271,212 @@
 :where(.loco) [data-theme="black"] .c-catalog_apps {
     color: #7ccfff;
 }
+
+/* ---------------------------------------------------------------- AIBC products + security */
+
+.c-products_head {
+    display: grid;
+    gap: var(--spacing-xs);
+    max-width: 46rem;
+    margin-bottom: var(--spacing-lg);
+}
+
+.c-products_intro {
+    opacity: 0.85;
+}
+
+.c-products_list,
+.c-security_list {
+    display: grid;
+    gap: var(--grid-gutter);
+}
+
+@media (min-width: 800px) {
+    .c-products_list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .c-security_list {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.c-products_card {
+    display: grid;
+    align-content: start;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-md) var(--spacing-sm);
+    border-radius: var(--ngo-radius);
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(42, 35, 32, 0.05), 0 8px 24px rgba(42, 35, 32, 0.06);
+}
+
+.c-products_index {
+    color: var(--ngo-red);
+}
+
+.c-products_actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+}
+
+.c-security {
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-lg) var(--spacing-md);
+    border-radius: var(--ngo-radius);
+    background: var(--ngo-sand);
+}
+
+.c-security_head {
+    display: grid;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-md);
+}
+
+.c-security_item {
+    display: grid;
+    gap: var(--spacing-2xs, 0.4rem);
+    padding-top: var(--spacing-xs);
+    border-top: 2px solid var(--ngo-red);
+}
+
+.c-security_item .c-heading {
+    font-size: max(var(--font-size-h3), 1.25rem);
+}
+
+/* ---------------------------------------------------------------- LinkedIn */
+
+.c-li-welcome {
+    position: fixed;
+    z-index: 60;
+    left: 50%;
+    bottom: 1rem;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    padding: 0.6rem 0.6rem 0.6rem 0.8rem;
+    border-radius: 999px;
+    background: var(--ngo-cream);
+    color: var(--ngo-ink);
+    box-shadow: 0 10px 30px rgba(42, 35, 32, 0.18);
+    animation: c-li-in 0.6s ease both;
+}
+
+@keyframes c-li-in {
+    from { opacity: 0; transform: translate(-50%, 1rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .c-li-welcome { animation: none; }
+}
+
+@media (max-width: 699px) {
+    /* phones: under the header, so the hero buttons at the bottom stay free */
+    .c-li-welcome {
+        top: 3.9rem;
+        bottom: auto;
+        left: 0.75rem;
+        right: 0.75rem;
+        width: auto;
+        max-width: none;
+        transform: none;
+        gap: 0.5rem;
+        padding: 0.4rem 0.4rem 0.4rem 0.55rem;
+        border-radius: var(--ngo-radius-sm);
+        animation-name: c-li-in-top;
+    }
+    .c-li-welcome p {
+        flex: 1;
+        font-size: 0.8rem;
+        line-height: 1.25;
+    }
+    .c-li-welcome_cta {
+        font-size: 0.8rem;
+        padding: 0.45em 0.8em;
+    }
+    .c-li-welcome_close {
+        width: 1.6rem;
+        height: 1.6rem;
+    }
+}
+
+@keyframes c-li-in-top {
+    from { opacity: 0; transform: translateY(-0.75rem); }
+}
+
+.c-li-welcome_badge {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 6px;
+    background: #0a66c2;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    font-family: Arial, sans-serif;
+}
+
+.c-li-welcome_cta {
+    padding: 0.45em 1em;
+    border-radius: 999px;
+    background: var(--ngo-red);
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.c-li-welcome_close {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    line-height: 1;
+    color: inherit;
+    cursor: pointer;
+}
+
+.c-li-share {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: var(--spacing-sm);
+    padding: 0.5em 1.1em 0.5em 0.6em;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    color: inherit;
+    text-decoration: none;
+    width: max-content;
+}
+
+.c-li-share:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+/* contact form fallbacks */
+.c-form_retry_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: var(--spacing-xs);
+}
+
+.c-form_retry_actions .c-picker_chip {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+@media (max-width: 359px) {
+    .c-li-welcome_cta {
+        white-space: normal;
+        text-align: center;
+    }
+}

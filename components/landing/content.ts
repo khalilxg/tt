@@ -5,7 +5,7 @@ export const general = {
 }
 
 // Page addresses for the header links, in the same order as `common.nav` in the i18n files
-export const navHrefs = ["/ai-solutions", "/cloud-solutions", "/custom-software", "/apps", "/case-studies", "/blog"]
+export const navHrefs = ["/cloud-solutions", "/custom-software", "/apps", "/ai-solutions", "/case-studies", "/blog"]
 
 // Where each homepage "Secteurs" row links to, in the same order as `home.sectors.items`
 export const sectorUrls = [

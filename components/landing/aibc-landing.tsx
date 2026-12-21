@@ -10,8 +10,11 @@
 import type { CSSProperties, ReactNode } from "react"
 import { sectorUrls } from "./content"
 import { useT } from "./i18n"
-import { FeaturedStory, HeroRotator, Insights, TechAndFigure } from "./showcase"
+import { FeaturedStory, HeroRotator, Insights, ProductsAndSecurity, TechAndFigure } from "./showcase"
 import { Button, FadeText, HeroTitle, Icon, Link, List, Mark, SectionHeading, Shell, ThemeToggler } from "./kit"
+
+// Display order of `home.services`: consulting, cloud and security first; AI comes in last, gently
+const SERVICE_ORDER = [3, 1, 2, 6, 4, 5, 0]
 
 // Homepage services -> their pages, in the same order as `home.services`
 const SERVICE_URLS = [
@@ -141,7 +144,7 @@ export default function AibcLanding() {
             </div>
 
             <div className="o-container">
-              <List items={h.services.map((it, i) => ({ ...it, url: SERVICE_URLS[i] }))} modifier="-perks" link />
+              <List items={SERVICE_ORDER.map((i) => ({ ...h.services[i], url: SERVICE_URLS[i] }))} modifier="-perks" link />
 
               <div className="o-grid -gutters -col-4@from-medium u-margin-top-xl u-margin-bottom-3xl">
                 <div className="o-grid_item u-gc-2/5@from-medium">
@@ -177,6 +180,9 @@ export default function AibcLanding() {
 
           {/* ---------------- Featured story (black) ---------------- */}
           <FeaturedStory />
+
+          {/* ---------------- AIBC products + security (white) ---------------- */}
+          <ProductsAndSecurity />
 
           {/* ---------------- Expertises (red) ---------------- */}
           <section className="u-relative u-clipped u-padding-bottom-2xl" data-theme="red">

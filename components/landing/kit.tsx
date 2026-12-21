@@ -15,6 +15,7 @@ import { useLocoApp } from "./use-loco-app"
 import { LangSwitch, useLang, useLocalize, useT } from "./i18n"
 import type { AppCategorySlug } from "./apps"
 import { solutionLabels, solutionMeta, solutions } from "./solutions"
+import { LinkedInWelcome } from "./showcase"
 
 const SPRITE = "/loco/sprite.svg"
 
@@ -753,6 +754,7 @@ function ShellInner({ children, footer }: ShellProps) {
     <div className="loco" lang={lang}>
       <div className="c-preloader" />
       <Header />
+      <LinkedInWelcome />
       <main>
         {children}
         <Footer {...footer} />

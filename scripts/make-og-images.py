@@ -12,13 +12,15 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
 W, H, M = 1200, 630, 56
-RED, BLUE, BLACK, WHITE = (255, 49, 49), (56, 182, 255), (13, 13, 13), (255, 255, 255)
+# Site palette (warm theme): cream, sand, ink, AIBC red, logo blue
+RED, BLUE, INK, CREAM, SAND = (215, 38, 45), (56, 182, 255), (42, 35, 32), (251, 246, 239), (242, 231, 218)
+WHITE = (255, 255, 255)
 THEMES = {
-    "red": dict(bg=RED, fg=WHITE, box=WHITE, shapeA=WHITE, shapeB=BLACK),
-    "black": dict(bg=BLACK, fg=WHITE, box=RED, shapeA=RED, shapeB=WHITE),
-    "white": dict(bg=WHITE, fg=RED, box=RED, shapeA=RED, shapeB=BLACK),
+    "red": dict(bg=SAND, fg=INK, box=RED, shapeA=RED, shapeB=INK),
+    "black": dict(bg=INK, fg=CREAM, box=RED, shapeA=RED, shapeB=CREAM),
+    "white": dict(bg=CREAM, fg=INK, box=RED, shapeA=RED, shapeB=INK),
 }
-TAGS = "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+TAGS = "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
 
 tmp = tempfile.mkdtemp()
 def static_font(woff2, weight):
@@ -87,8 +89,6 @@ def render(page):
 
     # top row: logo + name / address
     lx, ly = M, M - 6
-    if page["theme"] == "red":
-        d.rounded_rectangle((lx - 3, ly - 3, lx + 71, ly + 71), radius=6, outline=WHITE + (255,), width=3)
     img.alpha_composite(logo, (lx, ly))
     d.text((lx + 90, ly + 8), "AIBC", font=font(500, 28), fill=fg)
     d.text((lx + 90, ly + 40), page["eyebrow"][:60], font=font(400, 20), fill=soft)

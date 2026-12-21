@@ -12,7 +12,7 @@
     "name": "AIBC",
     "eyebrow": "Transformation digitale",
     "description": "AIBC accompagne votre transformation digitale : Cloud privé, IA & Data, solutions web et automatisation. Sécurisé, sur mesure, et compréhensible par vos…",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "ai-solutions",
@@ -24,10 +24,10 @@
       "Data"
     ],
     "title": "Solutions IA & Data en Tunisie",
-    "name": "IA & Data",
+    "name": "Cloud Privé",
     "eyebrow": "L'Intelligence Artificielle au Service de votre Performance",
     "description": "AIBC déploie des solutions d'IA de bout en bout, de la stratégie à l'implémentation, pour automatiser vos processus et sécuriser vos actifs.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "cloud-solutions",
@@ -39,10 +39,10 @@
       "Privé"
     ],
     "title": "Cloud privé & infrastructure sécurisée en Tunisie",
-    "name": "Cloud Privé",
+    "name": "Web & Cloud",
     "eyebrow": "Sécurité & Performance",
     "description": "Reprenez le contrôle de vos données avec notre infrastructure locale privée ou sécurisez votre environnement cloud existant grâce à notre expertise.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "custom-software",
@@ -54,10 +54,10 @@
       "Cloud"
     ],
     "title": "Développement web & cloud sur mesure en Tunisie",
-    "name": "Web & Cloud",
+    "name": "Apps",
     "eyebrow": "Sur mesure",
     "description": "Conception et déploiement de plateformes performantes, accessibles et évolutives pour propulser votre business vers de nouveaux sommets.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "case-studies",
@@ -72,7 +72,7 @@
     "name": "Études de cas",
     "eyebrow": "Scénarios de transformation",
     "description": "Ces scénarios illustratifs présentent des enjeux fréquents en transformation numérique. Ils ne constituent pas des références client ni des résultats mesurés …",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "blog",
@@ -87,7 +87,7 @@
     "name": "Blog",
     "eyebrow": "Articles",
     "description": "Expertise, tendances et retours d'expérience sur la transformation digitale sécurisée.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "consultation",
@@ -102,7 +102,7 @@
     "name": "Consultation",
     "eyebrow": "Planifiez votre Consultation Digitale",
     "description": "Discutons de vos projets d'IA, de Cloud ou d'Automatisation. Notre équipe est à votre écoute pour comprendre vos contraintes, préciser les options possibles et…",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "apps",
@@ -114,10 +114,10 @@
       "à la demande"
     ],
     "title": "Apps à la demande sur serveur dédié",
-    "name": "Apps",
+    "name": "IA & Data",
     "eyebrow": "Vos applications, sur votre propre serveur",
     "description": "ERP, e-commerce, CRM, IA, automatisation… Choisissez vos applications : nous livrons un serveur dédié complet, avec les apps installées, le domaine, la…",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "apps-erp",
@@ -130,9 +130,9 @@
     ],
     "title": "ERP & gestion · apps open source hébergées",
     "name": "ERP & gestion",
-    "eyebrow": "Apps · Comptabilité, ventes, stocks, RH, facturation.",
+    "eyebrow": "IA & Data · Comptabilité, ventes, stocks, RH, facturation.",
     "description": "Pilotez toute votre activité depuis un seul système : ventes, achats, stocks, comptabilité, RH et facturation, hébergés sur votre serveur.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "apps-ecommerce",
@@ -145,9 +145,9 @@
     ],
     "title": "E-commerce · apps open source hébergées",
     "name": "E-commerce",
-    "eyebrow": "Apps · Boutique en ligne, billetterie, réservations, paiements.",
+    "eyebrow": "IA & Data · Boutique en ligne, billetterie, réservations, paiements.",
     "description": "Lancez votre boutique, vendez des billets ou des rendez-vous et encaissez en ligne, sur une infrastructure qui vous appartient.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "apps-crm",
@@ -160,9 +160,9 @@
     ],
     "title": "CRM & relation client · apps open source hébergées",
     "name": "CRM & relation client",
-    "eyebrow": "Apps · Prospects, support client, e-mailing.",
+    "eyebrow": "IA & Data · Prospects, support client, e-mailing.",
     "description": "Suivez vos prospects, répondez à vos clients sur tous les canaux et envoyez vos campagnes, sans payer par utilisateur à un éditeur.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "apps-ai",
@@ -175,9 +175,9 @@
     ],
     "title": "IA & agents · apps open source hébergées",
     "name": "IA & agents",
-    "eyebrow": "Apps · Assistants, agents, modèles privés.",
+    "eyebrow": "IA & Data · Assistants, agents, modèles privés.",
     "description": "Créez vos assistants et agents IA, branchés sur vos documents, avec des modèles hébergés en privé quand la confidentialité l'exige.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "apps-automation",
@@ -190,9 +190,9 @@
     ],
     "title": "Automatisation · apps open source hébergées",
     "name": "Automatisation",
-    "eyebrow": "Apps · Workflows, documents, signatures.",
+    "eyebrow": "IA & Data · Workflows, documents, signatures.",
     "description": "Connectez vos outils et automatisez les tâches répétitives : workflows, traitement de documents et signatures électroniques.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "apps-collaboration",
@@ -205,9 +205,9 @@
     ],
     "title": "Collaboration · apps open source hébergées",
     "name": "Collaboration",
-    "eyebrow": "Apps · Fichiers, messagerie, visio, projets.",
+    "eyebrow": "IA & Data · Fichiers, messagerie, visio, projets.",
     "description": "Fichiers, messagerie d'équipe, visioconférence, gestion de projets et documentation, dans un espace de travail privé.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "apps-analytics",
@@ -220,9 +220,9 @@
     ],
     "title": "Data & BI · apps open source hébergées",
     "name": "Data & BI",
-    "eyebrow": "Apps · Tableaux de bord, statistiques, bases de données.",
+    "eyebrow": "IA & Data · Tableaux de bord, statistiques, bases de données.",
     "description": "Transformez vos données en tableaux de bord, mesurez l'audience de vos sites et donnez à vos équipes des bases de données simples à utiliser.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "apps-learning",
@@ -235,9 +235,9 @@
     ],
     "title": "Formation & savoir · apps open source hébergées",
     "name": "Formation & savoir",
-    "eyebrow": "Apps · E-learning, wiki, enquêtes.",
+    "eyebrow": "IA & Data · E-learning, wiki, enquêtes.",
     "description": "Formez vos équipes et vos clients, centralisez votre savoir interne et collectez des retours, sur votre propre plateforme.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "apps-websites",
@@ -250,9 +250,9 @@
     ],
     "title": "Sites & contenu · apps open source hébergées",
     "name": "Sites & contenu",
-    "eyebrow": "Apps · Sites, blogs, CMS, formulaires.",
+    "eyebrow": "IA & Data · Sites, blogs, CMS, formulaires.",
     "description": "Sites vitrines, blogs, contenus pour vos applications et formulaires, gérés depuis des outils éprouvés et hébergés chez vous.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "apps-security",
@@ -265,9 +265,9 @@
     ],
     "title": "Sécurité & accès · apps open source hébergées",
     "name": "Sécurité & accès",
-    "eyebrow": "Apps · Mots de passe, SSO, supervision, sauvegardes.",
+    "eyebrow": "IA & Data · Mots de passe, SSO, supervision, sauvegardes.",
     "description": "Gérez les mots de passe et les accès de vos équipes, centralisez l'authentification et surveillez vos services en continu.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "secteurs-finance",
@@ -282,7 +282,7 @@
     "name": "Services financiers",
     "eyebrow": "Confidentialité, traçabilité et contrôle",
     "description": "Banques, assurances, microfinance et cabinets : des outils sur mesure, hébergés sur une infrastructure que vous contrôlez, pour servir vos clients sans exposer…",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "secteurs-sante",
@@ -296,7 +296,7 @@
     "name": "Santé",
     "eyebrow": "Des outils administratifs fiables pour les équipes de soin",
     "description": "Cliniques, cabinets, laboratoires et centres de santé : simplifiez l'administratif et la coordination, avec des données protégées et hébergées chez vous.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "secteurs-e-commerce",
@@ -311,7 +311,7 @@
     "name": "E-commerce",
     "eyebrow": "Vendre en ligne sur une plateforme qui vous appartient",
     "description": "Boutique, support client et back-office : lancez et faites grandir votre activité en ligne sans commission de plateforme ni dépendance à un éditeur.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "secteurs-industrie",
@@ -325,7 +325,7 @@
     "name": "Industrie",
     "eyebrow": "Production, stocks et supervision sous contrôle",
     "description": "Usines, ateliers et agro-industrie : reliez production, stocks et maintenance, et donnez aux équipes une vision claire de l'activité.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "secteurs-commerce",
@@ -339,7 +339,7 @@
     "name": "Commerce",
     "eyebrow": "Des outils de gestion simples pour vos points de vente",
     "description": "Boutiques, réseaux de magasins et distribution : gérez ventes, factures et fidélité avec des outils clairs, hébergés sur votre serveur.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "secteurs-services",
@@ -353,7 +353,7 @@
     "name": "Services",
     "eyebrow": "Projets, équipes et clients dans un même espace",
     "description": "Cabinets, agences, bureaux d'études et sociétés de services : pilotez projets, temps et relation client dans un espace de travail privé.",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "solutions-creation-site-web",
@@ -368,7 +368,7 @@
     "name": "Création de site web",
     "eyebrow": "Solutions · Sites vitrines, sites d'entreprise et plateformes sur mesure, rapides, sécurisés et faciles à mettre à jour.",
     "description": "Sites vitrines, sites d'entreprise et plateformes sur mesure, rapides, sécurisés et faciles à mettre à jour. AIBC conçoit et développe des sites web pour les…",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "solutions-developpement-application",
@@ -383,7 +383,7 @@
     "name": "Développement d'applications",
     "eyebrow": "Solutions · Applications web, mobiles et outils métier développés sur mesure pour automatiser votre activité.",
     "description": "Applications web, mobiles et outils métier développés sur mesure pour automatiser votre activité. Vous avez un processus à digitaliser, un service à proposer en…",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "solutions-hebergement-cloud",
@@ -398,7 +398,7 @@
     "name": "Hébergement cloud",
     "eyebrow": "Solutions · Serveurs dédiés et cloud privé sécurisés pour vos sites, applications et données.",
     "description": "Serveurs dédiés et cloud privé sécurisés pour vos sites, applications et données. AIBC héberge vos sites, applications et données sur une infrastructure privée…",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "solutions-erp",
@@ -412,7 +412,7 @@
     "name": "ERP pour entreprises",
     "eyebrow": "Solutions · Ventes, achats, stocks, comptabilité et RH réunis dans un seul système, hébergé sur votre serveur.",
     "description": "Ventes, achats, stocks, comptabilité et RH réunis dans un seul système, hébergé sur votre serveur. Un ERP centralise la gestion de votre entreprise. AIBC…",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "solutions-boutique-en-ligne",
@@ -427,7 +427,7 @@
     "name": "Boutique en ligne",
     "eyebrow": "Solutions · Une boutique e-commerce complète, avec paiement, gestion des stocks et marketing, sur une plateforme qui vous appartient.",
     "description": "Une boutique e-commerce complète, avec paiement, gestion des stocks et marketing, sur une plateforme qui vous appartient. AIBC crée des boutiques en ligne pour…",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "solutions-transformation-digitale",
@@ -442,7 +442,7 @@
     "name": "Transformation digitale",
     "eyebrow": "Solutions · Un partenaire pour moderniser vos outils, automatiser vos processus et exploiter vos données, étape par étape.",
     "description": "Un partenaire pour moderniser vos outils, automatiser vos processus et exploiter vos données, étape par étape. AIBC accompagne les entreprises, en Tunisie et à…",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande"
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande"
   },
   {
     "key": "blog-ia-generative-cloud-prive",
@@ -458,7 +458,7 @@
     "name": "La révolution de l'IA générative dans le cloud privé",
     "eyebrow": "Blog · IA générative · Cloud privé",
     "description": "Un assistant génératif peut faire gagner un temps considérable à vos équipes. Hébergé dans un environnement que vous contrôlez, il le fait sans exposer vos…",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande",
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande",
     "article": {
       "date": "2025-05-20",
       "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1800&q=80"
@@ -478,7 +478,7 @@
     "name": "L'impact de l'IA sur la surveillance périmétrique en 2025",
     "eyebrow": "Blog · IA & Sécurité",
     "description": "La vision par ordinateur aide à repérer des événements inhabituels sur de grands sites. Sa qualité dépend pourtant moins de l'algorithme que du contexte, des…",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande",
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande",
     "article": {
       "date": "2025-05-15",
       "image": "/cvv.png"
@@ -499,7 +499,7 @@
     "name": "Pourquoi le Cloud Privé devient un standard pour les banques",
     "eyebrow": "Blog · Cloud",
     "description": "Souveraineté, continuité et maîtrise des accès sont au cœur des exigences bancaires. Le cloud privé y répond bien, mais le bon choix d'architecture dépend d'une…",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande",
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande",
     "article": {
       "date": "2025-05-10",
       "image": "/cloud.png"
@@ -520,7 +520,7 @@
     "name": "Automatisation des processus RH : Un gain de productivité mesurable",
     "eyebrow": "Blog · Automatisation",
     "description": "L'automatisation RH fonctionne lorsqu'elle supprime les tâches répétitives sans compliquer les exceptions. Voici comment choisir le bon processus et mesurer les…",
-    "tags": "Cloud privé · IA & Data · Web & Cloud · Apps à la demande",
+    "tags": "Conseil IT · Cloud privé · Sécurité · Apps à la demande",
     "article": {
       "date": "2025-05-02",
       "image": "/rhh.jpg"
@@ -539,7 +539,7 @@
     "name": "AIBC",
     "eyebrow": "Digital transformation",
     "description": "AIBC drives your digital transformation: private cloud, AI & data, web solutions and automation. Secure, tailored, and clear to your teams.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "ai-solutions",
@@ -551,10 +551,10 @@
       "Data"
     ],
     "title": "AI & Data solutions in Tunisia",
-    "name": "AI & Data",
+    "name": "Private Cloud",
     "eyebrow": "Artificial Intelligence for Your Performance",
     "description": "AIBC delivers end-to-end AI solutions, from strategy to implementation, to automate your processes and secure your assets.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "cloud-solutions",
@@ -566,10 +566,10 @@
       "Cloud"
     ],
     "title": "Private cloud & secure infrastructure in Tunisia",
-    "name": "Private Cloud",
+    "name": "Web & Cloud",
     "eyebrow": "Security & Performance",
     "description": "Take back control of your data with our local private infrastructure, or secure your existing cloud environment with our expertise.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "custom-software",
@@ -581,10 +581,10 @@
       "Cloud"
     ],
     "title": "Custom web & cloud development in Tunisia",
-    "name": "Web & Cloud",
+    "name": "Apps",
     "eyebrow": "Tailor-made",
     "description": "Design and delivery of fast, accessible and scalable platforms that take your business to new heights.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "case-studies",
@@ -599,7 +599,7 @@
     "name": "Case studies",
     "eyebrow": "Transformation scenarios",
     "description": "These illustrative scenarios show common digital transformation challenges. They are not client references or measured results: every engagement is scoped to…",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "blog",
@@ -614,7 +614,7 @@
     "name": "Blog",
     "eyebrow": "Articles",
     "description": "Expertise, trends and lessons learned on secure digital transformation.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "consultation",
@@ -629,7 +629,7 @@
     "name": "Consultation",
     "eyebrow": "Book your Digital Consultation",
     "description": "Let's discuss your AI, cloud or automation projects. Our team will listen to understand your constraints, clarify the options and identify a useful first step…",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "apps",
@@ -641,10 +641,10 @@
       "on demand"
     ],
     "title": "Apps on demand on a dedicated server",
-    "name": "Apps",
+    "name": "AI & Data",
     "eyebrow": "Your applications, on your own server",
     "description": "ERP, e-commerce, CRM, AI, automation… Pick your applications: we deliver a complete dedicated server with the apps installed, your domain, security, backups…",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "apps-erp",
@@ -657,9 +657,9 @@
     ],
     "title": "ERP & management · hosted open-source apps",
     "name": "ERP & management",
-    "eyebrow": "Apps · Accounting, sales, inventory, HR, invoicing.",
+    "eyebrow": "AI & Data · Accounting, sales, inventory, HR, invoicing.",
     "description": "Run your whole business from one system: sales, purchasing, inventory, accounting, HR and invoicing, hosted on your server.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "apps-ecommerce",
@@ -672,9 +672,9 @@
     ],
     "title": "E-commerce · hosted open-source apps",
     "name": "E-commerce",
-    "eyebrow": "Apps · Online store, ticketing, bookings, payments.",
+    "eyebrow": "AI & Data · Online store, ticketing, bookings, payments.",
     "description": "Launch your store, sell tickets or appointments and take payments online, on infrastructure you own.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "apps-crm",
@@ -687,9 +687,9 @@
     ],
     "title": "CRM & customers · hosted open-source apps",
     "name": "CRM & customers",
-    "eyebrow": "Apps · Leads, customer support, email marketing.",
+    "eyebrow": "AI & Data · Leads, customer support, email marketing.",
     "description": "Track leads, answer customers on every channel and send campaigns, without paying a vendor per user.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "apps-ai",
@@ -702,9 +702,9 @@
     ],
     "title": "AI & agents · hosted open-source apps",
     "name": "AI & agents",
-    "eyebrow": "Apps · Assistants, agents, private models.",
+    "eyebrow": "AI & Data · Assistants, agents, private models.",
     "description": "Build AI assistants and agents connected to your documents, with privately hosted models when confidentiality requires it.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "apps-automation",
@@ -717,9 +717,9 @@
     ],
     "title": "Automation · hosted open-source apps",
     "name": "Automation",
-    "eyebrow": "Apps · Workflows, documents, signatures.",
+    "eyebrow": "AI & Data · Workflows, documents, signatures.",
     "description": "Connect your tools and automate repetitive work: workflows, document processing and e-signatures.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "apps-collaboration",
@@ -732,9 +732,9 @@
     ],
     "title": "Collaboration · hosted open-source apps",
     "name": "Collaboration",
-    "eyebrow": "Apps · Files, chat, video, projects.",
+    "eyebrow": "AI & Data · Files, chat, video, projects.",
     "description": "Files, team chat, video calls, project management and documentation in a private workspace.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "apps-analytics",
@@ -747,9 +747,9 @@
     ],
     "title": "Data & BI · hosted open-source apps",
     "name": "Data & BI",
-    "eyebrow": "Apps · Dashboards, analytics, databases.",
+    "eyebrow": "AI & Data · Dashboards, analytics, databases.",
     "description": "Turn your data into dashboards, measure your website audience and give teams easy-to-use databases.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "apps-learning",
@@ -762,9 +762,9 @@
     ],
     "title": "Learning & knowledge · hosted open-source apps",
     "name": "Learning & knowledge",
-    "eyebrow": "Apps · E-learning, wiki, surveys.",
+    "eyebrow": "AI & Data · E-learning, wiki, surveys.",
     "description": "Train your teams and customers, centralise internal knowledge and collect feedback on your own platform.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "apps-websites",
@@ -777,9 +777,9 @@
     ],
     "title": "Websites & content · hosted open-source apps",
     "name": "Websites & content",
-    "eyebrow": "Apps · Websites, blogs, CMS, forms.",
+    "eyebrow": "AI & Data · Websites, blogs, CMS, forms.",
     "description": "Corporate sites, blogs, app content and forms, managed with proven tools and hosted by you.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "apps-security",
@@ -792,9 +792,9 @@
     ],
     "title": "Security & access · hosted open-source apps",
     "name": "Security & access",
-    "eyebrow": "Apps · Passwords, SSO, monitoring, backups.",
+    "eyebrow": "AI & Data · Passwords, SSO, monitoring, backups.",
     "description": "Manage your teams' passwords and access, centralise authentication and monitor your services continuously.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "secteurs-finance",
@@ -809,7 +809,7 @@
     "name": "Financial services",
     "eyebrow": "Confidentiality, traceability and control",
     "description": "Banks, insurers, microfinance and firms: tailored tools hosted on infrastructure you control, to serve customers without exposing their data.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "secteurs-sante",
@@ -824,7 +824,7 @@
     "name": "Healthcare",
     "eyebrow": "Reliable administrative tools for care teams",
     "description": "Clinics, practices, laboratories and health centres: simplify admin and coordination, with protected data hosted by you.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "secteurs-e-commerce",
@@ -839,7 +839,7 @@
     "name": "E-commerce",
     "eyebrow": "Sell online on a platform you own",
     "description": "Store, customer support and back office: launch and grow your online business without platform commissions or vendor lock-in.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "secteurs-industrie",
@@ -853,7 +853,7 @@
     "name": "Industry",
     "eyebrow": "Production, inventory and monitoring under control",
     "description": "Factories, workshops and agri-food: connect production, inventory and maintenance, and give teams a clear view of operations.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "secteurs-commerce",
@@ -867,7 +867,7 @@
     "name": "Retail",
     "eyebrow": "Simple management tools for your stores",
     "description": "Shops, store networks and distribution: manage sales, invoices and loyalty with clear tools hosted on your server.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "secteurs-services",
@@ -881,7 +881,7 @@
     "name": "Services",
     "eyebrow": "Projects, teams and clients in one place",
     "description": "Firms, agencies, engineering offices and service companies: run projects, time and client relations in a private workspace.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "solutions-creation-site-web",
@@ -896,7 +896,7 @@
     "name": "Website development",
     "eyebrow": "Solutions · Corporate websites and custom platforms that are fast, secure and easy to update.",
     "description": "Corporate websites and custom platforms that are fast, secure and easy to update. AIBC designs and builds websites for companies in Tunisia and abroad, from…",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "solutions-developpement-application",
@@ -911,7 +911,7 @@
     "name": "App development",
     "eyebrow": "Solutions · Custom web apps, mobile apps and business tools that automate your operations.",
     "description": "Custom web apps, mobile apps and business tools that automate your operations. Need to digitise a process, offer a service online or build an internal tool?…",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "solutions-hebergement-cloud",
@@ -926,7 +926,7 @@
     "name": "Cloud hosting",
     "eyebrow": "Solutions · Secure dedicated servers and private cloud for your websites, applications and data.",
     "description": "Secure dedicated servers and private cloud for your websites, applications and data. AIBC hosts your websites, applications and data on secure private…",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "solutions-erp",
@@ -940,7 +940,7 @@
     "name": "ERP for companies",
     "eyebrow": "Solutions · Sales, purchasing, inventory, accounting and HR in one system, hosted on your server.",
     "description": "Sales, purchasing, inventory, accounting and HR in one system, hosted on your server. An ERP centralises how your company runs. AIBC installs, configures and…",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "solutions-boutique-en-ligne",
@@ -955,7 +955,7 @@
     "name": "Online store",
     "eyebrow": "Solutions · A complete e-commerce store with payments, inventory and marketing, on a platform you own.",
     "description": "A complete e-commerce store with payments, inventory and marketing, on a platform you own. AIBC builds online stores for retailers and brands in Tunisia and…",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "solutions-transformation-digitale",
@@ -970,7 +970,7 @@
     "name": "Digital transformation",
     "eyebrow": "Solutions · A partner to modernise your tools, automate your processes and use your data, step by step.",
     "description": "A partner to modernise your tools, automate your processes and use your data, step by step. AIBC supports companies in Tunisia and internationally through their…",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand"
+    "tags": "IT consulting · Private cloud · Security · Apps on demand"
   },
   {
     "key": "blog-ia-generative-cloud-prive",
@@ -986,7 +986,7 @@
     "name": "The generative AI revolution in the private cloud",
     "eyebrow": "Blog · Generative AI · Private cloud",
     "description": "A generative assistant can save your teams a great deal of time. Hosted in an environment you control, it does so without exposing your documents. Here is how…",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand",
+    "tags": "IT consulting · Private cloud · Security · Apps on demand",
     "article": {
       "date": "2025-05-20",
       "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1800&q=80"
@@ -1006,7 +1006,7 @@
     "name": "The impact of AI on perimeter surveillance in 2025",
     "eyebrow": "Blog · AI & Security",
     "description": "Computer vision helps spot unusual events across large sites. Yet its quality depends less on the algorithm than on the context, the cameras and how alerts are…",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand",
+    "tags": "IT consulting · Private cloud · Security · Apps on demand",
     "article": {
       "date": "2025-05-15",
       "image": "/cvv.png"
@@ -1026,7 +1026,7 @@
     "name": "Why private cloud is becoming a standard for banks",
     "eyebrow": "Blog · Cloud",
     "description": "Sovereignty, continuity and access control are at the heart of banking requirements. Private cloud answers them well, but the right architecture depends on a…",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand",
+    "tags": "IT consulting · Private cloud · Security · Apps on demand",
     "article": {
       "date": "2025-05-10",
       "image": "/cloud.png"
@@ -1047,7 +1047,7 @@
     "name": "HR process automation: a measurable productivity gain",
     "eyebrow": "Blog · Automation",
     "description": "HR automation works when it removes repetitive tasks without making exceptions harder. Here is how to pick the right process and measure the results.",
-    "tags": "Private cloud · AI & Data · Web & Cloud · Apps on demand",
+    "tags": "IT consulting · Private cloud · Security · Apps on demand",
     "article": {
       "date": "2025-05-02",
       "image": "/rhh.jpg"
@@ -1066,7 +1066,7 @@
     "name": "AIBC",
     "eyebrow": "Digitale Transformation",
     "description": "AIBC begleitet Ihre digitale Transformation: Private Cloud, KI & Daten, Weblösungen und Automatisierung. Sicher, maßgeschneidert und für Ihre Teams…",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "ai-solutions",
@@ -1078,10 +1078,10 @@
       "Daten"
     ],
     "title": "KI- & Datenlösungen in Tunesien",
-    "name": "KI & Daten",
+    "name": "Private Cloud",
     "eyebrow": "Künstliche Intelligenz im Dienst Ihrer Leistung",
     "description": "AIBC setzt KI-Lösungen durchgängig um, von der Strategie bis zur Implementierung, um Ihre Prozesse zu automatisieren und Ihre Werte zu schützen.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "cloud-solutions",
@@ -1093,10 +1093,10 @@
       "Cloud"
     ],
     "title": "Private Cloud & sichere Infrastruktur in Tunesien",
-    "name": "Private Cloud",
+    "name": "Web & Cloud",
     "eyebrow": "Sicherheit & Leistung",
     "description": "Gewinnen Sie mit unserer lokalen privaten Infrastruktur die Kontrolle über Ihre Daten zurück oder sichern Sie Ihre bestehende Cloud-Umgebung mit unserer…",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "custom-software",
@@ -1108,10 +1108,10 @@
       "Cloud"
     ],
     "title": "Individuelle Web- & Cloud-Entwicklung in Tunesien",
-    "name": "Web & Cloud",
+    "name": "Apps",
     "eyebrow": "Maßgeschneidert",
     "description": "Konzeption und Umsetzung leistungsstarker, barrierearmer und skalierbarer Plattformen, die Ihr Geschäft voranbringen.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "case-studies",
@@ -1126,7 +1126,7 @@
     "name": "Fallstudien",
     "eyebrow": "Transformationsszenarien",
     "description": "Diese Beispielszenarien zeigen häufige Herausforderungen der digitalen Transformation. Sie sind keine Kundenreferenzen und keine gemessenen Ergebnisse: Jedes…",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "blog",
@@ -1141,7 +1141,7 @@
     "name": "Blog",
     "eyebrow": "Artikel",
     "description": "Expertise, Trends und Erfahrungen zur sicheren digitalen Transformation.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "consultation",
@@ -1156,7 +1156,7 @@
     "name": "Beratung",
     "eyebrow": "Planen Sie Ihre digitale Beratung",
     "description": "Sprechen wir über Ihre KI-, Cloud- oder Automatisierungsprojekte. Unser Team hört zu, um Ihre Rahmenbedingungen zu verstehen, Optionen zu klären und einen…",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "apps",
@@ -1168,10 +1168,10 @@
       "auf Abruf"
     ],
     "title": "Apps auf Abruf auf dediziertem Server",
-    "name": "Apps",
+    "name": "KI & Daten",
     "eyebrow": "Ihre Anwendungen auf Ihrem eigenen Server",
     "description": "ERP, E-Commerce, CRM, KI, Automatisierung… Wählen Sie Ihre Anwendungen: Wir liefern einen kompletten dedizierten Server mit installierten Apps, Ihrer Domain…",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "apps-erp",
@@ -1184,9 +1184,9 @@
     ],
     "title": "ERP & Verwaltung · gehostete Open-Source-Apps",
     "name": "ERP & Verwaltung",
-    "eyebrow": "Apps · Buchhaltung, Vertrieb, Lager, HR, Rechnungen.",
+    "eyebrow": "KI & Daten · Buchhaltung, Vertrieb, Lager, HR, Rechnungen.",
     "description": "Steuern Sie Ihr gesamtes Geschäft aus einem System: Vertrieb, Einkauf, Lager, Buchhaltung, HR und Rechnungen, gehostet auf Ihrem Server.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "apps-ecommerce",
@@ -1199,9 +1199,9 @@
     ],
     "title": "E-Commerce · gehostete Open-Source-Apps",
     "name": "E-Commerce",
-    "eyebrow": "Apps · Onlineshop, Ticketing, Buchungen, Zahlungen.",
+    "eyebrow": "KI & Daten · Onlineshop, Ticketing, Buchungen, Zahlungen.",
     "description": "Starten Sie Ihren Shop, verkaufen Sie Tickets oder Termine und nehmen Sie Zahlungen online an, auf einer Infrastruktur, die Ihnen gehört.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "apps-crm",
@@ -1214,9 +1214,9 @@
     ],
     "title": "CRM & Kunden · gehostete Open-Source-Apps",
     "name": "CRM & Kunden",
-    "eyebrow": "Apps · Leads, Kundensupport, E-Mail-Marketing.",
+    "eyebrow": "KI & Daten · Leads, Kundensupport, E-Mail-Marketing.",
     "description": "Verfolgen Sie Leads, antworten Sie Kunden auf allen Kanälen und versenden Sie Kampagnen, ohne pro Nutzer an einen Hersteller zu zahlen.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "apps-ai",
@@ -1229,9 +1229,9 @@
     ],
     "title": "KI & Agenten · gehostete Open-Source-Apps",
     "name": "KI & Agenten",
-    "eyebrow": "Apps · Assistenten, Agenten, private Modelle.",
+    "eyebrow": "KI & Daten · Assistenten, Agenten, private Modelle.",
     "description": "Erstellen Sie KI-Assistenten und Agenten, verbunden mit Ihren Dokumenten, mit privat gehosteten Modellen, wenn Vertraulichkeit es verlangt.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "apps-automation",
@@ -1244,9 +1244,9 @@
     ],
     "title": "Automatisierung · gehostete Open-Source-Apps",
     "name": "Automatisierung",
-    "eyebrow": "Apps · Workflows, Dokumente, Signaturen.",
+    "eyebrow": "KI & Daten · Workflows, Dokumente, Signaturen.",
     "description": "Verbinden Sie Ihre Tools und automatisieren Sie Routinearbeit: Workflows, Dokumentenverarbeitung und elektronische Signaturen.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "apps-collaboration",
@@ -1259,9 +1259,9 @@
     ],
     "title": "Zusammenarbeit · gehostete Open-Source-Apps",
     "name": "Zusammenarbeit",
-    "eyebrow": "Apps · Dateien, Chat, Video, Projekte.",
+    "eyebrow": "KI & Daten · Dateien, Chat, Video, Projekte.",
     "description": "Dateien, Team-Chat, Videokonferenzen, Projektmanagement und Dokumentation in einem privaten Arbeitsbereich.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "apps-analytics",
@@ -1274,9 +1274,9 @@
     ],
     "title": "Daten & BI · gehostete Open-Source-Apps",
     "name": "Daten & BI",
-    "eyebrow": "Apps · Dashboards, Statistiken, Datenbanken.",
+    "eyebrow": "KI & Daten · Dashboards, Statistiken, Datenbanken.",
     "description": "Machen Sie aus Ihren Daten Dashboards, messen Sie die Reichweite Ihrer Websites und geben Sie Teams einfach nutzbare Datenbanken.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "apps-learning",
@@ -1289,9 +1289,9 @@
     ],
     "title": "Lernen & Wissen · gehostete Open-Source-Apps",
     "name": "Lernen & Wissen",
-    "eyebrow": "Apps · E-Learning, Wiki, Umfragen.",
+    "eyebrow": "KI & Daten · E-Learning, Wiki, Umfragen.",
     "description": "Schulen Sie Teams und Kunden, bündeln Sie internes Wissen und sammeln Sie Feedback auf Ihrer eigenen Plattform.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "apps-websites",
@@ -1304,9 +1304,9 @@
     ],
     "title": "Websites & Inhalte · gehostete Open-Source-Apps",
     "name": "Websites & Inhalte",
-    "eyebrow": "Apps · Websites, Blogs, CMS, Formulare.",
+    "eyebrow": "KI & Daten · Websites, Blogs, CMS, Formulare.",
     "description": "Unternehmensseiten, Blogs, App-Inhalte und Formulare, verwaltet mit bewährten Tools und bei Ihnen gehostet.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "apps-security",
@@ -1319,9 +1319,9 @@
     ],
     "title": "Sicherheit & Zugänge · gehostete Open-Source-Apps",
     "name": "Sicherheit & Zugänge",
-    "eyebrow": "Apps · Passwörter, SSO, Überwachung, Backups.",
+    "eyebrow": "KI & Daten · Passwörter, SSO, Überwachung, Backups.",
     "description": "Verwalten Sie Passwörter und Zugänge Ihrer Teams, zentralisieren Sie die Anmeldung und überwachen Sie Ihre Dienste laufend.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "secteurs-finance",
@@ -1336,7 +1336,7 @@
     "name": "Finanzdienstleistungen",
     "eyebrow": "Vertraulichkeit, Nachvollziehbarkeit und Kontrolle",
     "description": "Banken, Versicherungen, Mikrofinanz und Kanzleien: maßgeschneiderte Tools auf einer Infrastruktur, die Sie kontrollieren, um Kunden zu bedienen, ohne ihre Daten…",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "secteurs-sante",
@@ -1351,7 +1351,7 @@
     "name": "Gesundheitswesen",
     "eyebrow": "Verlässliche Verwaltungstools für Pflegeteams",
     "description": "Kliniken, Praxen, Labore und Gesundheitszentren: Verwaltung und Koordination vereinfachen, mit geschützten Daten, die bei Ihnen gehostet werden.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "secteurs-e-commerce",
@@ -1366,7 +1366,7 @@
     "name": "E-Commerce",
     "eyebrow": "Online verkaufen auf einer Plattform, die Ihnen gehört",
     "description": "Shop, Kundensupport und Backoffice: Starten und wachsen Sie online ohne Plattformprovisionen und ohne Herstellerbindung.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "secteurs-industrie",
@@ -1380,7 +1380,7 @@
     "name": "Industrie",
     "eyebrow": "Produktion, Lager und Überwachung im Griff",
     "description": "Fabriken, Werkstätten und Lebensmittelindustrie: Verbinden Sie Produktion, Lager und Wartung und geben Sie Teams einen klaren Überblick.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "secteurs-commerce",
@@ -1394,7 +1394,7 @@
     "name": "Handel",
     "eyebrow": "Einfache Verwaltungstools für Ihre Filialen",
     "description": "Geschäfte, Filialnetze und Vertrieb: Verwalten Sie Verkäufe, Rechnungen und Kundenbindung mit klaren Tools auf Ihrem Server.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "secteurs-services",
@@ -1409,7 +1409,7 @@
     "name": "Dienstleistungen",
     "eyebrow": "Projekte, Teams und Kunden an einem Ort",
     "description": "Kanzleien, Agenturen, Ingenieurbüros und Dienstleister: Steuern Sie Projekte, Zeit und Kundenbeziehungen in einem privaten Arbeitsbereich.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "solutions-creation-site-web",
@@ -1424,7 +1424,7 @@
     "name": "Webentwicklung",
     "eyebrow": "Lösungen · Unternehmenswebsites und individuelle Plattformen: schnell, sicher und einfach zu pflegen.",
     "description": "Unternehmenswebsites und individuelle Plattformen: schnell, sicher und einfach zu pflegen. AIBC konzipiert und entwickelt Websites für Unternehmen in Tunesien…",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "solutions-developpement-application",
@@ -1439,7 +1439,7 @@
     "name": "App-Entwicklung",
     "eyebrow": "Lösungen · Individuelle Web-Apps, mobile Apps und Fachanwendungen, die Ihre Abläufe automatisieren.",
     "description": "Individuelle Web-Apps, mobile Apps und Fachanwendungen, die Ihre Abläufe automatisieren. Sie möchten einen Prozess digitalisieren, einen Dienst online anbieten…",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "solutions-hebergement-cloud",
@@ -1454,7 +1454,7 @@
     "name": "Cloud-Hosting",
     "eyebrow": "Lösungen · Sichere dedizierte Server und Private Cloud für Ihre Websites, Anwendungen und Daten.",
     "description": "Sichere dedizierte Server und Private Cloud für Ihre Websites, Anwendungen und Daten. AIBC hostet Ihre Websites, Anwendungen und Daten auf einer sicheren…",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "solutions-erp",
@@ -1468,7 +1468,7 @@
     "name": "ERP für Unternehmen",
     "eyebrow": "Lösungen · Vertrieb, Einkauf, Lager, Buchhaltung und HR in einem System, gehostet auf Ihrem Server.",
     "description": "Vertrieb, Einkauf, Lager, Buchhaltung und HR in einem System, gehostet auf Ihrem Server. Ein ERP bündelt die Steuerung Ihres Unternehmens. AIBC installiert…",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "solutions-boutique-en-ligne",
@@ -1483,7 +1483,7 @@
     "name": "Onlineshop",
     "eyebrow": "Lösungen · Ein vollständiger Onlineshop mit Zahlung, Lagerverwaltung und Marketing, auf einer Plattform, die Ihnen gehört.",
     "description": "Ein vollständiger Onlineshop mit Zahlung, Lagerverwaltung und Marketing, auf einer Plattform, die Ihnen gehört. AIBC erstellt Onlineshops für Händler und Marken…",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "solutions-transformation-digitale",
@@ -1498,7 +1498,7 @@
     "name": "Digitale Transformation",
     "eyebrow": "Lösungen · Ein Partner, der Ihre Tools modernisiert, Prozesse automatisiert und Ihre Daten nutzbar macht, Schritt für Schritt.",
     "description": "Ein Partner, der Ihre Tools modernisiert, Prozesse automatisiert und Ihre Daten nutzbar macht, Schritt für Schritt. AIBC begleitet Unternehmen in Tunesien und…",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf"
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf"
   },
   {
     "key": "blog-ia-generative-cloud-prive",
@@ -1514,7 +1514,7 @@
     "name": "Die Revolution der generativen KI in der Private Cloud",
     "eyebrow": "Blog · Generative KI · Private Cloud",
     "description": "Ein generativer Assistent kann Ihren Teams viel Zeit sparen. In einer Umgebung gehostet, die Sie kontrollieren, geschieht das, ohne Ihre Dokumente preiszugeben…",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf",
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf",
     "article": {
       "date": "2025-05-20",
       "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1800&q=80"
@@ -1535,7 +1535,7 @@
     "name": "Der Einfluss von KI auf die Perimeterüberwachung im Jahr 2025",
     "eyebrow": "Blog · KI & Sicherheit",
     "description": "Computer Vision hilft, auf großen Geländen ungewöhnliche Ereignisse zu erkennen. Ihre Qualität hängt jedoch weniger vom Algorithmus ab als vom Kontext, den…",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf",
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf",
     "article": {
       "date": "2025-05-15",
       "image": "/cvv.png"
@@ -1555,7 +1555,7 @@
     "name": "Warum die Private Cloud für Banken zum Standard wird",
     "eyebrow": "Blog · Cloud",
     "description": "Souveränität, Kontinuität und Zugriffskontrolle stehen im Zentrum der Anforderungen von Banken. Die Private Cloud erfüllt sie gut, doch die richtige Architektur…",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf",
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf",
     "article": {
       "date": "2025-05-10",
       "image": "/cloud.png"
@@ -1576,7 +1576,7 @@
     "name": "Automatisierung von HR-Prozessen: ein messbarer Produktivitätsgewinn",
     "eyebrow": "Blog · Automatisierung",
     "description": "HR-Automatisierung funktioniert, wenn sie Routineaufgaben abnimmt, ohne Ausnahmen zu erschweren. So wählen Sie den richtigen Prozess und messen die Ergebnisse.",
-    "tags": "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf",
+    "tags": "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf",
     "article": {
       "date": "2025-05-02",
       "image": "/rhh.jpg"

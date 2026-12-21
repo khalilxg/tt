@@ -32,7 +32,7 @@ const TITLES = {
     apps: "Apps à la demande sur serveur dédié",
     cat: (c) => `${c} · apps open source hébergées`,
     sector: (s) => `${s} · solutions numériques`,
-    tags: "Cloud privé · IA & Data · Web & Cloud · Apps à la demande",
+    tags: "Conseil IT · Cloud privé · Sécurité · Apps à la demande",
   },
   en: {
     home: "AIBC · Digital transformation, private cloud & AI in Tunisia",
@@ -45,7 +45,7 @@ const TITLES = {
     apps: "Apps on demand on a dedicated server",
     cat: (c) => `${c} · hosted open-source apps`,
     sector: (s) => `${s} · digital solutions`,
-    tags: "Private cloud · AI & Data · Web & Cloud · Apps on demand",
+    tags: "IT consulting · Private cloud · Security · Apps on demand",
   },
   de: {
     home: "AIBC · Digitale Transformation, Private Cloud & KI in Tunesien",
@@ -58,7 +58,7 @@ const TITLES = {
     apps: "Apps auf Abruf auf dediziertem Server",
     cat: (c) => `${c} · gehostete Open-Source-Apps`,
     sector: (s) => `${s} · digitale Lösungen`,
-    tags: "Private Cloud · KI & Daten · Web & Cloud · Apps auf Abruf",
+    tags: "IT-Beratung · Private Cloud · Sicherheit · Apps auf Abruf",
   },
 }
 

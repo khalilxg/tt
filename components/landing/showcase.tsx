@@ -186,3 +186,107 @@ export function TechAndFigure() {
     </section>
   )
 }
+
+/* ---------------------------------------------------------------- AIBC products + security */
+
+export function ProductsAndSecurity() {
+  const { t } = useLang()
+  const p = t.home.showcase.products
+  const sec = t.home.showcase.security
+  return (
+    <section className="u-relative o-container c-products u-padding-top-xl u-padding-bottom-2xl" data-theme="white">
+      <ThemeToggler offset="100%" />
+      <div className="c-products_head">
+        <p className="c-text -label-small">
+          <span className="u-glyph" aria-hidden="true">🔹</span> {p.label}
+        </p>
+        <h2 className="c-heading -h2">{p.title}</h2>
+        <p className="c-text -body-medium c-products_intro">{p.intro}</p>
+      </div>
+      <ul className="c-products_list">
+        {p.items.map((it, i) => (
+          <li className="c-products_card" key={it.title} style={{ "--index": i } as CSSProperties}>
+            <span className="c-text -label-small c-products_index">{String(i + 1).padStart(2, "0")}</span>
+            <h3 className="c-heading -h3">{it.title}</h3>
+            <p className="c-text -body-regular">{it.text}</p>
+          </li>
+        ))}
+      </ul>
+      <div className="c-products_actions">
+        <Button label={p.cta} href="/consultation" icon="arrow-right" />
+        <Button label={p.catalog} href="/apps" icon="doc" stroke />
+      </div>
+
+      <div className="c-security" aria-labelledby="aibc-security-title">
+        <div className="c-security_head">
+          <p className="c-text -label-small">
+            <span className="u-glyph" aria-hidden="true">🔒</span> {sec.label}
+          </p>
+          <h2 className="c-heading -h2" id="aibc-security-title">{sec.title}</h2>
+        </div>
+        <ul className="c-security_list">
+          {sec.items.map((it) => (
+            <li className="c-security_item" key={it.title}>
+              <h3 className="c-heading -h3">{it.title}</h3>
+              <p className="c-text -body-regular">{it.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------------- LinkedIn */
+
+/** A quiet welcome for visitors who arrive from LinkedIn (referrer or utm_source); dismissible, remembered. */
+export function LinkedInWelcome() {
+  const { t } = useLang()
+  const l = t.home.showcase.linkedin
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem("aibc-li-closed")) return
+    } catch {}
+    const q = new URLSearchParams(window.location.search)
+    const fromLinkedIn = /(^|\.)linkedin\.com|lnkd\.in/.test(document.referrer) || /linkedin/i.test(q.get("utm_source") ?? "")
+    if (fromLinkedIn) setShow(true)
+  }, [])
+  if (!show) return null
+  const close = () => {
+    setShow(false)
+    try {
+      sessionStorage.setItem("aibc-li-closed", "1")
+    } catch {}
+  }
+  return (
+    <div className="c-li-welcome" role="region" aria-label="LinkedIn">
+      <span className="c-li-welcome_badge" aria-hidden="true">in</span>
+      <p className="c-text -body-regular">{l.welcome}</p>
+      <Link className="c-li-welcome_cta c-text -body-regular" href="/consultation#formulaire" onClick={close}>
+        {l.cta} →
+      </Link>
+      <button type="button" className="c-li-welcome_close" onClick={close} aria-label={l.close}>
+        ×
+      </button>
+    </div>
+  )
+}
+
+/** "Share on LinkedIn" for the current page (LinkedIn reads the page's share image and title). */
+export function ShareOnLinkedIn() {
+  const { t } = useLang()
+  const [url, setUrl] = useState("")
+  useEffect(() => setUrl(window.location.origin + window.location.pathname), [])
+  return (
+    <a
+      className="c-li-share c-text -body-regular"
+      href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url || "https://web.aibc.tn")}`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span className="c-li-welcome_badge" aria-hidden="true">in</span>
+      {t.home.showcase.linkedin.share}
+    </a>
+  )
+}

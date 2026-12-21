@@ -11,13 +11,17 @@ import { useT } from "./i18n"
  * Visitors can pick the apps they want installed on their dedicated server.
  * `?pack=<category>` (or `?pack=server`) and `?apps=Odoo,n8n` pre-select choices.
  */
+const mailtoUrl = (subject: string, body: string) =>
+  `mailto:${general.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+
 export function ContactForm() {
   const t = useT()
   const f = t.contact.form
   const [data, setData] = useState({ name: "", email: "", subject: "", message: "" })
   const [apps, setApps] = useState<string[]>([])
   const [server, setServer] = useState(false)
-  const [sent, setSent] = useState(false)
+  const [sent, setSent] = useState<null | { subject: string; body: string }>(null)
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search)
@@ -39,24 +43,53 @@ export function ContactForm() {
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault()
-    const subject = encodeURIComponent(data.subject || f.defaultSubject)
+    const subject = data.subject || f.defaultSubject
     const appLines = [...(server ? [f.server] : []), ...apps].map((a) => `- ${a}`).join("\n")
-    const body = encodeURIComponent(
+    const body =
       `${f.mailName}: ${data.name}\nEmail: ${data.email}\n` +
-        (appLines ? `\n${f.mailApps}:\n${appLines}\n` : "") +
-        `\n${f.mailMessage}:\n${data.message}`,
-    )
-    window.location.href = `mailto:${general.email}?subject=${subject}&body=${body}`
-    setSent(true)
+      (appLines ? `\n${f.mailApps}:\n${appLines}\n` : "") +
+      `\n${f.mailMessage}:\n${data.message}`
+    window.location.href = mailtoUrl(subject, body)
+    setCopied(false)
+    setSent({ subject, body })
   }
 
   if (sent) {
+    const su = encodeURIComponent(sent.subject)
+    const bo = encodeURIComponent(sent.body)
+    const to = encodeURIComponent(general.email)
+    const copy = async () => {
+      try {
+        await navigator.clipboard.writeText(`${general.email}\n${sent.subject}\n\n${sent.body}`)
+        setCopied(true)
+      } catch {
+        setCopied(false)
+      }
+    }
     return (
       <div className="c-form_done">
         <h3 className="c-heading -h2">{f.doneTitle}</h3>
         <p className="c-text -body-medium u-margin-top-sm">{f.doneText}</p>
+        <div className="c-form_retry u-margin-top-md">
+          <p className="c-text -label-small">{f.retryTitle}</p>
+          <div className="c-form_retry_actions">
+            <a className="c-picker_chip" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}&body=${bo}`} target="_blank" rel="noopener noreferrer">
+              {f.gmail} ↗
+            </a>
+            <a className="c-picker_chip" href={`https://outlook.office.com/mail/deeplink/compose?to=${to}&subject=${su}&body=${bo}`} target="_blank" rel="noopener noreferrer">
+              {f.outlook} ↗
+            </a>
+            <a className="c-picker_chip" href={mailtoUrl(sent.subject, sent.body)}>
+              {f.mailApp}
+            </a>
+            <button type="button" className="c-picker_chip" onClick={copy}>
+              {f.copy}
+            </button>
+          </div>
+          {copied && <p className="c-text -body-regular u-margin-top-xs" role="status">{f.copied}</p>}
+        </div>
         <div className="u-margin-top-md">
-          <Button label={f.again} stroke onClick={() => setSent(false)} />
+          <Button label={f.again} stroke onClick={() => setSent(null)} />
         </div>
       </div>
     )
